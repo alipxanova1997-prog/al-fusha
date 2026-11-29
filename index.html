@@ -1,94 +1,484 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-<head><link rel="icon" type="image/png" href="file_00000000a6c081f4a940d71b9abe75aa.png">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الْفُصْحَى — Аль-Фусха</title>
+<title>Аль-Фусха — تعلم العربية</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 18px;
-  background: #f3f1e9;
-  color: #303832;
+  background: #f5f2eb;
+  color: #333;
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 650px;
+
+header {
+  background: #315b50;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 29px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #24483f;
+  padding: 7px;
+  gap: 5px;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 1px solid #77958a;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+nav button.active {
+  background: #d7c6a0;
+  color: #263d35;
+}
+
+main {
+  max-width: 750px;
   margin: auto;
+  padding: 16px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.card {
   background: white;
-  padding: 22px;
-  border-radius: 18px;
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px #0000000c;
 }
-h1 {
-  text-align: center;
-  color: #53766a;
-}
-.subtitle {
-  text-align: center;
-  color: #777;
-}
+
 h2 {
-  text-align: center;
-  margin-top: 30px;
+  color: #315b50;
 }
+
+h3 {
+  color: #315b50;
+}
+
 .arabic {
   direction: rtl;
   text-align: right;
-  font-size: 27px;
+  font-size: 25px;
   line-height: 2.2;
-  margin-top: 20px;
+  color: #263f35;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
 }
+
 .translation {
-  border-top: 1px solid #ddd;
-  margin-top: 25px;
-  padding-top: 18px;
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.9;
 }
-button {
-  padding: 12px 17px;
-  margin: 5px;
-  border: none;
+
+.story-part {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 15px 0;
+}
+
+.story-part h3 {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.word {
+  background: #f5f2eb;
   border-radius: 10px;
-  background: #53766a;
-  color: white;
-  font-size: 15px;
+  padding: 13px;
+  margin: 10px 0;
 }
-.center { text-align: center; }
+
+.word button {
+  border: none;
+  background: none;
+  color: #315b50;
+  font-size: 22px;
+  cursor: pointer;
+  width: 100%;
+  text-align: right;
+  direction: rtl;
+  font-family: serif;
+}
+
+.meaning {
+  display: none;
+  padding: 10px;
+  font-size: 16px;
+  color: #555;
+}
+
+.meaning.visible {
+  display: block;
+}
+
+.small {
+  color: #777;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
-<h1>الْفُصْحَى</h1>
-<p class="subtitle">Изучение классического арабского языка</p>
+<header>
+  <h1>الْفُصْحَى</h1>
+  <p>Аль-Фусха — изучаем классический арабский</p>
+  <p>تَعَلَّمِ اللُّغَةَ الْعَرَبِيَّةَ</p>
+</header>
 
-<h2>التَّاجِرُ وَالْحَكِيمُ</h2>
+<nav>
+  <button class="active" onclick="show('home',this)">Главная</button>
+  <button onclick="show('texts',this)">Тексты</button>
+  <button onclick="show('stories',this)">Истории</button>
+  <button onclick="show('dictionary',this)">Словарь</button>
+  <button onclick="show('lessons',this)">Уроки</button>
+</nav>
 
-<div class="arabic" id="arabic">
-كَانَ تَاجِرٌ يَعِيشُ فِي مَدِينَةٍ صَغِيرَةٍ، وَكَانَ يَطْلُبُ الرِّزْقَ بِالصِّدْقِ وَالْأَمَانَةِ.
+<main>
+
+<!-- ГЛАВНАЯ -->
+
+<section id="home" class="section active">
+
+<div class="card">
+<h2>Добро пожаловать!</h2>
+<p>Это приложение создано для изучения классического арабского языка (الْفُصْحَى).</p>
+<p>Здесь ты сможешь читать истории, изучать слова, разбирать грамматику и расширять словарный запас.</p>
 </div>
+
+<div class="card">
+<h2>Что будем изучать?</h2>
+<p>📖 Чтение арабских историй.</p>
+<p>🔤 Новые слова с огласовками.</p>
+<p>✍️ Перевод и понимание предложений.</p>
+<p>📚 Глаголы и грамматика.</p>
+</div>
+
+</section>
+
+<!-- ТЕКСТЫ -->
+
+<section id="texts" class="section">
+
+<h2>Тексты для чтения</h2>
+
+<div class="card">
+<h3>Рекомендации по чтению</h3>
+<p>Сначала прочитай арабский текст самостоятельно.</p>
+<p>Попробуй понять его смысл, а затем переходи к русскому переводу.</p>
+<p>Выписывай незнакомые слова в словарь.</p>
+</div>
+
+<div class="card">
+<h3>История: رحلة اليربوع الصغير</h3>
+<p>Путешествие маленького тушканчика.</p>
+<button onclick="show('stories',document.querySelectorAll('nav button')[2])">
+Открыть историю
+</button>
+</div>
+
+</section>
+
+<!-- ИСТОРИИ -->
+
+<section id="stories" class="section">
+
+<h2>📖 Истории</h2>
+
+<div class="card">
+
+<h3>رِحْلَةُ الْيَرْبُوعِ الصَّغِيرِ</h3>
+<p class="small">Путешествие маленького тушканчика</p>
+
+<div class="story-part">
+
+<h3>النَّصُّ الْعَرَبِيُّ — Арабский текст</h3>
+
+<div class="arabic">
+
+<p>كَانَ يَعِيشُ يَرْبُوعٌ صَغِيرٌ فِي صَحْرَاءَ وَاسِعَةٍ.</p>
+
+<p>وَكَانَ يُحِبُّ الْمُغَامَرَةَ وَاسْتِكْشَافَ الْأَمَاكِنِ الْجَدِيدَةِ.</p>
+
+<p>وَفِي صَبَاحِ يَوْمٍ جَمِيلٍ، اسْتَيْقَظَ مُبَكِّرًا وَخَرَجَ مِنْ جُحْرِهِ.</p>
+
+<p>وَنَظَرَ إِلَى الشَّمْسِ وَقَالَ: الْيَوْمَ سَأَبْحَثُ عَنْ وَاحَةٍ جَمِيلَةٍ.</p>
+
+<p>بَدَأَ يَمْشِي فِي الرِّمَالِ، وَكَانَ الطَّرِيقُ طَوِيلًا.</p>
+
+<p>وَبَعْدَ قَلِيلٍ، رَأَى جَمَلًا كَبِيرًا يَسِيرُ بِبُطْءٍ.</p>
+
+<p>فَاقْتَرَبَ مِنْهُ وَقَالَ: السَّلَامُ عَلَيْكَ، أَيُّهَا الْجَمَلُ.</p>
+
+<p>فَرَدَّ الْجَمَلُ: وَعَلَيْكَ السَّلَامُ، أَيْنَ تَذْهَبُ أَيُّهَا الصَّغِيرُ؟</p>
+
+<p>قَالَ الْيَرْبُوعُ: أَبْحَثُ عَنْ وَاحَةٍ فِي هَذِهِ الصَّحْرَاءِ.</p>
+
+<p>قَالَ الْجَمَلُ: سِرْ إِلَى الْأَمَامِ، فَسَتَجِدُهَا بَعْدَ طَرِيقٍ طَوِيلٍ.</p>
+
+<p>شَكَرَ الْيَرْبُوعُ الْجَمَلَ وَتَابَعَ سَيْرَهُ.</p>
+
+<p>قَالَ الْيَرْبُوعُ: لَا شُكْرَ عَلَى وَاجِبٍ، فَالصَّدِيقُ يُسَاعِدُ صَدِيقَهُ.</p>
+
+<p>وَفِي الطَّرِيقِ، وَجَدَ طَائِرًا صَغِيرًا لَا يَسْتَطِيعُ الطَّيَرَانَ.</p>
+
+<p>سَأَلَهُ: مَاذَا حَدَثَ لَكَ أَيُّهَا الطَّائِرُ؟</p>
+
+<p>قَالَ الطَّائِرُ: أُصِبْتُ فِي جَنَاحِي، وَلَا أَسْتَطِيعُ الطَّيَرَانَ.</p>
+
+<p>فَقَالَ الْيَرْبُوعُ: لَا تَحْزَنْ، سَأُسَاعِدُكَ.</p>
+
+<p>وَبَقِيَ مَعَهُ حَتَّى اسْتَرَاحَ وَشَعَرَ بِالْقُوَّةِ.</p>
+
+<p>ثُمَّ وَاصَلَ الْيَرْبُوعُ طَرِيقَهُ، حَتَّى رَأَى نَخِيلًا أَخْضَرَ وَمَاءً صَافِيًا.</p>
+
+<p>فَفَرِحَ كَثِيرًا وَقَالَ: هَذِهِ هِيَ الْوَاحَةُ الَّتِي كُنْتُ أَبْحَثُ عَنْهَا.</p>
+
+<p>وَفَهِمَ أَنَّ الصَّبْرَ وَمُسَاعَدَةَ الْآخَرِينَ يَجْعَلَانِ الطَّرِيقَ أَجْمَلَ.</p>
+
+</div>
+</div>
+
+<div class="story-part">
+
+<h3>Русский перевод — отдельно</h3>
 
 <div class="translation">
-<strong>Перевод:</strong><br>
-Жил-был торговец в небольшом городе. Он искал пропитание честностью и добросовестностью.
+
+<p>Жил маленький тушканчик в широкой пустыне.</p>
+
+<p>Он любил приключения и исследование новых мест.</p>
+
+<p>И однажды прекрасным утром он проснулся рано и вышел из своей норы.</p>
+
+<p>Он посмотрел на солнце и сказал: «Сегодня я буду искать красивый оазис».</p>
+
+<p>Он начал идти по пескам, и дорога была длинной.</p>
+
+<p>Через некоторое время он увидел большого верблюда, который медленно шёл.</p>
+
+<p>Он приблизился к нему и сказал: «Мир тебе, о верблюд».</p>
+
+<p>Верблюд ответил: «И тебе мир. Куда ты направляешься, малыш?»</p>
+
+<p>Тушканчик сказал: «Я ищу оазис в этой пустыне».</p>
+
+<p>Верблюд сказал: «Иди прямо, и ты найдёшь его после долгой дороги».</p>
+
+<p>Тушканчик поблагодарил верблюда и продолжил свой путь.</p>
+
+<p>Тушканчик сказал: «Не за что, ведь друг помогает своему другу».</p>
+
+<p>По дороге он нашёл маленькую птицу, которая не могла летать.</p>
+
+<p>Он спросил её: «Что с тобой случилось, о птица?»</p>
+
+<p>Птица сказала: «Я повредила своё крыло и не могу летать».</p>
+
+<p>Тушканчик сказал: «Не грусти, я помогу тебе».</p>
+
+<p>Он остался с ней, пока она не отдохнула и не почувствовала себя сильнее.</p>
+
+<p>Затем тушканчик продолжил свой путь, пока не увидел зелёные пальмы и чистую воду.</p>
+
+<p>Он очень обрадовался и сказал: «Вот тот оазис, который я искал».</p>
+
+<p>И он понял, что терпение и помощь другим делают дорогу прекраснее.</p>
+
+</div>
 </div>
 
-<div class="center">
-<h3>Цвет арабского текста</h3>
-<button onclick="changeColor('#303832')">Чёрный</button>
-<button onclick="changeColor('#53766a')">Зелёный</button>
-<button onclick="changeColor('#315b91')">Синий</button>
+<div class="card">
+<p><b>Главная мысль истории:</b></p>
+<p class="arabic">الصَّبْرُ وَمُسَاعَدَةُ الْآخَرِينَ مِنَ الْأَخْلَاقِ الْجَمِيلَةِ.</p>
+<p>Терпение и помощь другим — прекрасные качества.</p>
 </div>
 
 </div>
+
+</section>
+
+<!-- СЛОВАРЬ -->
+
+<section id="dictionary" class="section">
+
+<h2>📚 Словарь</h2>
+<p>Нажми на арабское слово, чтобы открыть перевод.</p>
+
+<div id="words">
+
+<div class="word">
+<button onclick="meaning(this)">يَرْبُوعٌ　⌄</button>
+<div class="meaning">Тушканчик. Множественное число: يَرَابِيعُ</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">صَحْرَاءُ　⌄</button>
+<div class="meaning">Пустыня. Множественное число: صَحَارَى</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">مُغَامَرَةٌ　⌄</button>
+<div class="meaning">Приключение.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">اِسْتَيْقَظَ　⌄</button>
+<div class="meaning">Он проснулся. Настоящее время: يَسْتَيْقِظُ. Повелительное: اِسْتَيْقِظْ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">شَمْسٌ　⌄</button>
+<div class="meaning">Солнце.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">رِمَالٌ　⌄</button>
+<div class="meaning">Пески. Единственное число: رَمْلَةٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">جَمَلٌ　⌄</button>
+<div class="meaning">Верблюд. Множественное число: جِمَالٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">وَاحَةٌ　⌄</button>
+<div class="meaning">Оазис. Множественное число: وَاحَاتٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">طَائِرٌ　⌄</button>
+<div class="meaning">Птица. Множественное число: طُيُورٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">جَنَاحٌ　⌄</button>
+<div class="meaning">Крыло. Множественное число: أَجْنِحَةٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">صَبْرٌ　⌄</button>
+<div class="meaning">Терпение.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">مَاءٌ　⌄</button>
+<div class="meaning">Вода.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">سَاعَدَ　⌄</button>
+<div class="meaning">Он помог. Настоящее время: يُسَاعِدُ. Масдар: مُسَاعَدَةٌ.</div>
+</div>
+
+<div class="word">
+<button onclick="meaning(this)">طَرِيقٌ　⌄</button>
+<div class="meaning">Дорога, путь. Множественное число: طُرُقٌ.</div>
+</div>
+
+</div>
+</section>
+
+<!-- УРОКИ -->
+
+<section id="lessons" class="section">
+
+<h2>🎓 Уроки</h2>
+
+<div class="card">
+<h3>Урок 1. Чтение</h3>
+<p>Прочитай арабскую историю вслух. Обрати внимание на огласовки.</p>
+</div>
+
+<div class="card">
+<h3>Урок 2. Новые слова</h3>
+<p>Изучи слова из словаря. Попробуй вспомнить перевод, прежде чем нажать на слово.</p>
+</div>
+
+<div class="card">
+<h3>Урок 3. Глаголы</h3>
+<p>Изучай три основные формы глагола:</p>
+<p class="arabic">مَاضٍ — مُضَارِعٌ — أَمْرٌ</p>
+<p>Прошедшее время — настоящее/будущее время — повелительное наклонение.</p>
+</div>
+
+<div class="card">
+<h3>Урок 4. Понимание текста</h3>
+<p>Попробуй пересказать историю на арабском языке, используя новые слова.</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<p>الْفُصْحَى</p>
+<p>Изучай арабский с любовью к знаниям</p>
+</footer>
 
 <script>
-function changeColor(color) {
-  document.getElementById('arabic').style.color = color;
+
+function show(id, button) {
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) {
+    button.classList.add('active');
+  }
 }
+
+function meaning(button) {
+  const box = button.nextElementSibling;
+  box.classList.toggle('visible');
+}
+
 </script>
+
 </body>
 </html>
