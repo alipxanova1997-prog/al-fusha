@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الْفُصْحَى — Аль-Фусха</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: #f3f1e9;
+  color: #303832;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+}
+h1 {
+  text-align: center;
+  color: #53766a;
+}
+.subtitle {
+  text-align: center;
+  color: #777;
+}
+h2 {
+  text-align: center;
+  margin-top: 30px;
+}
+.arabic {
+  direction: rtl;
+  text-align: right;
+  font-size: 27px;
+  line-height: 2.2;
+  margin-top: 20px;
+}
+.translation {
+  border-top: 1px solid #ddd;
+  margin-top: 25px;
+  padding-top: 18px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+button {
+  padding: 12px 17px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #53766a;
+  color: white;
+  font-size: 15px;
+}
+.center { text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>الْفُصْحَى</h1>
+<p class="subtitle">Изучение классического арабского языка</p>
+
+<h2>التَّاجِرُ وَالْحَكِيمُ</h2>
+
+<div class="arabic" id="arabic">
+كَانَ تَاجِرٌ يَعِيشُ فِي مَدِينَةٍ صَغِيرَةٍ، وَكَانَ يَطْلُبُ الرِّزْقَ بِالصِّدْقِ وَالْأَمَانَةِ.
+</div>
+
+<div class="translation">
+<strong>Перевод:</strong><br>
+Жил-был торговец в небольшом городе. Он искал пропитание честностью и добросовестностью.
+</div>
+
+<div class="center">
+<h3>Цвет арабского текста</h3>
+<button onclick="changeColor('#303832')">Чёрный</button>
+<button onclick="changeColor('#53766a')">Зелёный</button>
+<button onclick="changeColor('#315b91')">Синий</button>
+</div>
+
+</div>
+
+<script>
+function changeColor(color) {
+  document.getElementById('arabic').style.color = color;
+}
+</script>
+</body>
+</html>
