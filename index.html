@@ -229,7 +229,13 @@ pages:[
 let currentBook = 0;
 let currentPage = 0;
 let currentWord = "";
-let words = JSON.parse(localStorage.getItem("alfushaWords") || "[]");
+let words = [];
+try {
+  const savedWords = JSON.parse(localStorage.getItem("alfushaWords") || "[]");
+  words = Array.isArray(savedWords) ? savedWords : [];
+} catch (error) {
+  words = [];
+}
 let returnToReader = false;
 
 const dictionary = {
