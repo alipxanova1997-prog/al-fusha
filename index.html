@@ -1133,7 +1133,7 @@ window.addEventListener("pointerup", event => {
   if (swipeStartX === null) return;
   const delta = event.clientX - swipeStartX;
   swipeStartX = null;
-  if (Math.abs(delta) < 12) return;
+  if (Math.abs(delta) < 10) return;
   suppressPageClick = true;
   const total = books[currentBook].pages.length * 2;
   if (delta < 0 && currentPage < total - 1) {
