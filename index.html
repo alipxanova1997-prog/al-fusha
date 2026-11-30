@@ -246,6 +246,38 @@ header{text-align:center;padding:28px 12px 18px}
 #books .cover-arabic{display:none!important}
 @media(max-width:420px){#books .cover,#books .cover-2,#books .cover-3,#books .cover-4{min-height:245px}}
 
+
+/* Демо новой библиотеки: отдельный экран, не меняющий старую библиотеку */
+#demoLaunch{display:block;margin:0 auto 24px;padding:12px 20px;border:1px solid #b6cbbb;border-radius:24px;background:#fffdf6;color:#315b43;font-size:15px;box-shadow:0 3px 9px #29453618}
+#newLibraryDemo{display:none;max-width:900px;margin:0 auto;padding:10px 16px 40px}
+.demo-head{text-align:center;margin:8px 0 22px}
+.demo-head h2{color:#315b43;margin:8px 0;font-size:25px}
+.demo-head p{color:#718477;font:14px Arial,sans-serif;margin:0}
+.demo-back{display:block;margin:0 auto 18px;border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 18px}
+.demo-level{margin:20px 0 28px;padding:15px 13px 10px;border:1px solid #cbd9ce;border-radius:16px;background:linear-gradient(145deg,#ffffffb8,#eaf2ebaa);box-shadow:0 5px 16px #405b4812}
+.demo-level h3{margin:0 0 4px;color:#315b43;font-size:19px}
+.demo-level p{margin:0 0 14px;color:#718477;font:12px Arial,sans-serif}
+.demo-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px;padding:8px 8px 15px;position:relative}
+.demo-shelf:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:3px;background:linear-gradient(180deg,#d9b477,#9a6a3e 65%,#684326);box-shadow:0 5px 7px #263b2d33,inset 0 2px 2px #fff4c477}
+.demo-book{min-width:0;border:0;background:transparent;padding:0 0 10px;cursor:pointer;text-align:center;color:#294536}
+.demo-cover{height:142px;border-radius:7px 12px 12px 7px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 7px;box-sizing:border-box;border:3px double #e6d09a;box-shadow:4px 6px 10px #17251d40,inset 7px 0 8px #ffffff20;position:relative;overflow:hidden}
+.demo-cover:before{content:"";position:absolute;inset:7px;border:1px solid #f0dfb5a8;border-radius:4px;pointer-events:none}
+.demo-cover span{font-size:30px;color:#f5e5bb;text-shadow:0 2px 4px #0007}
+.demo-cover b{font:700 14px Georgia,serif;color:#fff0ce;margin-top:8px;text-shadow:0 1px 3px #0008}
+.demo-cover small{font:11px Arial,sans-serif;color:#f8ebd1;margin-top:5px}
+.demo-cover.blue{background:linear-gradient(145deg,#80b6c6,#3d7085 55%,#23495b)}
+.demo-cover.ivory{background:linear-gradient(145deg,#d8cba7,#a58d61 55%,#69543b)}
+.demo-cover.green{background:linear-gradient(145deg,#4b8767,#20563e 55%,#103522)}
+.demo-cover.berry{background:linear-gradient(145deg,#9a6172,#653849 55%,#3c2030)}
+.demo-cover.navy{background:linear-gradient(145deg,#455e7e,#263c5c 55%,#15243c)}
+.demo-cover.charcoal{background:linear-gradient(145deg,#68635e,#383633 55%,#201f1d)}
+.demo-book em{display:block;font:12px Arial,sans-serif;font-style:normal;margin-top:7px;line-height:1.3}
+.demo-detail{display:none;margin:18px 0;padding:16px;border-radius:13px;background:#fffdf6;border:1px solid #d5dfd7;text-align:center}
+.demo-detail strong{display:block;color:#315b43;font-size:18px;margin-bottom:6px}
+.demo-detail p{font:13px Arial,sans-serif;color:#607566;margin:0 0 12px}
+.demo-detail button{border:0;border-radius:20px;background:#315b43;color:white;padding:10px 18px}
+@media(max-width:420px){#newLibraryDemo{padding-left:10px;padding-right:10px}.demo-shelf{gap:10px 8px;padding-left:4px;padding-right:4px}.demo-cover{height:128px;padding:7px 4px}.demo-cover span{font-size:25px}.demo-cover b{font-size:12px}.demo-book em{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -254,6 +286,29 @@ header{text-align:center;padding:28px 12px 18px}
 <div class="subtitle">БИБЛИОТЕКА КЛАССИЧЕСКОГО АРАБСКОГО</div>
 </header>
 <h2 id="libraryTitle">Выбери книгу</h2>
+
+<button id="demoLaunch" type="button">✨ Посмотреть новую библиотеку — демо</button>
+<section id="newLibraryDemo">
+<button class="demo-back" id="demoBack" type="button">← Вернуться к нынешней библиотеке</button>
+<div class="demo-head"><div class="logo">الْفُصْحَى</div><h2>Моя библиотека</h2><p>Выбери свой уровень и отправляйся читать</p></div>
+<section class="demo-level"><h3>١. Начинающий — الْمُبْتَدِئُ</h3><p>Короткие истории, диалоги и первые шаги в фусха</p><div class="demo-shelf">
+<button class="demo-book" data-title="Первые истории" data-info="Короткие рассказы с понятными предложениями и базовой лексикой."><div class="demo-cover blue"><span>❧</span><b>Первые истории</b><small>الْقِصَصُ الْأُولَى</small></div><em>Первые истории</em></button>
+<button class="demo-book" data-title="Живые диалоги" data-info="Диалоги на литературном арабском: приветствия, вопросы и повседневные ситуации."><div class="demo-cover ivory"><span>❝</span><b>Живые диалоги</b><small>حِوَارَاتٌ</small></div><em>Диалоги</em></button>
+<button class="demo-book" data-title="Словарь читателя" data-info="Частотные слова, корни и простые примеры употребления."><div class="demo-cover green"><span>✧</span><b>Словарь читателя</b><small>مُفْرَدَاتٌ</small></div><em>Словарь</em></button>
+</div></section>
+<section class="demo-level"><h3>٢. Продвинутый — الْمُتَقَدِّمُ</h3><p>Литературные истории, история и познавательные тексты</p><div class="demo-shelf">
+<button class="demo-book" data-title="Тайны мудрости" data-info="Загадочные восточные истории с неожиданными развязками, диалогами и мудрыми выводами."><div class="demo-cover green"><span>۞</span><b>Тайны мудрости</b><small>أَسْرَارُ الْحِكْمَةِ</small></div><em>Загадочные истории</em></button>
+<button class="demo-book" data-title="Летописи Востока" data-info="Истории городов, путешественников, правителей и учёных в литературном изложении."><div class="demo-cover berry"><span>☼</span><b>Летописи Востока</b><small>تَارِيخُ الشَّرْقِ</small></div><em>История</em></button>
+<button class="demo-book" data-title="Мир открытий" data-info="Научно-популярные тексты о природе, открытиях и великих исследователях."><div class="demo-cover navy"><span>✧</span><b>Мир открытий</b><small>عَالَمُ الِاكْتِشَافَاتِ</small></div><em>Наука</em></button>
+</div></section>
+<section class="demo-level"><h3>٣. Профи — الْمُحْتَرِفُ</h3><p>Оригинальные сложные тексты и глубокий языковой разбор</p><div class="demo-shelf">
+<button class="demo-book" data-title="Сокровища классики" data-info="Фрагменты классической арабской литературы с подробным разбором языка и стиля."><div class="demo-cover charcoal"><span>۞</span><b>Сокровища классики</b><small>تُرَاثٌ أَدَبِيٌّ</small></div><em>Классическая литература</em></button>
+<button class="demo-book" data-title="Основы медицины" data-info="Тексты по истории медицины и научной терминологии на арабском языке."><div class="demo-cover navy"><span>⚕</span><b>Основы медицины</b><small>الطِّبُّ</small></div><em>Медицина</em></button>
+<button class="demo-book" data-title="Искусство красноречия" data-info="Риторика, стилистика, сложные конструкции и тонкие смысловые оттенки."><div class="demo-cover berry"><span>❦</span><b>Красноречие</b><small>الْبَلَاغَةُ</small></div><em>Риторика</em></button>
+</div></section>
+<div class="demo-detail" id="demoDetail"><strong id="demoDetailTitle"></strong><p id="demoDetailInfo"></p><button id="demoDetailClose" type="button">Понятно</button></div>
+</section>
+
 <section id="books">
 <button class="book" data-book="0"><div class="cover">
 <div class="cover-symbol">✧</div>
@@ -1449,6 +1504,39 @@ window.addEventListener("pointerup", event => {
   }
 });
 window.addEventListener("pointercancel", () => { swipeStartX = null; });
+
+const demoLaunch=document.getElementById("demoLaunch");
+const newLibraryDemo=document.getElementById("newLibraryDemo");
+demoLaunch.addEventListener("click",()=>{
+ document.getElementById("books").style.display="none";
+ document.getElementById("libraryTitle").style.display="none";
+ document.getElementById("wordsBtn").style.display="none";
+ reader.style.display="none";
+ document.getElementById("myWords").style.display="none";
+ demoLaunch.style.display="none";
+ newLibraryDemo.style.display="block";
+ window.scrollTo(0,0);
+});
+document.getElementById("demoBack").addEventListener("click",()=>{
+ newLibraryDemo.style.display="none";
+ demoLaunch.style.display="block";
+ document.getElementById("books").style.display="grid";
+ document.getElementById("libraryTitle").style.display="block";
+ document.getElementById("wordsBtn").style.display="block";
+ window.scrollTo(0,0);
+});
+document.querySelectorAll(".demo-book").forEach(book=>{
+ book.addEventListener("click",()=>{
+  document.getElementById("demoDetailTitle").textContent=book.dataset.title;
+  document.getElementById("demoDetailInfo").textContent=book.dataset.info;
+  document.getElementById("demoDetail").style.display="block";
+  document.getElementById("demoDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+});
+document.getElementById("demoDetailClose").addEventListener("click",()=>{
+ document.getElementById("demoDetail").style.display="none";
+});
+
 </script>
 </body>
 </html>
