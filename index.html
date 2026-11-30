@@ -138,6 +138,21 @@ header{text-align:center;padding:28px 12px 18px}
     repeating-linear-gradient(7deg,transparent 0 5px,#ffffff08 6px,transparent 8px),
     linear-gradient(135deg,#805d76,#553b55 52%,#302238);
 }
+
+/* Настоящие иллюстрированные обложки из репозитория */
+.cover,
+.cover-2,
+.cover-3,
+.cover-4{
+  background-image:linear-gradient(180deg,#00000010 0%,#00000018 100%),url("oblozhka_1_golubaya.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.cover-2{background-image:linear-gradient(180deg,#00000008 0%,#00000018 100%),url("oblozhka_2_izumrudnaya.png")}
+.cover-3{background-image:linear-gradient(180deg,#00000008 0%,#00000018 100%),url("oblozhka_3_bordovaya.png")}
+.cover-4{background-image:linear-gradient(180deg,#00000008 0%,#00000018 100%),url("oblozhka_4_molochnaya.png")}
+
 .book:active{transform:scale(.97) rotateY(-3deg)}
 @media(max-width:420px){.cover{min-height:245px;padding:24px 10px}.cover-arabic{font-size:24px}}
 
