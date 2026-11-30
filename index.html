@@ -234,6 +234,15 @@ header{text-align:center;padding:28px 12px 18px}
   #books .book:before{left:-9px;right:-9px;bottom:-23px}
 }
 
+
+/* Обложки: ровное центрирование, чистая поверхность и мягко скруглённые боковые грани */
+#books .book{width:100%;min-width:0;display:block;padding:0;margin:0 0 26px;justify-self:stretch;align-self:stretch;transform:none;perspective:900px}
+#books .cover,#books .cover-2,#books .cover-3,#books .cover-4{width:100%;min-height:285px;margin:0 auto;display:block;position:relative;box-sizing:border-box;overflow:hidden;border:0;border-radius:12px 18px 18px 12px;background-size:100% 100%;background-position:50% 50%;background-repeat:no-repeat;box-shadow:5px 7px 13px #17251d55,inset 5px 0 7px #ffffff22,inset -4px 0 7px #00000025}
+#books .cover:before,#books .cover-2:before,#books .cover-3:before,#books .cover-4:before{content:"";display:block!important;position:absolute;z-index:3;top:0;bottom:0;left:0;right:auto;width:11px;inset:0 auto 0 0;border:0;border-radius:12px 0 0 12px;background:linear-gradient(90deg,#00000042 0%,#ffffff24 35%,#ffffff08 100%);box-shadow:1px 0 3px #00000020;pointer-events:none}
+#books .cover:after,#books .cover-2:after,#books .cover-3:after,#books .cover-4:after{content:none!important;display:none!important}
+#books .cover-arabic{top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 34px);margin:0;text-align:center}
+@media(max-width:420px){#books .cover,#books .cover-2,#books .cover-3,#books .cover-4{min-height:245px}}
+
 </style>
 </head>
 <body>
