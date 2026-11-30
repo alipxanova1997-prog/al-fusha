@@ -156,34 +156,46 @@ header{text-align:center;padding:28px 12px 18px}
 .book:active{transform:scale(.97) rotateY(-3deg)}
 @media(max-width:420px){.cover{min-height:245px;padding:24px 10px}.cover-arabic{font-size:24px}}
 
-/* Ровная центральная плашка для названия поверх иллюстрации */
-.cover{position:relative}
+/* Чистая обложка: без прежних CSS-узоров и декоративных элементов */
+.cover,.cover-2,.cover-3,.cover-4{
+  position:relative;
+  box-sizing:border-box;
+  border:0;
+  border-radius:14px;
+  overflow:hidden;
+  background-size:100% 100%;
+  background-position:center center;
+  background-repeat:no-repeat;
+  box-shadow:0 7px 15px #17251d55;
+}
+.cover:before,.cover:after{content:none!important;display:none!important}
+.cover-symbol,.cover-name{display:none!important}
 .cover-arabic{
   position:absolute;
-  z-index:3;
+  z-index:4;
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:calc(100% - 58px);
-  box-sizing:border-box;
+  width:calc(100% - 30px);
   margin:0;
-  padding:12px 8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  padding:0;
+  box-sizing:border-box;
+  display:block;
   text-align:center;
   direction:rtl;
+  color:#f4dfaa;
+  font-size:27px;
+  font-weight:700;
   line-height:1.8;
-  border:1px solid #e8d39b;
-  border-radius:8px;
-  background:rgba(13,28,34,.78);
-  box-shadow:0 3px 12px #0008,inset 0 0 0 2px #e8d39b22;
-  backdrop-filter:blur(4px);
+  text-shadow:0 1px 2px #392711,0 2px 7px #000b;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:none;
 }
-.cover-symbol{position:relative;z-index:2}
-.cover-name{position:relative;z-index:2}
 @media(max-width:420px){
-  .cover-arabic{width:calc(100% - 48px);font-size:23px;padding:10px 6px}
+  .cover-arabic{font-size:23px;width:calc(100% - 24px)}
 }
 
 
