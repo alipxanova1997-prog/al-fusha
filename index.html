@@ -157,7 +157,7 @@ header{text-align:center;padding:28px 12px 18px}
 #books .book:after{
   left:-18px;
   right:-18px;
-  bottom:-5px;
+  bottom:0px;
   height:16px;
   border-radius:3px 3px 7px 7px;
   background:linear-gradient(180deg,#e1bd7b 0%,#bd8b4e 20%,#986638 58%,#674326 100%);
@@ -166,15 +166,15 @@ header{text-align:center;padding:28px 12px 18px}
 #books .book:before{
   left:-13px;
   right:-13px;
-  bottom:-11px;
+  bottom:-7px;
   height:7px;
   background:linear-gradient(90deg,#654326,#b9844c 18%,#dfb875 50%,#a87541 82%,#53351f);
   box-shadow:0 4px 6px #17251d44;
 }
 @media(max-width:420px){
   #books{column-gap:24px;row-gap:36px;padding-left:22px;padding-right:22px}
-  #books .book:after{left:-13px;right:-13px}
-  #books .book:before{left:-9px;right:-9px}
+  #books .book:after{left:-13px;right:-13px;bottom:0px}
+  #books .book:before{left:-9px;right:-9px;bottom:-7px}
 }
 
 </style>
