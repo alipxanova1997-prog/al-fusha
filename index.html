@@ -68,6 +68,79 @@ header{text-align:center;padding:28px 12px 18px}
 #pageTurn {
   background: var(--paper-turn-bg) !important;
 }
+
+/* Более реалистичные переплёты книг: кожа, корешок и золотое тиснение */
+.book{filter:drop-shadow(3px 7px 5px #17251d55);transform-style:preserve-3d}
+.cover{
+  border:1px solid #d6b875;
+  border-radius:4px 13px 13px 4px;
+  background:
+    linear-gradient(90deg,#0007 0,#ffffff20 3%,transparent 9%,transparent 88%,#0004 100%),
+    radial-gradient(ellipse at 48% 42%,#ffffff12 0%,transparent 56%),
+    repeating-linear-gradient(7deg,transparent 0 5px,#ffffff08 6px,transparent 8px),
+    linear-gradient(135deg,#286044 0%,#17452f 43%,#092a1c 100%);
+  box-shadow:
+    8px 10px 18px #17251d66,
+    inset 5px 0 5px #ffffff28,
+    inset -5px 0 8px #0005,
+    inset 0 0 0 3px #d8bd7a,
+    inset 0 0 0 5px #3a2818,
+    inset 0 0 0 6px #f0d99b88;
+}
+.cover:before{
+  inset:13px;
+  border:1px solid #e8d39b;
+  border-radius:3px 9px 9px 3px;
+  background:
+    radial-gradient(circle at 0 0,transparent 0 9px,#e6cf9366 10px,transparent 11px),
+    radial-gradient(circle at 100% 0,transparent 0 9px,#e6cf9366 10px,transparent 11px),
+    radial-gradient(circle at 0 100%,transparent 0 9px,#e6cf9366 10px,transparent 11px),
+    radial-gradient(circle at 100% 100%,transparent 0 9px,#e6cf9366 10px,transparent 11px),
+    repeating-linear-gradient(45deg,transparent 0 11px,#e6d09a0b 12px 13px);
+  box-shadow:inset 0 0 0 3px #ffffff0a,0 0 0 1px #0004;
+}
+.cover:after{
+  content:"❧  ۞  ❧";
+  bottom:18px;
+  font-size:20px;
+  letter-spacing:4px;
+  color:#f0d99c;
+  text-shadow:0 1px 1px #4c3518,0 0 7px #f2d89a88;
+}
+.cover-symbol{
+  font-size:48px;
+  color:#f0d99c;
+  text-shadow:0 1px 1px #3d2913,0 0 9px #f0d99a88;
+}
+.cover-arabic{
+  color:#fff0c8;
+  text-shadow:0 2px 2px #24170c,0 0 8px #f4dfaa55;
+}
+.cover-name{
+  color:#f1dfb8;
+  text-shadow:0 1px 2px #17100a;
+}
+.cover-2{
+  background:
+    linear-gradient(90deg,#0007 0,#ffffff20 3%,transparent 9%,transparent 88%,#0004 100%),
+    repeating-linear-gradient(7deg,transparent 0 5px,#ffffff08 6px,transparent 8px),
+    linear-gradient(135deg,#557f8b,#294e60 52%,#142e40);
+}
+.cover-3{
+  background:
+    linear-gradient(90deg,#0007 0,#ffffff20 3%,transparent 9%,transparent 88%,#0004 100%),
+    repeating-linear-gradient(7deg,transparent 0 5px,#ffffff08 6px,transparent 8px),
+    linear-gradient(135deg,#9b7950,#684a30 52%,#382719);
+}
+.cover-4{
+  background:
+    linear-gradient(90deg,#0007 0,#ffffff20 3%,transparent 9%,transparent 88%,#0004 100%),
+    repeating-linear-gradient(7deg,transparent 0 5px,#ffffff08 6px,transparent 8px),
+    linear-gradient(135deg,#805d76,#553b55 52%,#302238);
+}
+.book:active{transform:scale(.97) rotateY(-3deg)}
+@media(max-width:420px){.cover{min-height:245px;padding:24px 10px}.cover-arabic{font-size:24px}}
+
 </style>
 </head>
 <body>
