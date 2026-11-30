@@ -1,23 +1,23 @@
 
 {
-  "name": "Аль-Фусха",
+  "name": "الْفُصْحَى — Аль-Фусха",
   "short_name": "Аль-Фусха",
-  "description": "Изучение классического арабского языка",
+  "description": "Библиотека арабских книг",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#003b20",
-  "theme_color": "#003b20",
+  "background_color": "#fffaf0",
+  "theme_color": "#dcebe0",
   "icons": [
     {
-      "src": "./icon-192(1).png",
-      "sizes":"192x192",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src":"./icon-512(1).png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
