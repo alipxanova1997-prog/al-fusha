@@ -1159,20 +1159,30 @@ page.addEventListener("pointerdown", event => {
   swipeStartX = event.clientX;
 });
 let phraseSelectionTimer = null;
+let lastPhraseSelection = "";
 document.addEventListener("selectionchange", () => {
   clearTimeout(phraseSelectionTimer);
+  const selected = window.getSelection();
+  if (!selected || selected.isCollapsed) {
+    lastPhraseSelection = "";
+    return;
+  }
   phraseSelectionTimer = setTimeout(() => {
-    const selected = window.getSelection();
-    const selectedText = selected ? selected.toString().trim().replace(/\s+/g, " ") : "";
-    if (!selectedText || !/\s/.test(selectedText) || !selected.rangeCount) return;
-    const range = selected.getRangeAt(0);
-    const node = range.commonAncestorContainer;
-    const parent = node.nodeType === 1 ? node : node.parentElement;
-    if (parent && arabicText.contains(parent) && arabicText.style.display !== "none") {
-      suppressPageClick = true;
-      openWord(selectedText);
-    }
-  }, 300);
+    const currentSelection = window.getSelection();
+    if (!currentSelection || currentSelection.isCollapsed || !currentSelection.rangeCount) return;
+    const selectedText = currentSelection.toString().trim().replace(/\s+/g, " ");
+    if (!selectedText || !/\s/.test(selectedText)) return;
+    const anchorInside = currentSelection.anchorNode && arabicText.contains(currentSelection.anchorNode);
+    const focusInside = currentSelection.focusNode && arabicText.contains(currentSelection.focusNode);
+    const range = currentSelection.getRangeAt(0);
+    let rangeInside = false;
+    try { rangeInside = range.intersectsNode(arabicText); } catch (e) {}
+    if (!(anchorInside || focusInside || rangeInside) || arabicText.style.display === "none") return;
+    if (selectedText === lastPhraseSelection) return;
+    lastPhraseSelection = selectedText;
+    suppressPageClick = true;
+    openWord(selectedText);
+  }, 500);
 });
 
 window.addEventListener("pointerup", event => {
