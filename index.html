@@ -30,7 +30,7 @@ header{text-align:center;padding:28px 12px 18px}
 .reader-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .small-button{border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 15px;font-size:14px}
 #storyTitle{text-align:center;color:#315b43;font-size:21px;margin:20px 0}
-#page{min-height:510px;background:#fffdf6;border:1px solid #e1d8c4;border-radius:4px 12px 12px 4px;box-shadow:0 5px 18px #52695a35,inset 8px 0 10px #d9d0bd33;padding:35px 22px;transform-origin:left center}
+#page{min-height:510px;background:linear-gradient(90deg,#f3eddd 0,#fffdf6 4%,#fffdf6 96%,#eee5d2 100%);border:1px solid #e1d8c4;border-radius:3px 10px 10px 3px;box-shadow:0 7px 22px #52695a35,inset 12px 0 13px #d9d0bd38,inset -3px 0 5px #cfc4ae55;padding:35px 22px;position:relative;overflow:hidden;transform-style:preserve-3d;perspective:1400px;touch-action:pan-y}#page:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,#d9cfb9aa,transparent);pointer-events:none}#page>*:not(#pageTurn){position:relative;z-index:1}#pageTurn{position:absolute;z-index:5;inset:0;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%);box-shadow:0 0 22px #40382735;opacity:0}#pageTurn.turn-next{transform-origin:left center;animation:paperNext .62s cubic-bezier(.22,.68,.2,1) both}#pageTurn.turn-prev{transform-origin:right center;animation:paperPrev .62s cubic-bezier(.22,.68,.2,1) both}#pageTurn:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#6f604833 100%);backface-visibility:hidden}@keyframes paperNext{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:10px 0 28px #40382755}100%{opacity:0;transform:rotateY(-178deg);box-shadow:none}}@keyframes paperPrev{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:-10px 0 28px #40382755}100%{opacity:0;transform:rotateY(178deg);box-shadow:none}}
 #arabicText{direction:rtl;text-align:justify;font-size:27px;line-height:2.25;color:#202e25;font-family:"Times New Roman",serif}
 .word{cursor:pointer;border-radius:4px}
 .word:active{background:#dcebdd}
@@ -93,6 +93,7 @@ header{text-align:center;padding:28px 12px 18px}
 </div>
 <h2 id="storyTitle"></h2>
 <div id="page">
+<div id="pageTurn" aria-hidden="true"></div>
 <div id="arabicText"></div>
 <div id="translation"></div>
 </div>
@@ -940,6 +941,9 @@ function renderArabic(text) {
   }).join("");
 }
 
+let turnDirection = "next";
+let swipeStartX = null;
+
 function showPage() {
   const book = books[currentBook];
   const arabicPages = getArabicPages(book);
@@ -947,9 +951,10 @@ function showPage() {
   const total = arabicPages.length + russianPages.length;
 
   storyTitle.textContent = book.title;
-  page.classList.remove("turning");
-  void page.offsetWidth;
-  page.classList.add("turning");
+  const pageTurn = document.getElementById("pageTurn");
+  pageTurn.className = "";
+  void pageTurn.offsetWidth;
+  pageTurn.className = turnDirection === "prev" ? "turn-prev" : "turn-next";
 
   if (currentPage < arabicPages.length) {
     arabicText.style.display = "block";
@@ -994,6 +999,7 @@ document.getElementById("nextBtn").addEventListener("click", () => {
   const total = books[currentBook].pages.length * 2;
   if (currentPage < total - 1) {
     currentPage++;
+    turnDirection = "next";
     showPage();
   }
 });
@@ -1001,6 +1007,7 @@ document.getElementById("nextBtn").addEventListener("click", () => {
 document.getElementById("prevBtn").addEventListener("click", () => {
   if (currentPage > 0) {
     currentPage--;
+    turnDirection = "prev";
     showPage();
   }
 });
@@ -1096,13 +1103,6 @@ document.getElementById("closeWords").addEventListener("click", () => {
 
 const animationStyle = document.createElement("style");
 animationStyle.textContent = `
-  .turning {
-    animation: pageTurn .35s ease;
-  }
-  @keyframes pageTurn {
-    0% { opacity: .55; transform: perspective(900px) rotateY(-5deg); }
-    100% { opacity: 1; transform: perspective(900px) rotateY(0deg); }
-  }
   .word {
     cursor: pointer;
     border-bottom: 1px dotted #719b83;
@@ -1118,7 +1118,25 @@ page.addEventListener("click", event => {
   const total = books[currentBook].pages.length * 2;
   if (currentPage < total - 1) {
     currentPage++;
+    turnDirection = "next";
     showPage();
+  }
+});
+
+page.addEventListener("pointerdown", event => {
+  if (event.target.closest(".word")) return;
+  swipeStartX = event.clientX;
+});
+page.addEventListener("pointerup", event => {
+  if (swipeStartX === null || event.target.closest(".word")) return;
+  const delta = event.clientX - swipeStartX;
+  swipeStartX = null;
+  if (Math.abs(delta) < 55) return;
+  const total = books[currentBook].pages.length * 2;
+  if (delta < 0 && currentPage < total - 1) {
+    currentPage++; turnDirection = "next"; showPage();
+  } else if (delta > 0 && currentPage > 0) {
+    currentPage--; turnDirection = "prev"; showPage();
   }
 });
 </script>
