@@ -1158,27 +1158,28 @@ page.addEventListener("pointerdown", event => {
   if (event.target.closest("#arabicText")) { swipeStartX = null; return; }
   swipeStartX = event.clientX;
 });
+let phraseSelectionTimer = null;
+document.addEventListener("selectionchange", () => {
+  clearTimeout(phraseSelectionTimer);
+  phraseSelectionTimer = setTimeout(() => {
+    const selected = window.getSelection();
+    const selectedText = selected ? selected.toString().trim().replace(/\s+/g, " ") : "";
+    if (!selectedText || !/\s/.test(selectedText) || !selected.rangeCount) return;
+    const range = selected.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    const parent = node.nodeType === 1 ? node : node.parentElement;
+    if (parent && arabicText.contains(parent) && arabicText.style.display !== "none") {
+      suppressPageClick = true;
+      openWord(selectedText);
+    }
+  }, 300);
+});
+
 window.addEventListener("pointerup", event => {
-  // На телефоне браузер завершает выделение текста сразу после pointerup,
-  // поэтому проверяем его с небольшой задержкой.
-  const hadTextGesture = event.target && event.target.closest &&
-    event.target.closest("#arabicText");
-  if (hadTextGesture) {
+  if (event.target && event.target.closest && event.target.closest("#arabicText")) {
     swipeStartX = null;
-    setTimeout(() => {
-      const selected = window.getSelection();
-      const selectedText = selected ? selected.toString().trim().replace(/\s+/g, " ") : "";
-      const range = selected && selected.rangeCount ? selected.getRangeAt(0) : null;
-      const node = range ? range.commonAncestorContainer : null;
-      const parent = node && (node.nodeType === 1 ? node : node.parentElement);
-      if (selectedText && parent && arabicText.contains(parent)) {
-        suppressPageClick = true;
-        openWord(selectedText);
-      }
-    }, 80);
     return;
   }
-
   if (swipeStartX === null) return;
   const delta = event.clientX - swipeStartX;
   swipeStartX = null;
