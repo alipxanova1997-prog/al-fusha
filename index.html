@@ -280,6 +280,57 @@ header{text-align:center;padding:28px 12px 18px}
 
 
 /* Основной экран новой библиотеки */
+
+/* Современный интерфейс библиотеки Al-Fusha */
+header{padding:30px 16px 12px}
+header .logo{font-family:"Amiri",serif;font-size:44px;letter-spacing:.5px}
+header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
+#libraryTitle{font:700 26px Georgia,serif;letter-spacing:-.4px;margin:12px 0 7px;color:#294c3a}
+#newLibraryDemo{max-width:760px;padding:8px 18px 48px}
+.demo-head{text-align:center;margin:0 0 24px}
+.demo-head .logo{display:none}
+.demo-head p{font:13px Arial,sans-serif;color:#718477;letter-spacing:.2px}
+.demo-level{margin:13px 0;padding:17px 17px 16px;border:1px solid #ffffffb8;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#f4faf5a8);box-shadow:0 8px 24px #34554212, inset 0 1px 0 #ffffffd9;backdrop-filter:blur(8px);transition:transform .2s ease,box-shadow .2s ease}
+.demo-level:has(.level-toggle[aria-expanded="true"]){box-shadow:0 12px 28px #34554220, inset 0 1px 0 #ffffff}
+.level-toggle{gap:12px;padding:2px 0;color:#294c3a;font:600 17px Arial,sans-serif;letter-spacing:-.25px}
+.level-toggle span{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #d6e4d9;border-radius:50%;background:#ffffffa8;color:#52735d;font:20px Arial,sans-serif;transition:transform .2s ease,background .2s ease}
+.level-toggle[aria-expanded="true"] span{background:#315b43;color:white;transform:rotate(180deg)}
+.demo-level>p{margin:5px 0 0;color:#7a8d7f;font:12px/1.5 Arial,sans-serif}
+.level-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 13px;padding:18px 2px 2px;margin-top:8px;animation:shelfReveal .25s ease both}
+@keyframes shelfReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.demo-shelf:after{display:none}
+.demo-book{padding:0 0 4px;color:#385542;transition:transform .2s ease}
+.demo-book:active{transform:scale(.97)}
+.demo-cover{height:166px;border:0;border-radius:12px 15px 15px 12px;box-shadow:0 8px 16px #17251d26,inset 5px 0 7px #ffffff25,inset -2px 0 0 #00000012;justify-content:center;padding:12px 8px}
+.demo-cover:before{inset:8px;border:1px solid #ffffff55;border-radius:7px}
+.demo-cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#00000028,#ffffff22);border-radius:12px 0 0 12px}
+.demo-cover span{font-size:27px}
+.demo-cover b{font:700 13px/1.35 Georgia,serif;margin-top:10px}
+.demo-cover small{font:10px/1.5 "Amiri",serif;margin-top:7px;text-align:center;overflow-wrap:anywhere}
+.demo-book em{font:11px/1.4 Arial,sans-serif;color:#536d5b;margin-top:9px}
+.demo-cover.blue{background:linear-gradient(150deg,#9acbd4 0%,#568fa0 52%,#315d70 100%)}
+.demo-cover.green{background:linear-gradient(150deg,#72a889 0%,#347456 52%,#1d4935 100%)}
+.demo-cover.berry{background:linear-gradient(150deg,#bd8798 0%,#875064 52%,#583246 100%)}
+.demo-cover.navy{background:linear-gradient(150deg,#758eae 0%,#405b7e 52%,#263c59 100%)}
+.demo-cover.charcoal{background:linear-gradient(150deg,#85817a 0%,#55534f 52%,#33322f 100%)}
+#wordsBtn{border-radius:16px;box-shadow:0 5px 16px #29453612}
+@media(max-width:520px){
+ header{padding-top:24px}
+ header .logo{font-size:40px}
+ #libraryTitle{font-size:24px;margin-top:10px}
+ #newLibraryDemo{padding-left:14px;padding-right:14px}
+ .demo-level{padding:15px 13px;border-radius:18px}
+ .level-toggle{font-size:15px}
+ .level-shelf{gap:13px 9px;padding-top:15px}
+ .demo-cover{height:138px;padding:9px 5px}
+ .demo-cover span{font-size:23px}
+ .demo-cover b{font-size:11px}
+ .demo-cover small{font-size:9px}
+ .demo-book em{font-size:10px}
+}
+@media(max-width:360px){.level-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.demo-level,.demo-book,.level-toggle span{transition:none}.level-shelf{animation:none}}
+
 #newLibraryDemo{display:block;max-width:900px;margin:0 auto;padding:10px 16px 40px}
 .demo-head{margin:8px 0 22px}
 .demo-level{padding:14px 13px 10px}
