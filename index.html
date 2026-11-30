@@ -6,153 +6,298 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Аль-Фусха — تعلم العربية</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#f5f0e6">
+<meta name="theme-color" content="#e4eee6">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #f5f2eb;
-  color: #333;
-  font-family: Arial, sans-serif;
+  background: #e4eee6;
+  color: #435b4c;
+  font-family: Georgia, serif;
 }
 
 header {
-  background: #f5f0e6;
-  color: #333;
   text-align: center;
-  padding: 25px 12px;
+  padding: 28px 12px;
+  background: #d7e8dd;
+  border-bottom: 1px solid #c2d6c9;
 }
 
 header h1 {
   margin: 0;
-  font-size: 29px;
+  font-size: 34px;
+  color: #385b46;
 }
 
 header p {
-  margin-bottom: 0;
+  margin: 7px 0 0;
+  color: #718779;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  background: #e8dfd0;
-  padding: 7px;
   gap: 5px;
+  padding: 9px;
+  background: #eaf1eb;
 }
 
 nav button {
   background: transparent;
-  color: white;
-  border: 1px solid #77958a;
+  color: #526b59;
+  border: 1px solid #bdcfc1;
   border-radius: 8px;
-  padding: 10px;
+  padding: 9px 12px;
   font-size: 13px;
 }
 
 nav button.active {
-  background: #d7c6a0;
-  color: #263d35;
+  background: #587761;
+  color: white;
 }
 
 main {
   max-width: 750px;
   margin: auto;
-  padding: 16px;
+  padding: 18px;
 }
 
-.section {
-  display: none;
+.section { display: none; }
+.section.active { display: block; }
+
+.intro {
+  text-align: center;
+  padding: 16px 5px 25px;
 }
 
-.section.active {
-  display: block;
-}
-
-.card {
-  background: white;
-  border-radius: 13px;
-  padding: 17px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #0000000c;
-}
-
-h2 {
-  color: #315b50;
-}
-
-h3 {
-  color: #315b50;
-}
-
-.arabic {
-  direction: rtl;
-  text-align: right;
-  font-size: 25px;
-  line-height: 2.2;
-  color: #263f35;
-  font-family: "Noto Naskh Arabic", "Amiri", serif;
-}
-
-.translation {
-  font-size: 17px;
-  line-height: 1.9;
-}
-
-.story-part {
-  background: #fff;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 15px 0;
-}
-
-.story-part h3 {
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 10px;
-}
-
-.word {
-  background: #f5f2eb;
-  border-radius: 10px;
-  padding: 13px;
-  margin: 10px 0;
-}
-
-.word button {
-  border: none;
-  background: none;
-  color: #315b50;
+.intro h2 {
   font-size: 22px;
-  cursor: pointer;
-  width: 100%;
-  text-align: right;
-  direction: rtl;
-  font-family: serif;
+  font-weight: normal;
 }
 
-.meaning {
-  display: none;
-  padding: 10px;
-  font-size: 16px;
-  color: #555;
-}
-
-.meaning.visible {
-  display: block;
-}
-
-.small {
-  color: #777;
+.intro p {
+  color: #829688;
+  line-height: 1.8;
   font-size: 14px;
 }
 
+.section-title {
+  text-align: center;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 15px 0 28px;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px 22px;
+  padding: 5px 5px 30px;
+}
+
+.book-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.book {
+  height: 205px;
+  position: relative;
+  margin: 0 7px 14px 13px;
+  border-radius: 3px 7px 7px 3px;
+  box-shadow: 5px 7px 12px #9aafa0;
+  transition: transform .2s;
+}
+
+.book-card:active .book {
+  transform: translateY(3px) scale(.98);
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 3px;
+  width: 13px;
+  height: calc(100% - 6px);
+  background: linear-gradient(90deg,#718c79,#b3c4b4);
+  border-radius: 3px 0 0 3px;
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 5px;
+  width: 6px;
+  height: calc(100% - 10px);
+  background: repeating-linear-gradient(
+    to bottom,#f8f0dc 0px,#f8f0dc 2px,#d8cbb1 3px
+  );
+}
+
+.cover {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #d8bd78;
+  outline: 1px solid #d8bd78;
+  outline-offset: -5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f5e8c5;
+  text-shadow: 1px 1px 2px #4d5545;
+}
+
+.cover::before,
+.cover::after {
+  content: "✧ ❧ ✧";
+  position: absolute;
+  color: #e5ca86;
+  font-size: 15px;
+  letter-spacing: 5px;
+}
+.cover::before { top: 13px; }
+.cover::after { bottom: 13px; }
+
+.arabic-title {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.cover small {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.green { background: linear-gradient(120deg,#284c39,#65856a); }
+.cream { background: linear-gradient(120deg,#9e8965,#d9c49b); }
+.sage { background: linear-gradient(120deg,#526f69,#91aaa0); }
+.rose { background: linear-gradient(120deg,#805c58,#b98e83); }
+
+.book-card h3 {
+  font-size: 15px;
+  font-weight: normal;
+  margin: 0 0 5px;
+}
+
+.book-card p {
+  font-size: 12px;
+  color: #829688;
+  margin: 0;
+}
+
+.card {
+  background: #f8f7f0;
+  border: 1px solid #d8e2d8;
+  border-radius: 12px;
+  padding: 17px;
+  margin: 14px 0;
+  box-shadow: 0 3px 9px #526b5910;
+}
+
+h2, h3 { color: #496653; }
+
+.back-button, .page-button {
+  background: #587761;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 14px;
+  margin: 5px;
+}
+
+.reader-heading {
+  text-align: center;
+  margin: 15px 0 20px;
+}
+
+.reader-heading h2 {
+  font-weight: normal;
+}
+
+.reader-heading p {
+  color: #819588;
+}
+
+.book-page {
+  background: #fffdf6;
+  border: 1px solid #dfd4bf;
+  border-radius: 5px;
+  padding: 22px 18px;
+  min-height: 390px;
+  box-shadow: 3px 5px 12px #81958830;
+  cursor: pointer;
+}
+
+.page-number {
+  text-align: center;
+  color: #a29378;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.page-arabic {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 24px;
+  line-height: 2.2;
+  color: #344d3d;
+}
+
+.page-arabic p {
+  margin: 0 0 18px;
+}
+
+.word {
+  cursor: pointer;
+  border-bottom: 1px dotted #a58d57;
+}
+
+.page-translation {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #554f43;
+  border-top: 1px solid #e6ddcc;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+
+.page-translation h3 {
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.word-info {
+  display: none;
+  background: #e8f0e8;
+  border: 1px solid #c5d8c8;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 15px 0;
+  line-height: 1.7;
+}
+
+.word-info.visible { display: block; }
+
+.reader-controls {
+  text-align: center;
+  padding: 15px 0;
+}
+
+#oldStory { display: none; }
+
 footer {
   text-align: center;
-  color: #777;
+  color: #819588;
   padding: 25px;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -161,292 +306,143 @@ footer {
 
 <header>
   <h1>الْفُصْحَى</h1>
-  <p>Аль-Фусха — изучаем классический арабский</p>
+  <p>Аль-Фусха — библиотека арабских книг</p>
   <p>تَعَلَّمِ اللُّغَةَ الْعَرَبِيَّةَ</p>
 </header>
 
 <nav>
-  <button class="active" onclick="show('home',this)">Главная</button>
-  <button onclick="show('texts',this)">Тексты</button>
-  <button onclick="show('stories',this)">Истории</button>
-  <button onclick="show('dictionary',this)">Словарь</button>
-  <button onclick="show('lessons',this)">Уроки</button>
+  <button class="active" onclick="showSection('home',this)">Библиотека</button>
+  <button onclick="showSection('texts',this)">Тексты</button>
+  <button onclick="showSection('dictionary',this)">Словарь</button>
+  <button onclick="showSection('lessons',this)">Уроки</button>
 </nav>
 
 <main>
 
-<!-- ГЛАВНАЯ -->
+<!-- БИБЛИОТЕКА -->
 
 <section id="home" class="section active">
 
-<div class="card">
-<h2>Добро пожаловать!</h2>
-<p>Это приложение создано для изучения классического арабского языка (الْفُصْحَى).</p>
-<p>Здесь ты сможешь читать истории, изучать слова, разбирать грамматику и расширять словарный запас.</p>
+<div class="intro">
+  <h2>عَالَمُ اللُّغَةِ الْعَرَبِيَّةِ</h2>
+  <p>Открой книгу и погрузись в мир классического арабского языка</p>
+</div>
+
+<h2 class="section-title">Моя библиотека</h2>
+
+<div class="books">
+
+<div class="book-card" onclick="openBook()">
+  <div class="book">
+    <div class="cover green">
+      <div class="arabic-title">الْحِكْمَةُ</div>
+      <small>حِكَايَاتٌ</small>
+    </div>
+  </div>
+  <h3>Мудрые истории</h3>
+  <p>Мудрость и наставления</p>
+</div>
+
+<div class="book-card" onclick="showMessage('Книга «Путь знаний» готовится к наполнению.')">
+  <div class="book">
+    <div class="cover cream">
+      <div class="arabic-title">الْعِلْمُ</div>
+      <small>قِصَصٌ</small>
+    </div>
+  </div>
+  <h3>Путь знаний</h3>
+  <p>Учёба и стремление к знаниям</p>
+</div>
+
+<div class="book-card" onclick="showMessage('Книга «Красота терпения» готовится к наполнению.')">
+  <div class="book">
+    <div class="cover sage">
+      <div class="arabic-title">الصَّبْرُ</div>
+      <small>حِكَايَاتٌ</small>
+    </div>
+  </div>
+  <h3>Красота терпения</h3>
+  <p>Стойкость и надежда</p>
+</div>
+
+<div class="book-card" onclick="showMessage('Книга «Истории жизни» готовится к наполнению.')">
+  <div class="book">
+    <div class="cover rose">
+      <div class="arabic-title">الْحَيَاةُ</div>
+      <small>قِصَصٌ</small>
+    </div>
+  </div>
+  <h3>Истории жизни</h3>
+  <p>Люди и жизненные уроки</p>
+</div>
+
+</div>
+</section>
+
+<!-- ЧТЕНИЕ КНИГИ -->
+
+<section id="reader" class="section">
+
+<button class="back-button" onclick="backToLibrary()">← К библиотеке</button>
+
+<div class="reader-heading">
+  <h2>الْحِكْمَةُ</h2>
+  <p>Мудрые истории</p>
 </div>
 
 <div class="card">
-<h2>Что будем изучать?</h2>
-<p>📖 Чтение арабских историй.</p>
-<p>🔤 Новые слова с огласовками.</p>
-<p>✍️ Перевод и понимание предложений.</p>
-<p>📚 Глаголы и грамматика.</p>
+  <h3>Оглавление</h3>
+  <p>1. الْحَكِيمُ وَالْفَلَّاحُ — Мудрец и земледелец</p>
+  <p class="small">Первая история · Учебный классический текст</p>
+</div>
+
+<div class="book-page" onclick="nextPage()">
+  <div id="pageContent"></div>
+  <div class="page-number" id="pageNumber"></div>
+  <p class="small" style="text-align:center">Нажми на страницу, чтобы перелистнуть →</p>
+</div>
+
+<div class="word-info" id="wordInfo"></div>
+
+<div class="reader-controls">
+  <button class="page-button" onclick="previousPage()">← Назад</button>
+  <button class="page-button" onclick="nextPage()">Далее →</button>
 </div>
 
 </section>
 
-<!-- ТЕКСТЫ -->
+<!-- ТЕКСТЫ: СТАРАЯ ИСТОРИЯ СОХРАНЕНА -->
 
 <section id="texts" class="section">
-
 <h2>Тексты для чтения</h2>
 
 <div class="card">
-<h3>Рекомендации по чтению</h3>
-<p>Сначала прочитай арабский текст самостоятельно.</p>
-<p>Попробуй понять его смысл, а затем переходи к русскому переводу.</p>
-<p>Выписывай незнакомые слова в словарь.</p>
+<h3>Рِحْلَةُ الْيَرْبُوعِ الصَّغِيرِ</h3>
+<p>Путешествие маленького тушканчика</p>
+<p>Твоя прежняя история остаётся в приложении. Позже перенесём её в отдельную книгу.</p>
 </div>
-
-<div class="card">
-<h3>История: رحلة اليربوع الصغير</h3>
-<p>Путешествие маленького тушканчика.</p>
-<button onclick="show('stories',document.querySelectorAll('nav button')[2])">
-Открыть историю
-</button>
-</div>
-
-</section>
-
-<!-- ИСТОРИИ -->
-
-<section id="stories" class="section">
-
-<h2>📖 Истории</h2>
-
-<div class="card">
-
-<h3>رِحْلَةُ الْيَرْبُوعِ الصَّغِيرِ</h3>
-<p class="small">Путешествие маленького тушканчика</p>
-
-<div class="story-part">
-
-<h3>النَّصُّ الْعَرَبِيُّ — Арабский текст</h3>
-
-<div class="arabic">
-
-<p>كَانَ يَعِيشُ يَرْبُوعٌ صَغِيرٌ فِي صَحْرَاءَ وَاسِعَةٍ.</p>
-
-<p>وَكَانَ يُحِبُّ الْمُغَامَرَةَ وَاسْتِكْشَافَ الْأَمَاكِنِ الْجَدِيدَةِ.</p>
-
-<p>وَفِي صَبَاحِ يَوْمٍ جَمِيلٍ، اسْتَيْقَظَ مُبَكِّرًا وَخَرَجَ مِنْ جُحْرِهِ.</p>
-
-<p>وَنَظَرَ إِلَى الشَّمْسِ وَقَالَ: الْيَوْمَ سَأَبْحَثُ عَنْ وَاحَةٍ جَمِيلَةٍ.</p>
-
-<p>بَدَأَ يَمْشِي فِي الرِّمَالِ، وَكَانَ الطَّرِيقُ طَوِيلًا.</p>
-
-<p>وَبَعْدَ قَلِيلٍ، رَأَى جَمَلًا كَبِيرًا يَسِيرُ بِبُطْءٍ.</p>
-
-<p>فَاقْتَرَبَ مِنْهُ وَقَالَ: السَّلَامُ عَلَيْكَ، أَيُّهَا الْجَمَلُ.</p>
-
-<p>فَرَدَّ الْجَمَلُ: وَعَلَيْكَ السَّلَامُ، أَيْنَ تَذْهَبُ أَيُّهَا الصَّغِيرُ؟</p>
-
-<p>قَالَ الْيَرْبُوعُ: أَبْحَثُ عَنْ وَاحَةٍ فِي هَذِهِ الصَّحْرَاءِ.</p>
-
-<p>قَالَ الْجَمَلُ: سِرْ إِلَى الْأَمَامِ، فَسَتَجِدُهَا بَعْدَ طَرِيقٍ طَوِيلٍ.</p>
-
-<p>شَكَرَ الْيَرْبُوعُ الْجَمَلَ وَتَابَعَ سَيْرَهُ.</p>
-
-<p>قَالَ الْيَرْبُوعُ: لَا شُكْرَ عَلَى وَاجِبٍ، فَالصَّدِيقُ يُسَاعِدُ صَدِيقَهُ.</p>
-
-<p>وَفِي الطَّرِيقِ، وَجَدَ طَائِرًا صَغِيرًا لَا يَسْتَطِيعُ الطَّيَرَانَ.</p>
-
-<p>سَأَلَهُ: مَاذَا حَدَثَ لَكَ أَيُّهَا الطَّائِرُ؟</p>
-
-<p>قَالَ الطَّائِرُ: أُصِبْتُ فِي جَنَاحِي، وَلَا أَسْتَطِيعُ الطَّيَرَانَ.</p>
-
-<p>فَقَالَ الْيَرْبُوعُ: لَا تَحْزَنْ، سَأُسَاعِدُكَ.</p>
-
-<p>وَبَقِيَ مَعَهُ حَتَّى اسْتَرَاحَ وَشَعَرَ بِالْقُوَّةِ.</p>
-
-<p>ثُمَّ وَاصَلَ الْيَرْبُوعُ طَرِيقَهُ، حَتَّى رَأَى نَخِيلًا أَخْضَرَ وَمَاءً صَافِيًا.</p>
-
-<p>فَفَرِحَ كَثِيرًا وَقَالَ: هَذِهِ هِيَ الْوَاحَةُ الَّتِي كُنْتُ أَبْحَثُ عَنْهَا.</p>
-
-<p>وَفَهِمَ أَنَّ الصَّبْرَ وَمُسَاعَدَةَ الْآخَرِينَ يَجْعَلَانِ الطَّرِيقَ أَجْمَلَ.</p>
-
-</div>
-</div>
-
-<div class="story-part">
-
-<h3>Русский перевод — отдельно</h3>
-
-<div class="translation">
-
-<p>Жил маленький тушканчик в широкой пустыне.</p>
-
-<p>Он любил приключения и исследование новых мест.</p>
-
-<p>И однажды прекрасным утром он проснулся рано и вышел из своей норы.</p>
-
-<p>Он посмотрел на солнце и сказал: «Сегодня я буду искать красивый оазис».</p>
-
-<p>Он начал идти по пескам, и дорога была длинной.</p>
-
-<p>Через некоторое время он увидел большого верблюда, который медленно шёл.</p>
-
-<p>Он приблизился к нему и сказал: «Мир тебе, о верблюд».</p>
-
-<p>Верблюд ответил: «И тебе мир. Куда ты направляешься, малыш?»</p>
-
-<p>Тушканчик сказал: «Я ищу оазис в этой пустыне».</p>
-
-<p>Верблюд сказал: «Иди прямо, и ты найдёшь его после долгой дороги».</p>
-
-<p>Тушканчик поблагодарил верблюда и продолжил свой путь.</p>
-
-<p>Тушканчик сказал: «Не за что, ведь друг помогает своему другу».</p>
-
-<p>По дороге он нашёл маленькую птицу, которая не могла летать.</p>
-
-<p>Он спросил её: «Что с тобой случилось, о птица?»</p>
-
-<p>Птица сказала: «Я повредила своё крыло и не могу летать».</p>
-
-<p>Тушканчик сказал: «Не грусти, я помогу тебе».</p>
-
-<p>Он остался с ней, пока она не отдохнула и не почувствовала себя сильнее.</p>
-
-<p>Затем тушканчик продолжил свой путь, пока не увидел зелёные пальмы и чистую воду.</p>
-
-<p>Он очень обрадовался и сказал: «Вот тот оазис, который я искал».</p>
-
-<p>И он понял, что терпение и помощь другим делают дорогу прекраснее.</p>
-
-</div>
-</div>
-
-<div class="card">
-<p><b>Главная мысль истории:</b></p>
-<p class="arabic">الصَّبْرُ وَمُسَاعَدَةُ الْآخَرِينَ مِنَ الْأَخْلَاقِ الْجَمِيلَةِ.</p>
-<p>Терпение и помощь другим — прекрасные качества.</p>
-</div>
-
-</div>
-
 </section>
 
 <!-- СЛОВАРЬ -->
 
 <section id="dictionary" class="section">
-
-<h2>📚 Словарь</h2>
-<p>Нажми на арабское слово, чтобы открыть перевод.</p>
-
-<div id="words">
-
-<div class="word">
-<button onclick="meaning(this)">يَرْبُوعٌ　⌄</button>
-<div class="meaning">Тушканчик. Множественное число: يَرَابِيعُ</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">صَحْرَاءُ　⌄</button>
-<div class="meaning">Пустыня. Множественное число: صَحَارَى</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">مُغَامَرَةٌ　⌄</button>
-<div class="meaning">Приключение.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">اِسْتَيْقَظَ　⌄</button>
-<div class="meaning">Он проснулся. Настоящее время: يَسْتَيْقِظُ. Повелительное: اِسْتَيْقِظْ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">شَمْسٌ　⌄</button>
-<div class="meaning">Солнце.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">رِمَالٌ　⌄</button>
-<div class="meaning">Пески. Единственное число: رَمْلَةٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">جَمَلٌ　⌄</button>
-<div class="meaning">Верблюд. Множественное число: جِمَالٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">وَاحَةٌ　⌄</button>
-<div class="meaning">Оазис. Множественное число: وَاحَاتٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">طَائِرٌ　⌄</button>
-<div class="meaning">Птица. Множественное число: طُيُورٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">جَنَاحٌ　⌄</button>
-<div class="meaning">Крыло. Множественное число: أَجْنِحَةٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">صَبْرٌ　⌄</button>
-<div class="meaning">Терпение.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">مَاءٌ　⌄</button>
-<div class="meaning">Вода.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">سَاعَدَ　⌄</button>
-<div class="meaning">Он помог. Настоящее время: يُسَاعِدُ. Масдар: مُسَاعَدَةٌ.</div>
-</div>
-
-<div class="word">
-<button onclick="meaning(this)">طَرِيقٌ　⌄</button>
-<div class="meaning">Дорога, путь. Множественное число: طُرُقٌ.</div>
-</div>
-
+<h2>Словарь</h2>
+<div class="card">
+<p>Нажимай на арабские слова во время чтения, чтобы открыть их значение и грамматический разбор.</p>
 </div>
 </section>
 
 <!-- УРОКИ -->
 
 <section id="lessons" class="section">
-
-<h2>🎓 Уроки</h2>
-
+<h2>Уроки</h2>
 <div class="card">
-<h3>Урок 1. Чтение</h3>
-<p>Прочитай арабскую историю вслух. Обрати внимание на огласовки.</p>
+<h3>Как читать истории</h3>
+<p>Сначала прочитай арабский текст самостоятельно. Затем изучи перевод и разбор слов.</p>
+<h3>Формы глагола</h3>
+<p class="page-arabic">مَاضٍ — مُضَارِعٌ — أَمْرٌ</p>
+<p>Прошедшее время — настоящее/будущее — повелительное наклонение.</p>
 </div>
-
-<div class="card">
-<h3>Урок 2. Новые слова</h3>
-<p>Изучи слова из словаря. Попробуй вспомнить перевод, прежде чем нажать на слово.</p>
-</div>
-
-<div class="card">
-<h3>Урок 3. Глаголы</h3>
-<p>Изучай три основные формы глагола:</p>
-<p class="arabic">مَاضٍ — مُضَارِعٌ — أَمْرٌ</p>
-<p>Прошедшее время — настоящее/будущее время — повелительное наклонение.</p>
-</div>
-
-<div class="card">
-<h3>Урок 4. Понимание текста</h3>
-<p>Попробуй пересказать историю на арабском языке, используя новые слова.</p>
-</div>
-
 </section>
 
 </main>
@@ -457,29 +453,154 @@ footer {
 </footer>
 
 <script>
+const pages = [
+{
+arabic: [
+"كَانَ فِي قَرْيَةٍ صَغِيرَةٍ رَجُلٌ حَكِيمٌ، يَعْرِفُهُ النَّاسُ بِحُسْنِ خُلُقِهِ وَكَثْرَةِ عِلْمِهِ."
+],
+translation: [
+"В одной небольшой деревне жил мудрый человек, которого люди знали благодаря его благонравию и обширным знаниям."
+],
+literal: [
+"Был в небольшой деревне мудрый человек; люди знали его благодаря красоте его нрава и многочисленности его знаний."
+]
+},
+{
+arabic: [
+"وَفِي يَوْمٍ مِنَ الْأَيَّامِ، جَاءَهُ فَلَّاحٌ حَزِينٌ، وَقَالَ: يَا حَكِيمُ، لَقَدْ عَمِلْتُ فِي أَرْضِي طَوِيلًا، وَلَكِنَّنِي لَمْ أَحْصُدْ إِلَّا قَلِيلًا."
+],
+translation: [
+"Однажды к нему пришёл опечаленный земледелец и сказал: «О мудрец! Я долго трудился на своей земле, но собрал лишь немного урожая»."
+],
+literal: [
+"И в один из дней пришёл к нему печальный земледелец и сказал: «О мудрец! Поистине, я долго работал на своей земле, но не собрал ничего, кроме малого количества»."
+]
+},
+{
+arabic: [
+"فَابْتَسَمَ الْحَكِيمُ وَقَالَ: هَلْ زَرَعْتَ الْبَذْرَ فِي وَقْتِهِ؟",
+"قَالَ الْفَلَّاحُ: لَا، فَقَدْ تَأَخَّرْتُ فِي زِرَاعَتِهِ."
+],
+translation: [
+"Мудрец улыбнулся и спросил: «Посеял ли ты семена в своё время?»",
+"Земледелец ответил: «Нет, ведь я опоздал с их посевом»."
+],
+literal: [
+"И улыбнулся мудрец, и сказал: «Посеял ли ты семя в его время?»",
+"Сказал земледелец: «Нет, ведь я задержался с его посевом»."
+]
+},
+{
+arabic: [
+"فَقَالَ الْحَكِيمُ: إِنَّ مَنْ يُؤَخِّرُ الْعَمَلَ لَا يَنْتَظِرُ مِنْهُ ثَمَرَةً سَرِيعَةً، وَمَنْ يُحْسِنْ زَرْعَهُ يَجِدْ خَيْرَهُ فِي الْمُسْتَقْبَلِ."
+],
+translation: [
+"Тогда мудрец сказал: «Поистине, тот, кто откладывает работу, не должен ожидать от неё быстрого плода. А тот, кто хорошо засевает своё поле, найдёт благо от своего труда в будущем»."
+],
+literal: [
+"И сказал мудрец: «Поистине, тот, кто откладывает работу, не ожидает от неё быстрого плода; а тот, кто хорошо засевает своё поле, найдёт его благо в будущем»."
+]
+}
+];
 
-function show(id, button) {
-  document.querySelectorAll('.section').forEach(section => {
-    section.classList.remove('active');
+let currentPage = 0;
+
+function showSection(id, button) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
+}
+
+function openBook() {
+  currentPage = 0;
+  showSection("reader", null);
+  renderPage();
+}
+
+function backToLibrary() {
+  showSection("home", document.querySelector("nav button"));
+}
+
+function renderPage() {
+  const page = pages[currentPage];
+  let html = '<h3 style="text-align:center;font-weight:normal">النَّصُّ الْعَرَبِيُّ</h3>';
+
+  page.arabic.forEach((paragraph, i) => {
+    const words = paragraph.split(" ");
+    html += '<div class="page-arabic"><p>';
+
+    words.forEach(word => {
+      const clean = word.replace(/[،؛؟.!«»"]/g, "");
+      html += `<span class="word" onclick="event.stopPropagation();showWord('${clean}')">${word}</span> `;
+    });
+
+    html += '</p></div>';
+    html += `<div class="page-translation"><p>${page.translation[i]}</p>`;
+    html += `<details><summary>Дословный перевод</summary><p>${page.literal[i]}</p></details></div>`;
   });
 
-  document.getElementById(id).classList.add('active');
+  document.getElementById("pageContent").innerHTML = html;
+  document.getElementById("pageNumber").textContent =
+    "Страница " + (currentPage + 1) + " из " + pages.length;
 
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
+  document.getElementById("wordInfo").classList.remove("visible");
+}
 
-  if (button) {
-    button.classList.add('active');
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    currentPage++;
+    renderPage();
+  } else {
+    showMessage("Ты дочитала первую историю! Скоро добавим продолжение книги.");
   }
 }
 
-function meaning(button) {
-  const box = button.nextElementSibling;
-  box.classList.toggle('visible');
+function previousPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    renderPage();
+  }
+}
+
+const dictionary = {
+  "كَانَ": ["Был, находился.", "Глагол كَانَ — يَكُونُ. Корень: ك و ن."],
+  "قَرْيَةٍ": ["Деревня, селение.", "Существительное. Множественное число: قُرًى."],
+  "صَغِيرَةٍ": ["Маленькая.", "Женский род от صَغِيرٌ. Корень: ص غ ر."],
+  "رَجُلٌ": ["Мужчина, человек.", "Множественное число: رِجَالٌ."],
+  "حَكِيمٌ": ["Мудрый; мудрец.", "От حِكْمَةٌ — мудрость. Корень: ح ك م."],
+  "النَّاسُ": ["Люди.", "Собирательное существительное."],
+  "بِحُسْنِ": ["Благодаря красоте, хорошему качеству.", "بِ — предлог; حُسْن — красота, благонравие."],
+  "خُلُقِهِ": ["Его нрав, его характер.", "خُلُقٌ — нрав; ـهِ — его."],
+  "كَثْرَةِ": ["Многочисленность, обилие.", "Корень: ك ث ر."],
+  "عِلْمِهِ": ["Его знания.", "عِلْمٌ — знание; ـهِ — его."],
+  "فَلَّاحٌ": ["Земледелец, крестьянин.", "Существительное."],
+  "حَزِينٌ": ["Печальный, опечаленный.", "Корень: ح ز ن."],
+  "الْعَمَلَ": ["Работу, труд.", "الْعَمَلُ — работа. Корень: ع م ل."],
+  "الصَّبْرُ": ["Терпение.", "Корень: ص ب ر."],
+  "الْمُسْتَقْبَلِ": ["Будущее.", "От اِسْتَقْبَلَ — встречать, принимать."]
+};
+
+function showWord(word) {
+  const info = document.getElementById("wordInfo");
+  const entry = dictionary[word];
+
+  if (entry) {
+    info.innerHTML = `<b class="page-arabic">${word}</b><p>${entry[0]}</p><p>${entry[1]}</p>`;
+  } else {
+    info.innerHTML = `<b class="page-arabic">${word}</b><p>Перевод и грамматический разбор этого слова добавим в словарь.</p>`;
+  }
+
+  info.classList.add("visible");
+}
+
+function showMessage(message) {
+  alert(message);
 }
 
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -487,7 +608,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-  
+
 <style>
 #alfusha-splash {
   position: fixed;
@@ -498,7 +619,7 @@ if ("serviceWorker" in navigator) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.6s ease;
+  transition: opacity .6s ease;
 }
 #alfusha-splash img {
   width: min(78vw, 340px);
@@ -506,15 +627,14 @@ if ("serviceWorker" in navigator) {
   border-radius: 12px;
 }
 #alfusha-splash p {
-  color: #173d2b;
+  color: #526b59;
   font-size: 17px;
   margin-top: 20px;
 }
 </style>
 
 <div id="alfusha-splash">
-  <img src="./alfusha-logo-original.png"
-       alt="الْفُصْحَى">
+  <img src="./alfusha-logo-original.png" alt="الْفُصْحَى">
   <p>Библиотека арабских книг</p>
 </div>
 
@@ -522,14 +642,12 @@ if ("serviceWorker" in navigator) {
 window.addEventListener("load", function() {
   setTimeout(function() {
     const splash = document.getElementById("alfusha-splash");
+    if (!splash) return;
     splash.style.opacity = "0";
-    setTimeout(function() {
-      splash.remove();
-    }, 600);
-  }, 1800);
+    setTimeout(() => splash.remove(), 600);
+  }, 1200);
 });
 </script>
 
 </body>
 </html>
-,
