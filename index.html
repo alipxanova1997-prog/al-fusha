@@ -30,7 +30,7 @@ header{text-align:center;padding:28px 12px 18px}
 .reader-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .small-button{border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 15px;font-size:14px}
 #storyTitle{text-align:center;color:#315b43;font-size:21px;margin:20px 0}
-#page{min-height:510px;background:linear-gradient(90deg,#f3eddd 0,#fffdf6 4%,#fffdf6 96%,#eee5d2 100%);border:1px solid #e1d8c4;border-radius:3px 10px 10px 3px;box-shadow:0 7px 22px #52695a35,inset 12px 0 13px #d9d0bd38,inset -3px 0 5px #cfc4ae55;padding:35px 22px;position:relative;overflow:hidden;transform-style:preserve-3d;perspective:1400px;touch-action:pan-y}#page:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,#d9cfb9aa,transparent);pointer-events:none}#page>*:not(#pageTurn){position:relative;z-index:1}#pageTurn{position:absolute;z-index:5;inset:0;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%);box-shadow:0 0 22px #40382735;opacity:0}#pageTurn.turn-next{transform-origin:left center;animation:paperNext .62s cubic-bezier(.22,.68,.2,1) both}#pageTurn.turn-prev{transform-origin:right center;animation:paperPrev .62s cubic-bezier(.22,.68,.2,1) both}#pageTurn:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#6f604833 100%);backface-visibility:hidden}@keyframes paperNext{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:10px 0 28px #40382755}100%{opacity:0;transform:rotateY(-178deg);box-shadow:none}}@keyframes paperPrev{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:-10px 0 28px #40382755}100%{opacity:0;transform:rotateY(178deg);box-shadow:none}}
+#page{min-height:510px;background:linear-gradient(90deg,#f3eddd 0,#fffdf6 4%,#fffdf6 96%,#eee5d2 100%);border:1px solid #e1d8c4;border-radius:3px 10px 10px 3px;box-shadow:0 7px 22px #52695a35,inset 12px 0 13px #d9d0bd38,inset -3px 0 5px #cfc4ae55;padding:35px 22px;position:relative;overflow:hidden;transform-style:preserve-3d;perspective:1400px;touch-action:pan-y}#page:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,#d9cfb9aa,transparent);pointer-events:none}#page>*:not(#pageTurn){position:relative;z-index:1}#pageTurn{position:absolute;z-index:5;inset:0;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%);box-shadow:0 0 22px #40382735;opacity:0}#pageTurn.turn-next{transform-origin:left center;animation:paperNext .32s ease-out both}#pageTurn.turn-prev{transform-origin:right center;animation:paperPrev .32s ease-out both}#pageTurn:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#6f604833 100%);backface-visibility:hidden}@keyframes paperNext{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:10px 0 28px #40382755}100%{opacity:0;transform:rotateY(-178deg);box-shadow:none}}@keyframes paperPrev{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:-10px 0 28px #40382755}100%{opacity:0;transform:rotateY(178deg);box-shadow:none}}
 #arabicText{direction:rtl;text-align:justify;font-size:27px;line-height:2.25;color:#202e25;font-family:"Times New Roman",serif}
 .word{cursor:pointer;border-radius:4px}
 .word:active{background:#dcebdd}
@@ -943,6 +943,7 @@ function renderArabic(text) {
 
 let turnDirection = "next";
 let swipeStartX = null;
+let suppressPageClick = false;
 
 function showPage() {
   const book = books[currentBook];
@@ -1114,6 +1115,7 @@ animationStyle.textContent = `
 document.head.appendChild(animationStyle);
 
 page.addEventListener("click", event => {
+  if (suppressPageClick) { suppressPageClick = false; return; }
   if (event.target.closest(".word")) return;
   const total = books[currentBook].pages.length * 2;
   if (currentPage < total - 1) {
@@ -1127,11 +1129,12 @@ page.addEventListener("pointerdown", event => {
   if (event.target.closest(".word")) return;
   swipeStartX = event.clientX;
 });
-page.addEventListener("pointerup", event => {
-  if (swipeStartX === null || event.target.closest(".word")) return;
+window.addEventListener("pointerup", event => {
+  if (swipeStartX === null) return;
   const delta = event.clientX - swipeStartX;
   swipeStartX = null;
-  if (Math.abs(delta) < 55) return;
+  if (Math.abs(delta) < 25) return;
+  suppressPageClick = true;
   const total = books[currentBook].pages.length * 2;
   if (delta < 0 && currentPage < total - 1) {
     currentPage++; turnDirection = "next"; showPage();
@@ -1139,6 +1142,7 @@ page.addEventListener("pointerup", event => {
     currentPage--; turnDirection = "prev"; showPage();
   }
 });
+window.addEventListener("pointercancel", () => { swipeStartX = null; });
 </script>
 </body>
 </html>
