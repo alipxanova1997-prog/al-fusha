@@ -362,6 +362,8 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 .level-shelf{display:none}
 #books{display:none!important}
 #demoLaunch,.demo-back{display:none!important}
+
+.analysis-table-wrap{overflow-x:auto;margin:8px 0 12px}.analysis-table{width:100%;border-collapse:collapse;font:12px/1.5 Arial,sans-serif;background:#fffdf9;border-radius:9px;overflow:hidden}.analysis-table th,.analysis-table td{padding:8px 6px;border-bottom:1px solid #e6ece5;text-align:center;vertical-align:middle}.analysis-table th{background:#e8f0e8;color:#49634e;font-weight:700}.analysis-table td:first-child{text-align:left;color:#536b58}.arabic-analysis{font-family:"Amiri",serif;font-size:19px;color:#24563c;direction:rtl}.analysis-note{font-size:11px;color:#78877b;margin-top:10px}.analysisContent h4,#analysisContent h4{font:700 12px Arial,sans-serif;color:#315b43;margin:14px 0 5px}
 </style>
 </head>
 <body>
@@ -1427,11 +1429,51 @@ applyReaderColors();
 document.getElementById("paperTheme").addEventListener("change", applyReaderColors);
 document.getElementById("backgroundTheme").addEventListener("change", applyReaderColors);
 
+const nounParadigms = {
+  "الْحَكِيمُ": {lemma:"حَكِيمٌ",root:"ح ك م",meaning:"мудрец; мудрый человек",forms:[["Единственное","حَكِيمٌ","حَكِيمَةٌ"],["Двойственное","حَكِيمَانِ","حَكِيمَتَانِ"],["Множественное","حُكَمَاءُ","حَكِيمَاتٌ"]]},
+  "حَكِيمٌ": {lemma:"حَكِيمٌ",root:"ح ك م",meaning:"мудрец; мудрый человек",forms:[["Единственное","حَكِيمٌ","حَكِيمَةٌ"],["Двойственное","حَكِيمَانِ","حَكِيمَتَانِ"],["Множественное","حُكَمَاءُ","حَكِيمَاتٌ"]]},
+  "رَجُلٌ": {lemma:"رَجُلٌ",root:"ر ج ل",meaning:"мужчина",forms:[["Единственное","رَجُلٌ","—"],["Двойственное","رَجُلَانِ","—"],["Множественное","رِجَالٌ","—"]]},
+  "الْمَرْأَةُ": {lemma:"اِمْرَأَةٌ",root:"م ر أ",meaning:"женщина",forms:[["Единственное","اِمْرُؤٌ","اِمْرَأَةٌ"],["Двойственное","اِمْرُؤَانِ","اِمْرَأَتَانِ"],["Множественное","رِجَالٌ (муж. форма не используется как обычная пара)","نِسَاءٌ"]]},
+  "الْبَيْتُ": {lemma:"بَيْتٌ",root:"ب ي ت",meaning:"дом",forms:[["Единственное","بَيْتٌ","—"],["Двойственное","بَيْتَانِ","—"],["Множественное","بُيُوتٌ","—"]]},
+  "الطَّرِيقُ": {lemma:"طَرِيقٌ",root:"ط ر ق",meaning:"путь; дорога",forms:[["Единственное","طَرِيقٌ","—"],["Двойственное","طَرِيقَانِ","—"],["Множественное","طُرُقٌ","—"]]},
+  "الْمَاءُ": {lemma:"مَاءٌ",root:"م و ه",meaning:"вода",forms:[["Единственное","مَاءٌ","—"],["Двойственное","مَاءَانِ","—"],["Множественное","—","—"]]},
+  "الْقَرْيَةِ": {lemma:"قَرْيَةٌ",root:"ق ر ي",meaning:"деревня; селение",forms:[["Единственное","—","قَرْيَةٌ"],["Двойственное","—","قَرْيَتَانِ"],["Множественное","—","قُرًى"]]},
+  "قَرْيَةٍ": {lemma:"قَرْيَةٌ",root:"ق ر ي",meaning:"деревня; селение",forms:[["Единственное","—","قَرْيَةٌ"],["Двойственное","—","قَرْيَتَانِ"],["Множественное","—","قُرًى"]]},
+  "فَلَّاحٌ": {lemma:"فَلَّاحٌ",root:"ف ل ح",meaning:"земледелец; крестьянин",forms:[["Единственное","فَلَّاحٌ","فَلَّاحَةٌ"],["Двойственное","فَلَّاحَانِ","فَلَّاحَتَانِ"],["Множественное","فَلَّاحُونَ","فَلَّاحَاتٌ"]]},
+  "الْفَلَّاحُ": {lemma:"فَلَّاحٌ",root:"ف ل ح",meaning:"земледелец; крестьянин",forms:[["Единственное","فَلَّاحٌ","فَلَّاحَةٌ"],["Двойственное","فَلَّاحَانِ","فَلَّاحَتَانِ"],["Множественное","فَلَّاحُونَ","فَلَّاحَاتٌ"]]},
+  "يَوْمٍ": {lemma:"يَوْمٌ",root:"ي و م",meaning:"день",forms:[["Единственное","يَوْمٌ","—"],["Двойственное","يَوْمَانِ","—"],["Множественное","أَيَّامٌ","—"]]}
+};
+const verbParadigms = {
+  "ذَهَبَ": {lemma:"ذَهَبَ",root:"ذ ه ب",meaning:"идти; уходить",past:["ذَهَبَ","ذَهَبَتْ","ذَهَبَا","ذَهَبَتَا","ذَهَبُوا","ذَهَبْنَ"],present:["يَذْهَبُ","تَذْهَبُ","يَذْهَبَانِ","تَذْهَبَانِ","يَذْهَبُونَ","يَذْهَبْنَ"]},
+  "يَذْهَبُ": {lemma:"ذَهَبَ",root:"ذ ه ب",meaning:"идти; уходить",past:["ذَهَبَ","ذَهَبَتْ","ذَهَبَا","ذَهَبَتَا","ذَهَبُوا","ذَهَبْنَ"],present:["يَذْهَبُ","تَذْهَبُ","يَذْهَبَانِ","تَذْهَبَانِ","يَذْهَبُونَ","يَذْهَبْنَ"]},
+  "قَالَ": {lemma:"قَالَ",root:"ق و ل",meaning:"говорить; сказать",past:["قَالَ","قَالَتْ","قَالَا","قَالَتَا","قَالُوا","قُلْنَ"],present:["يَقُولُ","تَقُولُ","يَقُولَانِ","تَقُولَانِ","يَقُولُونَ","يَقُلْنَ"]},
+  "يَقُولُ": {lemma:"قَالَ",root:"ق و ل",meaning:"говорить; сказать",past:["قَالَ","قَالَتْ","قَالَا","قَالَتَا","قَالُوا","قُلْنَ"],present:["يَقُولُ","تَقُولُ","يَقُولَانِ","تَقُولَانِ","يَقُولُونَ","يَقُلْنَ"]},
+  "فَهِمَ": {lemma:"فَهِمَ",root:"ف ه م",meaning:"понимать",past:["فَهِمَ","فَهِمَتْ","فَهِمَا","فَهِمَتَا","فَهِمُوا","فَهِمْنَ"],present:["يَفْهَمُ","تَفْهَمُ","يَفْهَمَانِ","تَفْهَمَانِ","يَفْهَمُونَ","يَفْهَمْنَ"]},
+  "يَفْهَمُ": {lemma:"فَهِمَ",root:"ف ه م",meaning:"понимать",past:["فَهِمَ","فَهِمَتْ","فَهِمَا","فَهِمَتَا","فَهِمُوا","فَهِمْنَ"],present:["يَفْهَمُ","تَفْهَمُ","يَفْهَمَانِ","تَفْهَمَانِ","يَفْهَمُونَ","يَفْهَمْنَ"]},
+  "كَتَبَ": {lemma:"كَتَبَ",root:"ك ت ب",meaning:"писать",past:["كَتَبَ","كَتَبَتْ","كَتَبَا","كَتَبَتَا","كَتَبُوا","كَتَبْنَ"],present:["يَكْتُبُ","تَكْتُبُ","يَكْتُبَانِ","تَكْتُبَانِ","يَكْتُبُونَ","يَكْتُبْنَ"]}
+};
+const thirdPersonLabels = ["Он — ед. м.","Она — ед. ж.","Они двое — м.","Они две — ж.","Они — мн. м.","Они — мн. ж."];
+function analysisTable(headers, rows) {
+  return '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function getWordAnalysis(word) {
+  const clean = word.replace(/^[وفبكل]/, "");
+  const noun = nounParadigms[word] || nounParadigms[clean];
+  const verb = verbParadigms[word] || verbParadigms[clean];
+  if (noun) {
+    return '<p><b>Часть речи:</b> اِسْمٌ — существительное / имя.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+noun.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+noun.root+'</span></p><p><b>Значение:</b> '+noun.meaning+'</p>'+analysisTable(["Число","Мужской род","Женский род"],noun.forms)+'<p class="analysis-note">«—» означает, что такая парная форма обычно не образуется или не употребляется. В арабском многие множественные формы нужно запоминать отдельно.</p>';
+  }
+  if (verb) {
+    return '<p><b>Часть речи:</b> فِعْلٌ — глагол.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+verb.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+verb.root+'</span></p><p><b>Значение:</b> '+verb.meaning+'</p><h4>Прошедшее время — الْمَاضِي (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],thirdPersonLabels.map((label,i)=>[label,verb.past[i]]))+'<h4>Настоящее время — الْمُضَارِعُ (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],thirdPersonLabels.map((label,i)=>[label,verb.present[i]]))+'<p class="analysis-note">Будущее время образуется добавлением سَـ или سَوْفَ к форме настоящего времени: سَيَذْهَبُ — он пойдёт.</p>';
+  }
+  return '<p>Для этого слова пока нет проверенной грамматической карточки. Мы не будем угадывать его корень или формы. Добавим точный разбор в словарь приложения.</p><p class="analysis-note">Сейчас доступны проверенные карточки для части слов из первых историй. Список будет постепенно расширяться.</p>';
+}
 function openWord(word) {
   currentWord = word;
   document.getElementById("modalArabic").textContent = word;
   document.getElementById("modalMeaning").textContent =
     getWordMeaning(word) || "Перевод пока не добавлен.";
+  document.getElementById("analysisContent").innerHTML = getWordAnalysis(word);
   document.getElementById("wordAnalysis").hidden = true;
   document.getElementById("showWordAnalysis").setAttribute("aria-expanded", "false");
   document.getElementById("showWordAnalysis").textContent = "Разбор⌄";
