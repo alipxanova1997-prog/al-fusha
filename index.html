@@ -156,6 +156,36 @@ header{text-align:center;padding:28px 12px 18px}
 .book:active{transform:scale(.97) rotateY(-3deg)}
 @media(max-width:420px){.cover{min-height:245px;padding:24px 10px}.cover-arabic{font-size:24px}}
 
+/* Ровная центральная плашка для названия поверх иллюстрации */
+.cover{position:relative}
+.cover-arabic{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:calc(100% - 58px);
+  box-sizing:border-box;
+  margin:0;
+  padding:12px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  direction:rtl;
+  line-height:1.8;
+  border:1px solid #e8d39b;
+  border-radius:8px;
+  background:rgba(13,28,34,.78);
+  box-shadow:0 3px 12px #0008,inset 0 0 0 2px #e8d39b22;
+  backdrop-filter:blur(4px);
+}
+.cover-symbol{position:relative;z-index:2}
+.cover-name{position:relative;z-index:2}
+@media(max-width:420px){
+  .cover-arabic{width:calc(100% - 48px);font-size:23px;padding:10px 6px}
+}
+
 
 /* Широкие полки: книги визуально опираются на поверхность */
 #books{
