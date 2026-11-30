@@ -216,26 +216,42 @@ header{text-align:center;padding:28px 12px 18px}
 #books .book:after{
   left:-18px;
   right:-18px;
-  bottom:-16px;
-  height:16px;
-  border-radius:3px 3px 7px 7px;
-  background:linear-gradient(180deg,#e1bd7b 0%,#bd8b4e 20%,#986638 58%,#674326 100%);
-  box-shadow:0 6px 9px #17251d55,inset 0 2px 2px #fff2c477,inset 0 -3px 3px #3c251a88;
+  bottom:-23px;
+  height:24px;
+  border-radius:4px 4px 3px 3px;
+  background:linear-gradient(180deg,#edcf91 0%,#d1a465 18%,#a87542 72%,#80532f 100%);
+  box-shadow:0 7px 10px #17251d55,inset 0 2px 3px #fff2c477,inset 0 -3px 4px #3c251a88;
 }
 #books .book:before{
   left:-13px;
   right:-13px;
-  bottom:-23px;
-  height:7px;
-  background:linear-gradient(90deg,#654326,#b9844c 18%,#dfb875 50%,#a87541 82%,#53351f);
-  box-shadow:0 4px 6px #17251d44;
+  bottom:-37px;
+  height:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:2px 2px 6px 6px;
+  background:linear-gradient(180deg,#9b6939 0%,#76502f 48%,#59391f 100%);
+  box-shadow:0 5px 7px #17251d44,inset 0 1px 1px #f4d39a66,inset 0 -2px 3px #38231688;
+  color:#d9b77d;
+  font-family:"Amiri",serif;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  text-shadow:0 1px 1px #39230f,-1px -1px 1px #f1d29a55;
 }
 @media(max-width:420px){
   #books{column-gap:34px;row-gap:36px;padding-left:22px;padding-right:22px}
-  #books .book:after{left:-10px;right:-10px;bottom:-16px}
-  #books .book:before{left:-7px;right:-7px;bottom:-23px}
+  #books .book:after{left:-10px;right:-10px;bottom:-23px;height:24px}
+  #books .book:before{left:-7px;right:-7px;bottom:-37px;height:15px;font-size:10px}
 }
 
+
+/* Гравировка названий на передней планке каждой деревянной полки */
+#books .book:nth-child(1):before{content:"الْحِكْمَةُ"}
+#books .book:nth-child(2):before{content:"الْعِلْمُ"}
+#books .book:nth-child(3):before{content:"الصَّبْرُ"}
+#books .book:nth-child(4):before{content:"الْأَمَانَةُ"}
 
 /* Обложки: не дублируем надписи, уже напечатанные на изображениях */
 #books .book{width:100%;min-width:0;display:block;padding:0;margin:0 0 26px;justify-self:stretch;align-self:stretch;transform:none;perspective:900px}
