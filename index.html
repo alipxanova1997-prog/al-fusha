@@ -278,6 +278,16 @@ header{text-align:center;padding:28px 12px 18px}
 .demo-detail button{border:0;border-radius:20px;background:#315b43;color:white;padding:10px 18px}
 @media(max-width:420px){#newLibraryDemo{padding-left:10px;padding-right:10px}.demo-shelf{gap:10px 8px;padding-left:4px;padding-right:4px}.demo-cover{height:128px;padding:7px 4px}.demo-cover span{font-size:25px}.demo-cover b{font-size:12px}.demo-book em{font-size:11px}}
 
+
+/* Основной экран новой библиотеки */
+#newLibraryDemo{display:block;max-width:900px;margin:0 auto;padding:10px 16px 40px}
+.demo-head{margin:8px 0 22px}
+.demo-level{padding:14px 13px 10px}
+.level-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border:0;background:transparent;padding:2px 0;color:#315b43;font-size:18px;font-weight:700}
+.level-toggle span{font-size:23px;color:#718477}
+.level-shelf{display:none}
+#books{display:none!important}
+#demoLaunch,.demo-back{display:none!important}
 </style>
 </head>
 <body>
@@ -285,28 +295,29 @@ header{text-align:center;padding:28px 12px 18px}
 <div class="logo">الْفُصْحَى</div>
 <div class="subtitle">БИБЛИОТЕКА КЛАССИЧЕСКОГО АРАБСКОГО</div>
 </header>
-<h2 id="libraryTitle">Выбери книгу</h2>
-
-<button id="demoLaunch" type="button">✨ Посмотреть новую библиотеку — демо</button>
+<h2 id="libraryTitle">Моя библиотека</h2>
 <section id="newLibraryDemo">
-<button class="demo-back" id="demoBack" type="button">← Вернуться к нынешней библиотеке</button>
-<div class="demo-head"><div class="logo">الْفُصْحَى</div><h2>Моя библиотека</h2><p>Выбери свой уровень и отправляйся читать</p></div>
-<section class="demo-level"><h3>١. Начинающий — الْمُبْتَدِئُ</h3><p>Короткие истории, диалоги и первые шаги в фусха</p><div class="demo-shelf">
-<button class="demo-book" data-title="Первые истории" data-info="Короткие рассказы с понятными предложениями и базовой лексикой."><div class="demo-cover blue"><span>❧</span><b>Первые истории</b><small>الْقِصَصُ الْأُولَى</small></div><em>Первые истории</em></button>
-<button class="demo-book" data-title="Живые диалоги" data-info="Диалоги на литературном арабском: приветствия, вопросы и повседневные ситуации."><div class="demo-cover ivory"><span>❝</span><b>Живые диалоги</b><small>حِوَارَاتٌ</small></div><em>Диалоги</em></button>
-<button class="demo-book" data-title="Словарь читателя" data-info="Частотные слова, корни и простые примеры употребления."><div class="demo-cover green"><span>✧</span><b>Словарь читателя</b><small>مُفْرَدَاتٌ</small></div><em>Словарь</em></button>
+<div class="demo-head"><div class="logo">الْفُصْحَى</div><p>Выбери уровень, чтобы открыть книжные полки</p></div>
+<section class="demo-level">
+<button class="level-toggle" type="button" aria-expanded="false">١. Начинающий — الْمُبْتَدِئُ <span>＋</span></button>
+<p>Короткие истории и первые шаги в фусха</p>
+<div class="demo-shelf level-shelf">
+<button class="demo-book existing-book" data-book="0"><div class="demo-cover blue"><span>❧</span><b>Мудрец и земледелец</b><small>الْحَكِيمُ وَالْفَلَّاحُ</small></div><em>Мудрые истории</em></button>
 </div></section>
-<section class="demo-level"><h3>٢. Продвинутый — الْمُتَقَدِّمُ</h3><p>Литературные истории, история и познавательные тексты</p><div class="demo-shelf">
-<button class="demo-book" data-title="Тайны мудрости" data-info="Загадочные восточные истории с неожиданными развязками, диалогами и мудрыми выводами."><div class="demo-cover green"><span>۞</span><b>Тайны мудрости</b><small>أَسْرَارُ الْحِكْمَةِ</small></div><em>Загадочные истории</em></button>
-<button class="demo-book" data-title="Летописи Востока" data-info="Истории городов, путешественников, правителей и учёных в литературном изложении."><div class="demo-cover berry"><span>☼</span><b>Летописи Востока</b><small>تَارِيخُ الشَّرْقِ</small></div><em>История</em></button>
-<button class="demo-book" data-title="Мир открытий" data-info="Научно-популярные тексты о природе, открытиях и великих исследователях."><div class="demo-cover navy"><span>✧</span><b>Мир открытий</b><small>عَالَمُ الِاكْتِشَافَاتِ</small></div><em>Наука</em></button>
+<section class="demo-level">
+<button class="level-toggle" type="button" aria-expanded="false">٢. Продвинутый — الْمُتَقَدِّمُ <span>＋</span></button>
+<p>Литературные истории, история и познавательные тексты</p>
+<div class="demo-shelf level-shelf">
+<button class="demo-book existing-book" data-book="1"><div class="demo-cover green"><span>✧</span><b>Путь знаний</b><small>طَرِيقُ الْعِلْمِ</small></div><em>Знание и обучение</em></button>
+<button class="demo-book existing-book" data-book="2"><div class="demo-cover berry"><span>۞</span><b>Красота терпения</b><small>جَمَالُ الصَّبْرِ</small></div><em>Терпение и стойкость</em></button>
+<button class="demo-book future-book" type="button"><div class="demo-cover navy"><span>۞</span><b>Тайны мудрости</b><small>أَسْرَارُ الْحِكْمَةِ</small></div><em>Новая книга — готовим истории</em></button>
 </div></section>
-<section class="demo-level"><h3>٣. Профи — الْمُحْتَرِفُ</h3><p>Оригинальные сложные тексты и глубокий языковой разбор</p><div class="demo-shelf">
-<button class="demo-book" data-title="Сокровища классики" data-info="Фрагменты классической арабской литературы с подробным разбором языка и стиля."><div class="demo-cover charcoal"><span>۞</span><b>Сокровища классики</b><small>تُرَاثٌ أَدَبِيٌّ</small></div><em>Классическая литература</em></button>
-<button class="demo-book" data-title="Основы медицины" data-info="Тексты по истории медицины и научной терминологии на арабском языке."><div class="demo-cover navy"><span>⚕</span><b>Основы медицины</b><small>الطِّبُّ</small></div><em>Медицина</em></button>
-<button class="demo-book" data-title="Искусство красноречия" data-info="Риторика, стилистика, сложные конструкции и тонкие смысловые оттенки."><div class="demo-cover berry"><span>❦</span><b>Красноречие</b><small>الْبَلَاغَةُ</small></div><em>Риторика</em></button>
+<section class="demo-level">
+<button class="level-toggle" type="button" aria-expanded="false">٣. Профи — الْمُحْتَرِفُ <span>＋</span></button>
+<p>Сложные тексты и глубокий языковой разбор</p>
+<div class="demo-shelf level-shelf">
+<button class="demo-book existing-book" data-book="3"><div class="demo-cover charcoal"><span>❦</span><b>Права людей</b><small>الْأَمَانَةُ وَحُقُوقُ النَّاسِ</small></div><em>Ответственность и нравственность</em></button>
 </div></section>
-<div class="demo-detail" id="demoDetail"><strong id="demoDetailTitle"></strong><p id="demoDetailInfo"></p><button id="demoDetailClose" type="button">Понятно</button></div>
 </section>
 
 <section id="books">
@@ -1282,8 +1293,9 @@ document.querySelectorAll(".book").forEach(button => {
 
 document.getElementById("backBtn").addEventListener("click", () => {
   reader.style.display = "none";
-  document.getElementById("books").style.display = "grid";
+  document.getElementById("books").style.display = "none";
   document.getElementById("libraryTitle").style.display = "block";
+  document.getElementById("newLibraryDemo").style.display = "block";
   document.getElementById("wordsBtn").style.display = "block";
 });
 
@@ -1505,37 +1517,30 @@ window.addEventListener("pointerup", event => {
 });
 window.addEventListener("pointercancel", () => { swipeStartX = null; });
 
-const demoLaunch=document.getElementById("demoLaunch");
-const newLibraryDemo=document.getElementById("newLibraryDemo");
-demoLaunch.addEventListener("click",()=>{
- document.getElementById("books").style.display="none";
- document.getElementById("libraryTitle").style.display="none";
- document.getElementById("wordsBtn").style.display="none";
- reader.style.display="none";
- document.getElementById("myWords").style.display="none";
- demoLaunch.style.display="none";
- newLibraryDemo.style.display="block";
- window.scrollTo(0,0);
-});
-document.getElementById("demoBack").addEventListener("click",()=>{
- newLibraryDemo.style.display="none";
- demoLaunch.style.display="block";
- document.getElementById("books").style.display="grid";
- document.getElementById("libraryTitle").style.display="block";
- document.getElementById("wordsBtn").style.display="block";
- window.scrollTo(0,0);
-});
-document.querySelectorAll(".demo-book").forEach(book=>{
- book.addEventListener("click",()=>{
-  document.getElementById("demoDetailTitle").textContent=book.dataset.title;
-  document.getElementById("demoDetailInfo").textContent=book.dataset.info;
-  document.getElementById("demoDetail").style.display="block";
-  document.getElementById("demoDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+// Новая библиотека: раскрытие уровней и открытие сохранённых книг
+document.querySelectorAll(".level-toggle").forEach(toggle=>{
+ toggle.addEventListener("click",()=>{
+  const shelf=toggle.nextElementSibling.nextElementSibling;
+  const opening=toggle.getAttribute("aria-expanded")!=="true";
+  toggle.setAttribute("aria-expanded",String(opening));
+  shelf.style.display=opening?"grid":"none";
+  toggle.querySelector("span").textContent=opening?"－":"＋";
  });
 });
-document.getElementById("demoDetailClose").addEventListener("click",()=>{
- document.getElementById("demoDetail").style.display="none";
+document.querySelectorAll(".existing-book").forEach(card=>{
+ card.addEventListener("click",()=>{
+  const index=Number(card.dataset.book);
+  document.getElementById("newLibraryDemo").style.display="none";
+  openBook(index);
+ });
 });
+document.querySelectorAll(".future-book").forEach(card=>{
+ card.addEventListener("click",()=>{
+  alert("Эта книга появится здесь после подготовки её историй.");
+ });
+});
+document.getElementById("books").style.display="none";
+document.getElementById("libraryTitle").textContent="Моя библиотека";
 
 </script>
 </body>
