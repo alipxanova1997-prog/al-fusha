@@ -982,7 +982,7 @@ document.getElementById("saveWord").addEventListener("click", () => {
   if (!words.some(item => item.word === currentWord)) {
     words.push({
       word: currentWord,
-      meaning: dictionary[currentWord] || "Перевод пока не добавлен"
+      meaning: getWordMeaning(currentWord) || "Перевод пока не добавлен"
     });
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   }
@@ -1338,7 +1338,7 @@ function openWord(word) {
   document.getElementById("modalArabic").textContent = word;
 
   document.getElementById("modalMeaning").textContent =
-    dictionary[word] ||
+    getWordMeaning(word) ||
     "Перевод пока не добавлен. Слово уже добавлено в твои слова.";
 
   document.getElementById("wordModal").style.display = "flex";
