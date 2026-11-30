@@ -121,6 +121,7 @@ header{text-align:center;padding:28px 12px 18px}
 <option value="blue">Голубой</option>
 <option value="lavender">Лавандовый</option>
 <option value="rose">Розовый</option>
+<option value="black">Чёрный</option>
 </select>
 </label>
 </div>
@@ -1075,14 +1076,17 @@ const paperPalettes = {
   pink: ["linear-gradient(90deg,#f0dfe2 0,#fff8f8 4%,#fff8f8 96%,#ecdadd 100%)","linear-gradient(90deg,#e2cbd0 0%,#fff8f8 8%,#fffafa 75%,#dfc8cd 100%)"]
 };
 const backgroundPalettes = {
-  sage:"#e8f2eb", cream:"#f2eadc", blue:"#e6eff6", lavender:"#eeeaf5", rose:"#f5e9eb"
+  sage:"#e8f2eb", cream:"#f2eadc", blue:"#e6eff6", lavender:"#eeeaf5", rose:"#f5e9eb", black:"#17191b"
 };
 function applyReaderColors() {
   const paper = document.getElementById("paperTheme").value;
   const bg = document.getElementById("backgroundTheme").value;
+  // Устанавливаем цвет прямо на элементы: так его не перекрывают повторные CSS-правила.
+  document.getElementById("page").style.setProperty("background", paperPalettes[paper][0], "important");
+  document.getElementById("pageTurn").style.setProperty("background", paperPalettes[paper][1], "important");
   document.documentElement.style.setProperty("--paper-bg", paperPalettes[paper][0]);
   document.documentElement.style.setProperty("--paper-turn-bg", paperPalettes[paper][1]);
-  document.body.style.background = backgroundPalettes[bg];
+  document.body.style.setProperty("background", backgroundPalettes[bg], "important");
   localStorage.setItem("alfushaPaperTheme", paper);
   localStorage.setItem("alfushaBackgroundTheme", bg);
 }
