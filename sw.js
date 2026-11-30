@@ -1,12 +1,12 @@
 
-const CACHE_NAME = "al-fus-ha-v1";
+const CACHE_NAME = "al-fus-ha-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192(1).png",
-  "./icon-512(1).png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(
