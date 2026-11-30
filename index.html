@@ -904,7 +904,32 @@ function getWordMeaning(word) {
   const match = Object.keys(dictionary).find(
     key => normalizeArabicWord(key) === normalized
   );
-  return match ? dictionary[match] : "";
+  if (match) return dictionary[match];
+
+  // Для выделенного выражения сначала ищем готовый перевод,
+  // а если его нет — собираем подсказку из известных слов.
+  const parts = String(word).trim().split(/\\s+/).filter(Boolean);
+  if (parts.length > 1) {
+    const meanings = parts.map(part => {
+      const clean = part.replace(/[،؛؟.!:«»()\\[\\]{}]/g, "");
+      return getSingleWordMeaning(clean);
+    });
+    if (meanings.some(Boolean)) {
+      return meanings.map((meaning, i) => meaning || "…").join(" · ") +
+        "\\n(Подсказка по отдельным словам; это не дословный перевод всего выражения.)";
+    }
+  }
+  return "";
+}
+
+function getSingleWordMeaning(word) {
+  if (!word) return "";
+  if (dictionary[word]) return dictionary[word];
+  const normalized = normalizeArabicWord(word);
+  const key = Object.keys(dictionary).find(
+    item => normalizeArabicWord(item) === normalized
+  );
+  return key ? dictionary[key] : "";
 }
 
 const page = document.getElementById("page");
@@ -1022,6 +1047,8 @@ function openWord(word) {
 }
 
 arabicText.addEventListener("click", event => {
+  const selected = window.getSelection();
+  if (selected && !selected.isCollapsed && selected.toString().trim()) return;
   const word = event.target.closest(".word");
   if (word) {
     event.stopPropagation();
@@ -1104,6 +1131,11 @@ document.getElementById("closeWords").addEventListener("click", () => {
 
 const animationStyle = document.createElement("style");
 animationStyle.textContent = `
+  #arabicText {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
   .word {
     cursor: pointer;
     border-bottom: 1px dotted #719b83;
@@ -1126,10 +1158,24 @@ page.addEventListener("click", event => {
 });
 
 page.addEventListener("pointerdown", event => {
-  if (event.target.closest(".word")) return;
+  // По арабскому тексту пользователь может выделять слово или фразу пальцем.
+  if (event.target.closest("#arabicText")) { swipeStartX = null; return; }
   swipeStartX = event.clientX;
 });
 window.addEventListener("pointerup", event => {
+  const selected = window.getSelection();
+  const selectedText = selected ? selected.toString().trim().replace(/\\s+/g, " ") : "";
+  const range = selected && selected.rangeCount ? selected.getRangeAt(0) : null;
+  const selectionInsideArabic = range &&
+    (arabicText.contains(range.commonAncestorContainer) ||
+     (range.commonAncestorContainer.parentElement &&
+      arabicText.contains(range.commonAncestorContainer.parentElement)));
+  if (selectedText && selectionInsideArabic) {
+    swipeStartX = null;
+    suppressPageClick = true;
+    openWord(selectedText);
+    return;
+  }
   if (swipeStartX === null) return;
   const delta = event.clientX - swipeStartX;
   swipeStartX = null;
