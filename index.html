@@ -33,7 +33,7 @@ header{text-align:center;padding:28px 12px 18px}
 #pageTurn{background:var(--paper-turn-bg,linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%))}
 .reader-appearance{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 14px;padding:10px;border:1px solid #c9d7cc;border-radius:12px;background:#ffffff88}
 .reader-appearance label{display:flex;align-items:center;gap:6px;color:#496452;font:13px Arial,sans-serif}
-.reader-appearance select{max-width:145px;border:1px solid #b8cbbb;border-radius:18px;background:#fffdf8;color:#315b43;padding:8px 10px;font-size:13px}
+ .reader-appearance select{min-width:145px;max-width:180px;border:1px solid #b8cbbb;border-radius:18px;background:#fffdf8;color:#315b43;padding:8px 10px;font-size:13px}
 .small-button{border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 15px;font-size:14px}
 #storyTitle{text-align:center;color:#315b43;font-size:21px;margin:20px 0}
 #page{min-height:min(72vh,720px);background:linear-gradient(90deg,#f3eddd 0,#fffdf6 4%,#fffdf6 96%,#eee5d2 100%);border:1px solid #e1d8c4;border-radius:3px 10px 10px 3px;box-shadow:0 7px 22px #52695a35,inset 12px 0 13px #d9d0bd38,inset -3px 0 5px #cfc4ae55;padding:42px 32px;position:relative;overflow:hidden;transform-style:preserve-3d;perspective:1400px;touch-action:pan-y}#page:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,#d9cfb9aa,transparent);pointer-events:none}#page>*:not(#pageTurn){position:relative;z-index:1}#pageTurn{position:absolute;z-index:5;inset:0;pointer-events:none;transform-style:preserve-3d;backface-visibility:hidden;background:linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%);box-shadow:0 0 22px #40382735;opacity:0}#pageTurn.turn-next{transform-origin:left center;animation:paperNext .20s cubic-bezier(.2,.7,.2,1) both}#pageTurn.turn-prev{transform-origin:right center;animation:paperPrev .20s cubic-bezier(.2,.7,.2,1) both}#pageTurn:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#6f604833 100%);backface-visibility:hidden}@keyframes paperNext{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:10px 0 28px #40382755}100%{opacity:0;transform:rotateY(-178deg);box-shadow:none}}@keyframes paperPrev{0%{opacity:1;transform:rotateY(0deg)}45%{box-shadow:-10px 0 28px #40382755}100%{opacity:0;transform:rotateY(178deg);box-shadow:none}}
@@ -109,6 +109,9 @@ header{text-align:center;padding:28px 12px 18px}
 <select id="paperTheme" aria-label="Цвет листа">
 <option value="cream">Тёплый кремовый</option>
 <option value="white">Белый</option>
+<option value="snow">Белоснежный</option>
+<option value="milk">Молочно-белый</option>
+<option value="pearl">Жемчужно-белый</option>
 <option value="green">Нежно-зелёный</option>
 <option value="blue">Светло-голубой</option>
 <option value="pink">Пудровый</option>
@@ -121,7 +124,7 @@ header{text-align:center;padding:28px 12px 18px}
 <option value="blue">Голубой</option>
 <option value="lavender">Лавандовый</option>
 <option value="rose">Розовый</option>
-<option value="black">Чёрный</option>
+<option value="black">ЧЁРНЫЙ</option>
 </select>
 </label>
 </div>
@@ -1071,6 +1074,9 @@ document.getElementById("prevBtn").addEventListener("click", () => {
 const paperPalettes = {
   cream: ["linear-gradient(90deg,#f3eddd 0,#fffdf6 4%,#fffdf6 96%,#eee5d2 100%)","linear-gradient(90deg,#d9cfb9 0%,#fffdf6 8%,#fffefa 75%,#d7cdb9 100%)"],
   white: ["linear-gradient(90deg,#e9edf0 0,#ffffff 4%,#ffffff 96%,#e5e9ed 100%)","linear-gradient(90deg,#dce2e7 0%,#ffffff 8%,#ffffff 75%,#d7dee5 100%)"],
+  snow: ["linear-gradient(90deg,#e8edf2 0,#ffffff 3%,#ffffff 97%,#e8edf2 100%)","linear-gradient(90deg,#dbe3eb 0%,#ffffff 8%,#ffffff 75%,#dbe3eb 100%)"],
+  milk: ["linear-gradient(90deg,#f1f0e9 0,#fffefa 4%,#fffefa 96%,#e9e8df 100%)","linear-gradient(90deg,#e4e3da 0%,#fffefa 8%,#ffffff 75%,#e4e3da 100%)"],
+  pearl: ["linear-gradient(90deg,#e8e9eb 0,#fcfcfd 4%,#fcfcfd 96%,#e4e5e8 100%)","linear-gradient(90deg,#d9dce1 0%,#fcfcfd 8%,#ffffff 75%,#d9dce1 100%)"],
   green: ["linear-gradient(90deg,#dce9dd 0,#f7fff7 4%,#f7fff7 96%,#d6e5d7 100%)","linear-gradient(90deg,#c8dacb 0%,#f7fff7 8%,#fafffa 75%,#c9ddcb 100%)"],
   blue: ["linear-gradient(90deg,#dce7f0 0,#f7fbff 4%,#f7fbff 96%,#d5e2ed 100%)","linear-gradient(90deg,#c7d7e5 0%,#f7fbff 8%,#ffffff 75%,#c7d7e5 100%)"],
   pink: ["linear-gradient(90deg,#f0dfe2 0,#fff8f8 4%,#fff8f8 96%,#ecdadd 100%)","linear-gradient(90deg,#e2cbd0 0%,#fff8f8 8%,#fffafa 75%,#dfc8cd 100%)"]
