@@ -370,7 +370,7 @@ function openWord(word) {
   currentWord = word;
   document.getElementById("modalArabic").textContent = word;
   document.getElementById("modalMeaning").textContent =
-    dictionary[word] || "Перевод пока не добавлен. Это слово можно разобрать отдельно.";
+    getWordMeaning(word) || "Перевод пока не добавлен. Это слово можно разобрать отдельно.";
   document.getElementById("wordModal").style.display = "flex";
 }
 
@@ -711,10 +711,19 @@ function normalizeWord(word) {
     .trim();
 }
 
+function getWordMeaning(word) {
+  if (dictionary[word]) return dictionary[word];
+  const normalized = normalizeWord(word);
+  const match = Object.entries(dictionary).find(([key]) =>
+    normalizeWord(key) === normalized
+  );
+  return match ? match[1] : "";
+}
+
 function openWord(word) {
   currentWord = word;
 
-  const meaning = dictionary[word] || "Перевод пока не добавлен";
+  const meaning = getWordMeaning(word) || "Перевод пока не добавлен";
 
   const existingWord = words.find(item =>
     normalizeWord(item.word) === normalizeWord(word)
@@ -729,9 +738,9 @@ function openWord(word) {
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   } else if (
     existingWord.meaning === "Перевод пока не добавлен" &&
-    dictionary[word]
+    getWordMeaning(word)
   ) {
-    existingWord.meaning = dictionary[word];
+    existingWord.meaning = getWordMeaning(word);
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   }
 
