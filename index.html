@@ -906,17 +906,14 @@ function getWordMeaning(word) {
   );
   if (match) return dictionary[match];
 
-  // Для выделенного выражения сначала ищем готовый перевод,
-  // а если его нет — собираем подсказку из известных слов.
-  const parts = String(word).trim().split(/\\s+/).filter(Boolean);
+  const parts = String(word).trim().split(/\s+/).filter(Boolean);
   if (parts.length > 1) {
-    const meanings = parts.map(part => {
-      const clean = part.replace(/[،؛؟.!:«»()\\[\\]{}]/g, "");
-      return getSingleWordMeaning(clean);
-    });
+    const meanings = parts.map(part => getSingleWordMeaning(
+      part.replace(/[،؛؟.!:«»()\[\]{}]/g, "")
+    ));
     if (meanings.some(Boolean)) {
       return meanings.map((meaning, i) => meaning || "…").join(" · ") +
-        "\\n(Подсказка по отдельным словам; это не дословный перевод всего выражения.)";
+        "\n(Подсказка по отдельным словам; это не дословный перевод всего выражения.)";
     }
   }
   return "";
@@ -931,7 +928,6 @@ function getSingleWordMeaning(word) {
   );
   return key ? dictionary[key] : "";
 }
-
 const page = document.getElementById("page");
 const arabicText = document.getElementById("arabicText");
 const translation = document.getElementById("translation");
@@ -1163,19 +1159,26 @@ page.addEventListener("pointerdown", event => {
   swipeStartX = event.clientX;
 });
 window.addEventListener("pointerup", event => {
-  const selected = window.getSelection();
-  const selectedText = selected ? selected.toString().trim().replace(/\\s+/g, " ") : "";
-  const range = selected && selected.rangeCount ? selected.getRangeAt(0) : null;
-  const selectionInsideArabic = range &&
-    (arabicText.contains(range.commonAncestorContainer) ||
-     (range.commonAncestorContainer.parentElement &&
-      arabicText.contains(range.commonAncestorContainer.parentElement)));
-  if (selectedText && selectionInsideArabic) {
+  // На телефоне браузер завершает выделение текста сразу после pointerup,
+  // поэтому проверяем его с небольшой задержкой.
+  const hadTextGesture = event.target && event.target.closest &&
+    event.target.closest("#arabicText");
+  if (hadTextGesture) {
     swipeStartX = null;
-    suppressPageClick = true;
-    openWord(selectedText);
+    setTimeout(() => {
+      const selected = window.getSelection();
+      const selectedText = selected ? selected.toString().trim().replace(/\s+/g, " ") : "";
+      const range = selected && selected.rangeCount ? selected.getRangeAt(0) : null;
+      const node = range ? range.commonAncestorContainer : null;
+      const parent = node && (node.nodeType === 1 ? node : node.parentElement);
+      if (selectedText && parent && arabicText.contains(parent)) {
+        suppressPageClick = true;
+        openWord(selectedText);
+      }
+    }, 80);
     return;
   }
+
   if (swipeStartX === null) return;
   const delta = event.clientX - swipeStartX;
   swipeStartX = null;
