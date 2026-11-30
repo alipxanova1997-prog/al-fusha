@@ -858,6 +858,26 @@ Object.assign(dictionary, {
   "الْخِيَانَةِ": "предательства, измены, нечестности",
   "يَخْتَارُ": "выбирает"
 });
+function normalizeArabicWord(word) {
+  return String(word)
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .trim();
+}
+
+function getWordMeaning(word) {
+  if (!word) return "";
+  if (dictionary[word]) return dictionary[word];
+
+  const normalized = normalizeArabicWord(word);
+  if (dictionary[normalized]) return dictionary[normalized];
+
+  const match = Object.keys(dictionary).find(
+    key => normalizeArabicWord(key) === normalized
+  );
+  return match ? dictionary[match] : "";
+}
+
 const page = document.getElementById("page");
 const arabicText = document.getElementById("arabicText");
 const translation = document.getElementById("translation");
