@@ -487,5 +487,48 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+  
+<style>
+#alfusha-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #f7efe3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease;
+}
+#alfusha-splash img {
+  width: min(78vw, 340px);
+  height: auto;
+  border-radius: 12px;
+}
+#alfusha-splash p {
+  color: #173d2b;
+  font-size: 17px;
+  margin-top: 20px;
+}
+</style>
+
+<div id="alfusha-splash">
+  <img src="./alfusha-logo-original.png"
+       alt="الْفُصْحَى">
+  <p>Библиотека арабских книг</p>
+</div>
+
+<script>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    const splash = document.getElementById("alfusha-splash");
+    splash.style.opacity = "0";
+    setTimeout(function() {
+      splash.remove();
+    }, 600);
+  }, 1800);
+});
+</script>
+
 </body>
 </html>
