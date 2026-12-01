@@ -2216,7 +2216,7 @@ function registerParadigmForms(table, paradigms) {
     forms.forEach(form => {
       if (!form) return;
       const key = normalizeArabicWord(form);
-      if (key && !table[key]) table[key] = paradigm;
+      if (key) table[key] = paradigm;
     });
   });
 }
