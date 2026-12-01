@@ -5,6 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#e5f1e9">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>الْفُصْحَى — Аль-Фусха</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
@@ -1879,5 +1883,15 @@ document.getElementById("books").style.display="none";
 document.getElementById("libraryTitle").textContent="Моя библиотека";
 
 </script>
+  <script>
+    // Регистрация PWA: приложение сможет открываться отдельно от вкладки Chrome.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.warn("Не удалось подключить офлайн-режим:", error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
