@@ -1298,7 +1298,26 @@ function getSingleWordMeaning(word) {
   const key = Object.keys(dictionary).find(
     item => normalizeArabicWord(item) === normalized
   );
-  return key ? dictionary[key] : "";
+  if (key) return dictionary[key];
+
+  // Дополнительный поиск по грамматическим таблицам: словарная база
+  // и парадигмы дополняют друг друга, поэтому форма слова не должна
+  // оставаться без перевода только из-за падежного окончания или приставки.
+  const noun = analysisLookup(nounParadigms, word);
+  if (noun?.meaning) return noun.meaning;
+  const adjective = analysisLookup(adjectiveParadigms, word);
+  if (adjective?.meaning) return adjective.meaning;
+  const verb = analysisLookup(verbParadigms, word);
+  if (verb?.meaning) return verb.meaning;
+
+  const particle = analysisLookup(grammarWords, word);
+  if (particle?.[2]) return particle[2];
+
+  const attached = getAttachedPronounInfo(word);
+  if (attached?.baseMeaning) {
+    return attached.baseMeaning + " + " + attached.pronoun.meaning;
+  }
+  return "";
 }
 const page = document.getElementById("page");
 const arabicText = document.getElementById("arabicText");
