@@ -1753,7 +1753,43 @@ function getWordAnalysis(word) {
   if (particle) {
     return '<p><b>Категория:</b> <span class="arabic-analysis">'+particle[0]+'</span></p><p><b>Часть речи:</b> '+particle[1]+'</p><p><b>Значение:</b> '+particle[2]+'</p><p><b>Грамматика:</b> '+particle[3]+'</p><p class="analysis-note">Это служебное слово или местоимение: у него нет обычной именной таблицы единственного, двойственного и множественного числа.</p>';
   }
-  return '<p>Для этого слова пока нет отдельной проверенной карточки.</p><p class="analysis-note">Мы добавляем разбор по словарной форме и контексту. Если слово присоединено к предлогу, союзу или местоимению, его форму нужно сначала правильно отделить — приложение не будет угадывать корень.</p>';
+  // Универсальная карточка для форм, для которых ещё не заведена полная
+  // словарная парадигма. Не выдумываем корень или часть речи: показываем
+  // достоверно определяемые элементы формы и перевод, если он уже есть.
+  const raw = String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
+  const normalized = normalizeArabicWord(raw);
+  let base = normalized;
+  const foundParts = [];
+  const prefixes = [
+    ["و", "وَ", "союз «и»"],
+    ["ف", "فَ", "союз/связка «и тогда; поэтому»"],
+    ["ب", "بِ", "предлог «с; посредством; в»"],
+    ["ك", "كَ", "предлог «как; подобно»"],
+    ["ل", "لِ", "предлог «для; к; принадлежность»"]
+  ];
+  for (const [letter, shown, description] of prefixes) {
+    if (base.length > 3 && base.startsWith(letter)) {
+      foundParts.push('<span class="arabic-analysis">' + shown + '</span> — ' + description);
+      base = base.slice(1);
+      break;
+    }
+  }
+  if (base.startsWith("ال") && base.length > 2) {
+    foundParts.push('<span class="arabic-analysis">الْـ</span> — определённый артикль «аль-»');
+    base = base.slice(2);
+  }
+  const meaning = getWordMeaning(raw);
+  const knownMeaning = meaning
+    ? '<p><b>Перевод в контексте:</b> ' + escapeHTML(meaning) + '</p>'
+    : '<p><b>Перевод:</b> для этой формы словарное значение ещё уточняется.</p>';
+  const partsHtml = foundParts.length
+    ? '<p><b>Выделяемые элементы:</b></p><ul><li>' + foundParts.join('</li><li>') + '</li></ul>'
+    : '<p><b>Выделяемые элементы:</b> отдельная приставка или артикль в этой форме автоматически не выделены.</p>';
+  return '<p><b>Форма слова:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span></p>' +
+    knownMeaning + partsHtml +
+    '<p><b>Основа для дальнейшего разбора:</b> <span class="arabic-analysis">' + escapeHTML(base) + '</span></p>' +
+    '<p><b>Огласовки и окончание:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span>. Они важны для определения падежа, числа, лица и грамматической роли в предложении.</p>' +
+    '<p class="analysis-note">Это предварительный разбор формы, а не готовая морфологическая парадигма. Корень, часть речи и формы единственного/двойственного/множественного числа или спряжение будут добавляться отдельно для этой словарной формы; приложение намеренно не угадывает их.</p>';
 }
 
 function openWord(word) {
