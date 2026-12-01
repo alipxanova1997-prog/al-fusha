@@ -1269,6 +1269,11 @@ function getWordMeaning(word) {
   );
   if (match) return dictionary[match];
 
+  const attached = getAttachedPronounInfo(word);
+  if (attached && attached.baseMeaning) {
+    return attached.baseMeaning + " + " + attached.pronoun.meaning;
+  }
+
   const parts = String(word).trim().split(/\s+/).filter(Boolean);
   if (parts.length > 1) {
     const meanings = parts.map(part => getSingleWordMeaning(
@@ -1585,13 +1590,65 @@ const grammarWords = {
 };
 function analysisLookup(table, word) {
   if (table[word]) return table[word];
+  const normalized = normalizeArabicWord(word);
+  const exact = Object.keys(table).find(key => normalizeArabicWord(key) === normalized);
+  if (exact) return table[exact];
   const stripped = word.replace(/^[وفبكل]/, "");
   if (table[stripped]) return table[stripped];
+  const normalizedStripped = normalizeArabicWord(stripped);
+  const prefixMatch = Object.keys(table).find(key => normalizeArabicWord(key) === normalizedStripped);
+  if (prefixMatch) return table[prefixMatch];
   const withoutArticle = stripped.replace(/^ال/, "");
-  if (table[withoutArticle]) return table[withoutArticle];
+  const articleMatch = Object.keys(table).find(key => normalizeArabicWord(key).replace(/^ال/, "") === normalizeArabicWord(withoutArticle));
+  return articleMatch ? table[articleMatch] : null;
+}
+
+const attachedPronouns = [
+  {suffix:"كما", form:"ـكُمَا", person:"2-е лицо, двойственное число", meaning:"вас двоих / ваши (для двух)"},
+  {suffix:"هما", form:"ـهُمَا", person:"3-е лицо, двойственное число", meaning:"их двоих / их (для двух)"},
+  {suffix:"كم", form:"ـكُمْ", person:"2-е лицо, множественное число, мужской род", meaning:"вас / ваш"},
+  {suffix:"كن", form:"ـكُنَّ", person:"2-е лицо, множественное число, женский род", meaning:"вас / ваш (жен. группа)"},
+  {suffix:"هم", form:"ـهُمْ", person:"3-е лицо, множественное число, мужской род", meaning:"их / ихний"},
+  {suffix:"هن", form:"ـهُنَّ", person:"3-е лицо, множественное число, женский род", meaning:"их (жен. группа)"},
+  {suffix:"ها", form:"ـهَا", person:"3-е лицо, единственное число, женский род", meaning:"её / её"},
+  {suffix:"ني", form:"ـنِي", person:"1-е лицо, единственное число", meaning:"меня / мне"},
+  {suffix:"نا", form:"ـنَا", person:"1-е лицо, множественное число", meaning:"нас / наш"},
+  {suffix:"ه", form:"ـهُ", person:"3-е лицо, единственное число, мужской род", meaning:"его / ему"},
+  {suffix:"ك", form:"ـكَ / ـكِ", person:"2-е лицо, единственное число", meaning:"тебя / твой"},
+  {suffix:"ي", form:"ـي", person:"1-е лицо, единственное число", meaning:"мой / мне"}
+];
+
+function getAttachedPronounInfo(word) {
+  const normalized = normalizeArabicWord(String(word).replace(/[،؛؟.!:«»()\[\]{}]/g, ""));
+  for (const pronoun of attachedPronouns) {
+    if (!normalized.endsWith(pronoun.suffix) || normalized.length <= pronoun.suffix.length) continue;
+    const base = normalized.slice(0, -pronoun.suffix.length);
+    const noun = analysisLookup(nounParadigms, base);
+    const verb = analysisLookup(verbParadigms, base);
+    const dictionaryKey = Object.keys(dictionary).find(key => normalizeArabicWord(key) === base);
+    const baseMeaning = noun?.meaning || (dictionaryKey ? dictionary[dictionaryKey] : "") || verb?.meaning || "";
+    if (!baseMeaning) continue;
+    return {base, baseMeaning, noun, verb, pronoun};
+  }
   return null;
 }
+
 function getWordAnalysis(word) {
+  const attached = getAttachedPronounInfo(word);
+  if (attached) {
+    const baseLabel = attached.noun ? "существительное" : attached.verb ? "глагол" : "основа слова";
+    const root = attached.noun?.root || attached.verb?.root;
+    return '<p><b>Тип формы:</b> слово с присоединённым местоимением.</p>' +
+      '<p><b>Основа:</b> <span class="arabic-analysis">' + escapeHTML(attached.base) + '</span> — ' + baseLabel + '.</p>' +
+      (root ? '<p><b>Корень:</b> <span class="arabic-analysis">' + escapeHTML(root) + '</span></p>' : '') +
+      '<p><b>Значение основы:</b> ' + escapeHTML(attached.baseMeaning) + '.</p>' +
+      '<p><b>Присоединённое местоимение:</b> <span class="arabic-analysis">' + attached.pronoun.form + '</span></p>' +
+      '<p><b>Лицо и число:</b> ' + attached.pronoun.person + '.</p>' +
+      '<p><b>Значение местоимения:</b> ' + attached.pronoun.meaning + '.</p>' +
+      '<p><b>Общий смысл:</b> ' + escapeHTML(attached.baseMeaning) + ' + ' + attached.pronoun.meaning + '.</p>' +
+      '<p class="analysis-note">Окончание основы и огласовки могут меняться в зависимости от падежа и синтаксической роли. У глагола или предлога присоединённое местоимение обычно выступает дополнением, а у существительного — указывает на принадлежность.</p>';
+  }
+
   const noun = analysisLookup(nounParadigms, word);
   const verb = analysisLookup(verbParadigms, word);
   if (noun) {
