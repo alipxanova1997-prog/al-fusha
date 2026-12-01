@@ -1945,6 +1945,38 @@ Object.entries(fullIrregularVerbParadigms).forEach(([lemma,paradigm]) => {
   verbParadigms[form]=verbParadigms[keys[i]];
 });
 
+function buildAugmentedVerb(lemma,root,meaning,pastStem,presentCore,prefixVowel,imperativeStem,imperativePrefix) {
+  const past = [
+    pastStem+"َ",pastStem+"َا",pastStem+"ُوا",pastStem+"َتْ",pastStem+"َتَا",pastStem+"ْنَ",
+    pastStem+"ْتَ",pastStem+"ْتُمَا",pastStem+"ْتُمْ",pastStem+"ْتِ",pastStem+"ْتُمَا",pastStem+"ْتُنَّ",
+    pastStem+"ْتُ",pastStem+"ْنَا"
+  ];
+  const p = (person,ending) => person+prefixVowel+presentCore+ending;
+  const present = [
+    p("ي","ُ"),p("ي","َانِ"),p("ي","ُونَ"),p("ت","ُ"),p("ت","َانِ"),p("ي","ْنَ"),
+    p("ت","ُ"),p("ت","َانِ"),p("ت","ُونَ"),p("ت","ِينَ"),p("ت","َانِ"),p("ت","ْنَ"),
+    p("أ","ُ"),p("ن","ُ")
+  ];
+  const imp = (ending) => (imperativePrefix || "")+imperativeStem+ending;
+  const imperative = [imp("ْ"),imp("َا"),imp("ُوا"),imp("ِي"),imp("َا"),imp("ْنَ")];
+  return {lemma,root,meaning,past,present,past14:past,present14:present,imperative};
+}
+const augmentedStoryVerbs = {
+  "سَجَّلَ":buildAugmentedVerb("سَجَّلَ","س ج ل","регистрировать; записывать","سَجَّل","سَجِّل","ُ","سَجِّل",""),
+  "أَرْسَلَ":buildAugmentedVerb("أَرْسَلَ","ر س ل","отправлять","أَرْسَل","رْسِل","ُ","أَرْسِل",""),
+  "أَعْلَنَ":buildAugmentedVerb("أَعْلَنَ","ع ل ن","объявлять","أَعْلَن","عْلِن","ُ","أَعْلِن",""),
+  "أَصْبَحَ":buildAugmentedVerb("أَصْبَحَ","ص ب ح","становиться; наступать (о времени)","أَصْبَح","صْبِح","ُ","أَصْبِح",""),
+  "تَغَيَّرَ":buildAugmentedVerb("تَغَيَّرَ","غ ي ر","изменяться","تَغَيَّر","تَغَيَّر","َ","تَغَيَّر",""),
+  "تَعَامَلَ":buildAugmentedVerb("تَعَامَلَ","ع م ل","иметь дело; взаимодействовать","تَعَامَل","تَعَامَل","َ","تَعَامَل",""),
+  "تَحَقَّقَ":buildAugmentedVerb("تَحَقَّقَ","ح ق ق","проверять; убеждаться","تَحَقَّق","تَحَقَّق","َ","تَحَقَّق",""),
+  "اِعْتَذَرَ":buildAugmentedVerb("اِعْتَذَرَ","ع ذ ر","извиняться; отказываться с извинением","اِعْتَذَر","عْتَذِر","َ","اِعْتَذِر",""),
+  "اِنْتَفَعَ":buildAugmentedVerb("اِنْتَفَعَ","ن ف ع","пользоваться; извлекать пользу","اِنْتَفَع","نْتَفِع","َ","اِنْتَفِع",""),
+  "تَثَبَّتَ":buildAugmentedVerb("تَثَبَّتَ","ث ب ت","удостоверяться; тщательно проверять","تَثَبَّت","تَثَبَّت","َ","تَثَبَّت","")
+};
+Object.entries(augmentedStoryVerbs).forEach(([lemma,paradigm]) => {
+  verbParadigms[lemma] = paradigm;
+  [...paradigm.past14,...paradigm.present14].forEach(form => { verbParadigms[form] = paradigm; });
+});
 Object.values(fullSoundVerbParadigms).forEach(paradigm => {
   [...paradigm.past14, ...paradigm.present14].forEach(form => {
     verbParadigms[form] = paradigm;
