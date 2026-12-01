@@ -1920,6 +1920,10 @@ const storyAdjectiveParadigms = {
 Object.entries(storyAdjectiveParadigms).forEach(([form,paradigm]) => {
   if (!adjectiveParadigms[form]) adjectiveParadigms[form] = paradigm;
 });
+Object.entries(additionalAdjectiveAliases).forEach(([form,source]) => {
+  const paradigm = adjectiveParadigms[source] || adjectiveParadigms[Object.keys(adjectiveParadigms).find(k => normalizeArabicWord(k)===normalizeArabicWord(source))];
+  if (paradigm && !adjectiveParadigms[form]) adjectiveParadigms[form] = paradigm;
+});
 
 const thirdPersonLabels = ["Он — ед. м.","Она — ед. ж.","Они двое — м.","Они две — ж.","Они — мн. м.","Они — мн. ж."];
 
