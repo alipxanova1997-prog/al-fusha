@@ -2035,6 +2035,18 @@ function buildAugmentedVerb(lemma,root,meaning,pastStem,presentCore,prefixVowel,
   const imperative = [imp("ْ"),imp("َا"),imp("ُوا"),imp("ِي"),imp("َا"),imp("ْنَ")];
   return {lemma,root,meaning,past,present,past14:past,present14:present,imperative};
 }
+const fullWeakVerbParadigms = {
+  "اِسْتَطَاعَ": {
+    lemma:"اِسْتَطَاعَ",root:"ط و ع",meaning:"мочь; быть в состоянии",
+    past14:["اِسْتَطَاعَ","اِسْتَطَاعَا","اِسْتَطَاعُوا","اِسْتَطَاعَتْ","اِسْتَطَاعَتَا","اِسْتَطَعْنَ","اِسْتَطَعْتَ","اِسْتَطَعْتُمَا","اِسْتَطَعْتُمْ","اِسْتَطَعْتِ","اِسْتَطَعْتُمَا","اِسْتَطَعْتُنَّ","اِسْتَطَعْتُ","اِسْتَطَعْنَا"],
+    present14:["يَسْتَطِيعُ","يَسْتَطِيعَانِ","يَسْتَطِيعُونَ","تَسْتَطِيعُ","تَسْتَطِيعَانِ","يَسْتَطِعْنَ","تَسْتَطِيعُ","تَسْتَطِيعَانِ","تَسْتَطِيعُونَ","تَسْتَطِيعِينَ","تَسْتَطِيعَانِ","تَسْتَطِعْنَ","أَسْتَطِيعُ","نَسْتَطِيعُ"],
+    imperative:["اِسْتَطِعْ","اِسْتَطِيعَا","اِسْتَطِيعُوا","اِسْتَطِيعِي","اِسْتَطِيعَا","اِسْتَطِعْنَ"]
+  }
+};
+Object.entries(fullWeakVerbParadigms).forEach(([lemma,paradigm]) => {
+  verbParadigms[lemma]={...paradigm,past:paradigm.past14,present:paradigm.present14};
+  [...paradigm.past14,...paradigm.present14].forEach(form => { verbParadigms[form]=verbParadigms[lemma]; });
+});
 const additionalIrregularStoryVerbs = {
   "قَرَأَ": {
     lemma:"قَرَأَ",root:"ق ر أ",meaning:"читать",
