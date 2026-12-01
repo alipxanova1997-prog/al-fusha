@@ -1881,6 +1881,20 @@ Object.entries(storyNounParadigms).forEach(([form,paradigm]) => {
 });
 
 // Формы прилагательных, встречающиеся в историях; таблица даёт род и число.
+const additionalAdjectiveAliases = {
+  "مُتَأَخِّرَةٌ":"مُتَأَخِّرٌ",
+  "مُحْكَمَ":"مُحْكَمٌ",
+  "وَاضِحَةً":"وَاضِحَةً",
+  "نَافِعًا":"نَافِعَةً",
+  "آمِنٍ":"آمِنٌ",
+  "مُطَابِقٍ":"مُطَابِقًا",
+  "بَعِيدٍ":"بَعِيدٌ",
+  "كَبِيرٍ":"كَبِيرٌ"
+};
+Object.entries(additionalAdjectiveAliases).forEach(([form,source]) => {
+  const paradigm = adjectiveParadigms[source] || adjectiveParadigms[Object.keys(adjectiveParadigms).find(k => normalizeArabicWord(k)===normalizeArabicWord(source))];
+  if (paradigm && !adjectiveParadigms[form]) adjectiveParadigms[form] = paradigm;
+});
 const storyAdjectiveParadigms = {
   "كَبِيرًا":{lemma:"كَبِيرٌ",root:"ك ب ر",meaning:"большой; старший; пожилой",fem:"كَبِيرَةٌ",dualM:"كَبِيرَانِ",dualF:"كَبِيرَتَانِ",pluralM:"كَبِيرُونَ",pluralF:"كَبِيرَاتٌ"},
   "كَبِيرٌ":{lemma:"كَبِيرٌ",root:"ك ب ر",meaning:"большой; старший; пожилой",fem:"كَبِيرَةٌ",dualM:"كَبِيرَانِ",dualF:"كَبِيرَتَانِ",pluralM:"كَبِيرُونَ",pluralF:"كَبِيرَاتٌ"},
