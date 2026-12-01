@@ -1937,14 +1937,16 @@ const fullVerbPersonLabels = [
 function buildSoundVerb(lemma, root, meaning, pastStem, presentCore) {
   // Строим формы из согласных основы, а не приклеиваем окончания к уже огласованной строке.
   // Это предотвращает двойные огласовки и неверные окончания.
-  const letters = value => Array.from(String(value).replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, ""));
+  const isMark = ch => { const cp = ch.codePointAt(0); return (cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || cp === 0x0640; };
+  const chars = Array.from(String(presentCore));
+  const letters = value => Array.from(String(value)).filter(ch => !isMark(ch));
   const p = letters(pastStem);
   const m = letters(presentCore);
-  const marks = Array.from(String(presentCore).matchAll(/[\\u064B-\\u065F\\u0670]/g), x => x[0]);
   if (p.length !== 3 || m.length !== 3) throw new Error("buildSoundVerb expects a sound triliteral verb: " + lemma);
   const [a,b,c] = p;
   const [x,y,z] = m;
-  const middleVowel = (String(presentCore).match(new RegExp(y + "([\\u064B-\\u065F\\u0670])")) || [,"ُ"])[1];
+  const yIndex = chars.indexOf(y);
+  const middleVowel = chars.slice(yIndex + 1).find(isMark) || "ُ";
   const past = [
     a+"َ"+b+"َ"+c+"َ", a+"َ"+b+"َ"+c+"َا", a+"َ"+b+"َ"+c+"ُوا",
     a+"َ"+b+"َ"+c+"َتْ", a+"َ"+b+"َ"+c+"َتَا", a+"َ"+b+"َ"+c+"ْنَ",
