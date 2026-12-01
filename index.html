@@ -1338,6 +1338,11 @@ function getSingleWordMeaning(word) {
   for (const candidate of candidates) {
     if (dictionary[candidate]) return dictionary[candidate];
     if (storyWordMeanings[candidate]) return storyWordMeanings[candidate];
+    if (secondStoryWordMeanings[candidate]) return secondStoryWordMeanings[candidate];
+    const secondStoryKey = Object.keys(secondStoryWordMeanings).find(
+      item => normalizeArabicWord(item) === normalizeArabicWord(candidate)
+    );
+    if (secondStoryKey) return secondStoryWordMeanings[secondStoryKey];
     const normalized = normalizeArabicWord(candidate);
     const storyKey = Object.keys(storyWordMeanings).find(
       item => normalizeArabicWord(item) === normalized
