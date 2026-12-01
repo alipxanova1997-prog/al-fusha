@@ -1667,6 +1667,11 @@ const fullSoundVerbParadigms = {
   "حَمَلَ":buildSoundVerb("حَمَلَ","ح م ل","нести; переносить","حَمَل","حْمِل")
 };
 Object.assign(verbParadigms, fullSoundVerbParadigms);
+Object.values(fullSoundVerbParadigms).forEach(paradigm => {
+  [...paradigm.past14, ...paradigm.present14].forEach(form => {
+    verbParadigms[form] = paradigm;
+  });
+});
 
 function analysisTable(headers, rows) {
   return '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
