@@ -1977,6 +1977,18 @@ Object.entries(augmentedStoryVerbs).forEach(([lemma,paradigm]) => {
   verbParadigms[lemma] = paradigm;
   [...paradigm.past14,...paradigm.present14].forEach(form => { verbParadigms[form] = paradigm; });
 });
+const additionalSoundVerbParadigms = {
+  "ذَهَبَ":buildSoundVerb("ذَهَبَ","ذ ه ب","идти; уходить","ذَهَب","ذْهَب"),
+  "خَسِرَ":buildSoundVerb("خَسِرَ","خ س ر","терять; терпеть убыток","خَسِر","خْسَر"),
+  "وَثِقَ":buildSoundVerb("وَثِقَ","و ث ق","доверять; быть уверенным","وَثِق","ثِق"),
+  "وَصَلَ":buildSoundVerb("وَصَلَ","و ص ل","прибывать; достигать","وَصَل","صِل")
+};
+additionalSoundVerbParadigms["وَثِقَ"].imperative=["ثِقْ","ثِقَا","ثِقُوا","ثِقِي","ثِقَا","ثِقْنَ"];
+additionalSoundVerbParadigms["وَصَلَ"].imperative=["صِلْ","صِلَا","صِلُوا","صِلِي","صِلَا","صِلْنَ"];
+Object.entries(additionalSoundVerbParadigms).forEach(([lemma,paradigm]) => {
+  verbParadigms[lemma]=paradigm;
+  [...paradigm.past14,...paradigm.present14].forEach(form => { verbParadigms[form]=paradigm; });
+});
 Object.values(fullSoundVerbParadigms).forEach(paradigm => {
   [...paradigm.past14, ...paradigm.present14].forEach(form => {
     verbParadigms[form] = paradigm;
