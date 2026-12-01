@@ -1328,7 +1328,12 @@ function getSingleWordMeaning(word) {
 
   for (const candidate of candidates) {
     if (dictionary[candidate]) return dictionary[candidate];
+    if (storyWordMeanings[candidate]) return storyWordMeanings[candidate];
     const normalized = normalizeArabicWord(candidate);
+    const storyKey = Object.keys(storyWordMeanings).find(
+      item => normalizeArabicWord(item) === normalized
+    );
+    if (storyKey) return storyWordMeanings[storyKey];
     const key = Object.keys(dictionary).find(
       item => normalizeArabicWord(item) === normalized
     );
