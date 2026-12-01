@@ -1963,6 +1963,30 @@ const grammarWords = {
   "غَيْرَ":["اسْمٌ","имя / частица исключения","не; иной; кроме","Часто используется для отрицания признака: غَيْرَ أَنَّ — однако."],
   "بَلْ":["حَرْفُ إِضْرَابٍ","союз / частица","напротив; но","Переключает мысль или исправляет предыдущее утверждение."]
 };
+// Дополнительные служебные слова и конструкции из четырёх книг.
+Object.assign(grammarWords, {
+  "وَقَدْ":["حَرْفُ عَطْفٍ وَتَحْقِيقٍ","союз и частица подтверждения","и уже; и действительно","وَ соединяет с предыдущей фразой, قَدْ подтверждает факт перед глаголом."],
+  "وَهُوَ":["وَاوُ الْحَالِ + ضَمِيرٌ","союз и личное местоимение","и он; при этом он","وَاوُ الْحَالِ вводит обстоятельственное состояние; هُوَ — местоимение 3-го лица."],
+  "وَمَنْ":["حَرْفُ عَطْفٍ + اسْمٌ مَوْصُولٌ","союз и относительное местоимение","и тот, кто","Соединяет высказывание с относительной конструкцией."],
+  "وَمَا":["حَرْفُ عَطْفٍ + اسْمٌ مَوْصُولٌ أَوْ اسْتِفْهَامٌ","союз и местоимение","и то, что; и что","Точное значение مَا зависит от синтаксического контекста."],
+  "كُلَّمَا":["ظَرْفٌ مُتَضَمِّنٌ مَعْنَى الشَّرْطِ","условное временное наречие","всякий раз, когда","Вводит повторяющееся условие или событие."],
+  "فَلَمْ":["فَاءٌ + حَرْفُ نَفْيٍ وَجَزْمٍ","союз и частица отрицания","и не; поэтому не","فَ связывает с предыдущим, لَمْ отрицает مضارع и вызывает джزم."],
+  "وَلَمْ":["وَاوٌ + حَرْفُ نَفْيٍ وَجَزْمٍ","союз и частица отрицания","и не","لَمْ отрицает المضارع в значении прошедшего и вызывает джزم."],
+  "إِلَّا":["أَدَاةُ اسْتِثْنَاءٍ","частица исключения","кроме; только","Выделяет исключение из общего утверждения."],
+  "لَعَلَّ":["حَرْفُ تَرَجٍّ وَنَصْبٍ","частица надежды или предположения","может быть; возможно","Вводит имя لعلّ в винительном падеже, а сказуемое — в именительном."],
+  "أَوْ":["حَرْفُ عَطْفٍ","разделительный союз","или","Соединяет альтернативные варианты."],
+  "يَا":["حَرْفُ نِدَاءٍ","частица обращения","о!; эй!","Вводит обращение к собеседнику."],
+  "حَتَّى":["حَرْفُ غَايَةٍ أَوْ جَرٍّ","частица предела / предлог","пока; до; чтобы","Значение и управление зависят от конструкции."],
+  "قَبْلَ":["ظَرْفُ زَمَانٍ","наречие времени / обстоятельственное имя","до; прежде","Обычно выступает обстоятельством и может входить в идафу."],
+  "بَعْدَ":["ظَرْفُ زَمَانٍ","наречие времени / обстоятельственное имя","после; спустя","Обычно выступает обстоятельством и может входить в идафу."],
+  "مَعَ":["ظَرْفٌ","обстоятельственное имя","с; вместе с","Обозначает сопровождение; обычно требует дополнения в идафе."],
+  "حِينَ":["ظَرْفُ زَمَانٍ","наречие времени","когда; в тот момент, когда","Обозначает время действия."],
+  "عِنْدَ":["ظَرْفُ مَكَانٍ أَوْ زَمَانٍ","обстоятельственное имя","у; возле; при; во время","Часто обозначает обладание или место и входит в идафу."],
+  "دُونَ":["ظَرْفٌ أَوْ اسْمٌ","обстоятельственное имя / предлог","без; помимо; перед","Значение определяется контекстом; часто входит в идафу."],
+  "لِمَاذَا":["اسْمُ اسْتِفْهَامٍ","вопросительное наречие","почему?","Вопрос о причине."],
+  "وَإِلَّا":["وَاوٌ + أَدَاةُ اسْتِثْنَاءٍ","союз и частица исключения","и иначе; кроме как","Связывает фразу с исключением или ограничением."]
+});
+
 function analysisLookup(table, word) {
   if (table[word]) return table[word];
   const normalized = normalizeArabicWord(word);
@@ -2001,9 +2025,11 @@ function getAttachedPronounInfo(word) {
     const noun = analysisLookup(nounParadigms, base);
     const verb = analysisLookup(verbParadigms, base);
     const dictionaryKey = Object.keys(dictionary).find(key => normalizeArabicWord(key) === base);
-    const baseMeaning = noun?.meaning || (dictionaryKey ? dictionary[dictionaryKey] : "") || verb?.meaning || "";
+    const particle = analysisLookup(grammarWords, base);
+    const baseMeaning = noun?.meaning || (dictionaryKey ? dictionary[dictionaryKey] : "") || verb?.meaning || (particle ? particle[2] : "");
+
     if (!baseMeaning) continue;
-    return {base, baseMeaning, noun, verb, pronoun};
+    return {base, baseMeaning, noun, verb, particle, pronoun};
   }
   return null;
 }
@@ -2011,12 +2037,13 @@ function getAttachedPronounInfo(word) {
 function getWordAnalysis(word) {
   const attached = getAttachedPronounInfo(word);
   if (attached) {
-    const baseLabel = attached.noun ? "существительное" : attached.verb ? "глагол" : "основа слова";
+    const baseLabel = attached.noun ? "существительное" : attached.verb ? "глагол" : attached.particle ? attached.particle[1] : "основа слова";
     const root = attached.noun?.root || attached.verb?.root;
     return '<p><b>Тип формы:</b> слово с присоединённым местоимением.</p>' +
       '<p><b>Основа:</b> <span class="arabic-analysis">' + escapeHTML(attached.base) + '</span> — ' + baseLabel + '.</p>' +
       (root ? '<p><b>Корень:</b> <span class="arabic-analysis">' + escapeHTML(root) + '</span></p>' : '') +
       '<p><b>Значение основы:</b> ' + escapeHTML(attached.baseMeaning) + '.</p>' +
+      (attached.particle ? '<p><b>Грамматическая категория основы:</b> <span class="arabic-analysis">' + attached.particle[0] + '</span> — ' + attached.particle[3] + '</p>' : '') +
       '<p><b>Присоединённое местоимение:</b> <span class="arabic-analysis">' + attached.pronoun.form + '</span></p>' +
       '<p><b>Лицо и число:</b> ' + attached.pronoun.person + '.</p>' +
       '<p><b>Значение местоимения:</b> ' + attached.pronoun.meaning + '.</p>' +
@@ -2037,7 +2064,7 @@ function getWordAnalysis(word) {
     return '<p><b>Часть речи:</b> فِعْلٌ — глагол.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+verb.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+verb.root+'</span></p><p><b>Значение:</b> '+verb.meaning+'</p><h4>Прошедшее время — الْمَاضِي (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],(verb.past14 || verb.past).map((form,i)=>[verb.past14 ? fullVerbPersonLabels[i] : thirdPersonLabels[i],form]))+'<h4>Настоящее время — الْمُضَارِعُ (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],(verb.present14 || verb.present).map((form,i)=>[verb.present14 ? fullVerbPersonLabels[i] : thirdPersonLabels[i],form]))+'<h4>Будущее время — الْمُسْتَقْبَلُ</h4>'+analysisTable(["Лицо","Форма"],(verb.present14 || verb.present).map((form,i)=>[verb.present14 ? fullVerbPersonLabels[i] : thirdPersonLabels[i],'<span class="arabic-analysis">سَـ'+form+'</span>']))+'<h4>Повелительное наклонение — فِعْلُ الْأَمْرِ</h4>'+analysisTable(["Обращение","Форма"],["Ты (м. р.)","Вы двое","Вы (м. р.)","Ты (ж. р.)","Вы двое (ж. обращение)","Вы (ж. р.)"].map((label,i)=>[label,'<span class="arabic-analysis">'+verb.imperative[i]+'</span>']))+'<p class="analysis-note">Повелительное наклонение употребляется при обращении ко 2-му лицу. Формы двойственного числа совпадают для мужского и женского обращения.</p>'+'<p class="analysis-note">Будущее образуется добавлением سَـ или سَوْفَ к форме настоящего времени. Таблица показывает будущее для всех лиц и чисел.</p>';
   }
   const clean = word.replace(/[،؛؟.!:«»()[]{}]/g, "");
-  const particle = grammarWords[clean] || grammarWords[clean.replace(/^[وف]/, "")];
+  const particle = analysisLookup(grammarWords, clean);
   if (particle) {
     return '<p><b>Категория:</b> <span class="arabic-analysis">'+particle[0]+'</span></p><p><b>Часть речи:</b> '+particle[1]+'</p><p><b>Значение:</b> '+particle[2]+'</p><p><b>Грамматика:</b> '+particle[3]+'</p><p class="analysis-note">Это служебное слово или местоимение: у него нет обычной именной таблицы единственного, двойственного и множественного числа.</p>';
   }
