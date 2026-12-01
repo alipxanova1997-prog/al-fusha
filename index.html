@@ -1293,27 +1293,41 @@ function getWordMeaning(word) {
 
 function getSingleWordMeaning(word) {
   if (!word) return "";
-  if (dictionary[word]) return dictionary[word];
-  const normalized = normalizeArabicWord(word);
-  const key = Object.keys(dictionary).find(
-    item => normalizeArabicWord(item) === normalized
-  );
-  if (key) return dictionary[key];
+  const clean = String(word).replace(/[،؛؟.!:«»()[]{}"']/g, "").trim();
+  if (!clean) return "";
 
-  // Дополнительный поиск по грамматическим таблицам: словарная база
-  // и парадигмы дополняют друг друга, поэтому форма слова не должна
-  // оставаться без перевода только из-за падежного окончания или приставки.
-  const noun = analysisLookup(nounParadigms, word);
-  if (noun?.meaning) return noun.meaning;
-  const adjective = analysisLookup(adjectiveParadigms, word);
-  if (adjective?.meaning) return adjective.meaning;
-  const verb = analysisLookup(verbParadigms, word);
-  if (verb?.meaning) return verb.meaning;
+  // Проверяем исходную форму, затем безопасные варианты с частицами,
+  // союзами и определённым артиклем, присоединёнными слитно.
+  const candidates = [clean];
+  let current = clean;
+  for (let step = 0; step < 3; step++) {
+    const next = current.replace(/^[وفبكل]/, "");
+    if (next !== current && next) candidates.push(next);
+    current = next;
+    const withoutArticle = current.replace(/^ال/, "");
+    if (withoutArticle !== current && withoutArticle) candidates.push(withoutArticle);
+    current = withoutArticle;
+  }
 
-  const particle = analysisLookup(grammarWords, word);
-  if (particle?.[2]) return particle[2];
+  for (const candidate of candidates) {
+    if (dictionary[candidate]) return dictionary[candidate];
+    const normalized = normalizeArabicWord(candidate);
+    const key = Object.keys(dictionary).find(
+      item => normalizeArabicWord(item) === normalized
+    );
+    if (key) return dictionary[key];
 
-  const attached = getAttachedPronounInfo(word);
+    const noun = analysisLookup(nounParadigms, candidate);
+    if (noun?.meaning) return noun.meaning;
+    const adjective = analysisLookup(adjectiveParadigms, candidate);
+    if (adjective?.meaning) return adjective.meaning;
+    const verb = analysisLookup(verbParadigms, candidate);
+    if (verb?.meaning) return verb.meaning;
+    const particle = analysisLookup(grammarWords, candidate);
+    if (particle?.[2]) return particle[2];
+  }
+
+  const attached = getAttachedPronounInfo(clean);
   if (attached?.baseMeaning) {
     return attached.baseMeaning + " + " + attached.pronoun.meaning;
   }
