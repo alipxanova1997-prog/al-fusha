@@ -1628,6 +1628,46 @@ Object.assign(verbParadigms, {
 });
 
 const thirdPersonLabels = ["Он — ед. м.","Она — ед. ж.","Они двое — м.","Они две — ж.","Они — мн. м.","Они — мн. ж."];
+
+// Полная таблица спряжения для правильных трёхбуквенных глаголов.
+// Порядок: 3-е лицо, 2-е лицо, 1-е лицо; мужской и женский род.
+const fullVerbPersonLabels = [
+  "Он — ед. ч.","Они двое — м.","Они — мн. ч., м.","Она — ед. ч.","Они две — ж.","Они — мн. ч., ж.",
+  "Ты — ед. ч., м.","Вы двое — м.","Вы — мн. ч., м.","Ты — ед. ч., ж.","Вы двое — ж.","Вы — мн. ч., ж.",
+  "Я — ед. ч.","Мы — мн. ч."
+];
+function buildSoundVerb(lemma, root, meaning, pastStem, presentCore) {
+  const past = [
+    pastStem+"َ", pastStem+"َا", pastStem+"ُوا", pastStem+"َتْ", pastStem+"َتَا", pastStem+"ْنَ",
+    pastStem+"ْتَ", pastStem+"ْتُمَا", pastStem+"ْتُمْ", pastStem+"ْتِ", pastStem+"ْتُمَا", pastStem+"ْتُنَّ",
+    pastStem+"ْتُ", pastStem+"ْنَا"
+  ];
+  const present = [
+    "يَ"+presentCore+"ُ", "يَ"+presentCore+"َانِ", "يَ"+presentCore+"ُونَ",
+    "تَ"+presentCore+"ُ", "تَ"+presentCore+"َانِ", "يَ"+presentCore+"ْنَ",
+    "تَ"+presentCore+"ُ", "تَ"+presentCore+"َانِ", "تَ"+presentCore+"ُونَ",
+    "تَ"+presentCore+"ِينَ", "تَ"+presentCore+"َانِ", "تَ"+presentCore+"ْنَ",
+    "أَ"+presentCore+"ُ", "نَ"+presentCore+"ُ"
+  ];
+  return {lemma,root,meaning,past,present,past14:past,present14:present};
+}
+const fullSoundVerbParadigms = {
+  "كَتَبَ":buildSoundVerb("كَتَبَ","ك ت ب","писать","كَتَب","كْتُب"),
+  "فَهِمَ":buildSoundVerb("فَهِمَ","ف ه م","понимать","فَهِم","فْهَم"),
+  "عَمِلَ":buildSoundVerb("عَمِلَ","ع م ل","работать; делать","عَمِل","عْمَل"),
+  "رَجَعَ":buildSoundVerb("رَجَعَ","ر ج ع","возвращаться","رَجَع","رْجِع"),
+  "سَكَتَ":buildSoundVerb("سَكَتَ","س ك ت","молчать; замолкать","سَكَت","سْكُت"),
+  "حَفِظَ":buildSoundVerb("حَفِظَ","ح ف ظ","запоминать; хранить","حَفِظ","حْفَظ"),
+  "جَلَسَ":buildSoundVerb("جَلَسَ","ج ل س","садиться; сидеть","جَلَس","جْلِس"),
+  "خَرَجَ":buildSoundVerb("خَرَجَ","خ ر ج","выходить","خَرَج","خْرُج"),
+  "شَكَرَ":buildSoundVerb("شَكَرَ","ش ك ر","благодарить","شَكَر","شْكُر"),
+  "جَمَعَ":buildSoundVerb("جَمَعَ","ج م ع","собирать","جَمَع","جْمَع"),
+  "طَلَبَ":buildSoundVerb("طَلَبَ","ط ل ب","искать; требовать","طَلَب","طْلُب"),
+  "فَتَحَ":buildSoundVerb("فَتَحَ","ف ت ح","открывать","فَتَح","فْتَح"),
+  "حَمَلَ":buildSoundVerb("حَمَلَ","ح م ل","нести; переносить","حَمَل","حْمِل")
+};
+Object.assign(verbParadigms, fullSoundVerbParadigms);
+
 function analysisTable(headers, rows) {
   return '<div class="analysis-table-wrap"><table class="analysis-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
@@ -1746,7 +1786,7 @@ function getWordAnalysis(word) {
     return '<p><b>Часть речи:</b> صِفَةٌ — прилагательное.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+adjective.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+adjective.root+'</span></p><p><b>Значение:</b> '+adjective.meaning+'</p>'+analysisTable(["Число","Мужской род","Женский род"],[["Единственное",adjective.lemma,adjective.fem],["Двойственное",adjective.dualM,adjective.dualF],["Множественное",adjective.pluralM,adjective.pluralF]])+'<p class="analysis-note">Таблица показывает основные формы в именительном падеже. В предложении окончания меняются по падежу и синтаксической роли. Прилагательные при неодушевлённом множественном числе часто согласуются в женском роде единственного числа.</p>';
   }
   if (verb) {
-    return '<p><b>Часть речи:</b> فِعْلٌ — глагол.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+verb.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+verb.root+'</span></p><p><b>Значение:</b> '+verb.meaning+'</p><h4>Прошедшее время — الْمَاضِي (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],thirdPersonLabels.map((label,i)=>[label,verb.past[i]]))+'<h4>Настоящее время — الْمُضَارِعُ (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],thirdPersonLabels.map((label,i)=>[label,verb.present[i]]))+'<p class="analysis-note">Будущее время образуется добавлением سَـ или سَوْفَ к المضارع: <span class="arabic-analysis">سَـ'+verb.present[0]+'</span> — он будет '+verb.meaning+'.</p>';
+    return '<p><b>Часть речи:</b> فِعْلٌ — глагол.</p><p><b>Словарная форма:</b> <span class="arabic-analysis">'+verb.lemma+'</span></p><p><b>Корень:</b> <span class="arabic-analysis">'+verb.root+'</span></p><p><b>Значение:</b> '+verb.meaning+'</p><h4>Прошедшее время — الْمَاضِي (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],(verb.past14 || verb.past).map((form,i)=>[verb.past14 ? fullVerbPersonLabels[i] : thirdPersonLabels[i],form]))+'<h4>Настоящее время — الْمُضَارِعُ (3-е лицо)</h4>'+analysisTable(["Лицо","Форма"],(verb.present14 || verb.present).map((form,i)=>[verb.present14 ? fullVerbPersonLabels[i] : thirdPersonLabels[i],form]))+'<p class="analysis-note">Будущее время образуется добавлением سَـ или سَوْفَ к المضارع: <span class="arabic-analysis">سَـ'+verb.present[0]+'</span> — он будет '+verb.meaning+'.</p>';
   }
   const clean = word.replace(/[،؛؟.!:«»()[]{}]/g, "");
   const particle = grammarWords[clean] || grammarWords[clean.replace(/^[وف]/, "")];
