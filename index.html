@@ -3133,10 +3133,17 @@ verifyBookMorphology();
       });
     });
   });
+  const report = {
+    totalMissing: missing.length,
+    missing,
+    checkedAt: new Date().toISOString()
+  };
+  // Отчёт доступен разработчику отдельно от пользовательского интерфейса.
+  window.__AL_FUSHA_TRANSLATION_AUDIT__ = report;
   if (missing.length) {
-    console.error("Al-Fusha dictionary coverage check failed:", missing);
+    console.error("Al-Fusha dictionary coverage check failed:", report);
   } else {
-    console.info("Al-Fusha dictionary coverage check passed for all four books.");
+    console.info("Al-Fusha dictionary coverage check passed for all four books.", report);
   }
 })();
 
