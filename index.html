@@ -390,7 +390,7 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <div class="demo-shelf level-shelf">
 <button class="demo-book existing-book" data-book="1"><div class="demo-cover green"><span>✧</span><b>Путь знаний</b><small>طَرِيقُ الْعِلْمِ</small></div><em>Знание и обучение</em></button>
 <button class="demo-book existing-book" data-book="2"><div class="demo-cover berry"><span>۞</span><b>Красота терпения</b><small>جَمَالُ الصَّبْرِ</small></div><em>Терпение и стойкость</em></button>
-<button class="demo-book future-book" type="button"><div class="demo-cover navy"><span>۞</span><b>Тайны мудрости</b><small>أَسْرَارُ الْحِكْمَةِ</small></div><em>Новая книга — готовим истории</em></button>
+
 </div></section>
 <section class="demo-level">
 <button class="level-toggle" type="button" aria-expanded="false">٣. Профи — الْمُحْتَرِفُ <span>＋</span></button>
@@ -477,7 +477,7 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <div class="meaning-line"><div id="modalMeaning"></div><button id="showWordAnalysis" type="button" aria-expanded="false">Разбор⌄</button></div>
 <div id="wordAnalysis" hidden>
 <div class="analysis-title">Грамматический разбор</div>
-<div id="analysisContent">Для этого слова подготовим точную словарную форму, часть речи, корень и грамматические формы. Если форма неоднозначна, приложение не будет угадывать.</div>
+<div id="analysisContent"></div>
 <div class="analysis-tags"><span>Единственное</span><span>Двойственное</span><span>Множественное</span><span>Мужской и женский род</span><span>1-е, 2-е и 3-е лицо</span></div>
 </div>
 <div class="modal-actions">
@@ -2530,11 +2530,7 @@ document.querySelectorAll(".existing-book").forEach(card=>{
   openBook(index);
  });
 });
-document.querySelectorAll(".future-book").forEach(card=>{
- card.addEventListener("click",()=>{
-  alert("Эта книга появится здесь после подготовки её историй.");
- });
-});
+
 document.getElementById("books").style.display="none";
 document.getElementById("libraryTitle").textContent="Моя библиотека";
 
