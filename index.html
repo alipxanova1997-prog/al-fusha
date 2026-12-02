@@ -2904,7 +2904,7 @@ function getWordAnalysis(word) {
   (books || []).forEach((book, bookIndex) => {
     (book.pages || []).forEach((page, pageIndex) => {
       const text = Array.isArray(page) ? String(page[0] || "") : String(page.text || "");
-      const tokens = text.match(/[\\u0621-\\u064A\\u0671\\u0670\\u064B-\\u065F\\u0640]+/g) || [];
+      const tokens = text.match(/[\u0621-\u064A\u0671\u0670\u064B-\u065F\u0640]+/g) || [];
       tokens.forEach(word => {
         if (!getWordMeaning(word)) missing.push({book:bookIndex + 1, page:pageIndex + 1, word});
       });
