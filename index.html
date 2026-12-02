@@ -2296,20 +2296,31 @@ Object.values(verbParadigms).forEach(paradigm => {
 });
 
 function analysisLookup(table, word) {
-  if (table[word]) return table[word];
-  const normalized = normalizeArabicWord(word);
-  const exact = Object.keys(table).find(key => normalizeArabicWord(key) === normalized);
-  if (exact) return table[exact];
-  const stripped = word.replace(/^[وفبكل]/, "");
-  if (table[stripped]) return table[stripped];
-  const normalizedStripped = normalizeArabicWord(stripped);
-  const prefixMatch = Object.keys(table).find(key => normalizeArabicWord(key) === normalizedStripped);
-  if (prefixMatch) return table[prefixMatch];
-  const withoutArticle = stripped.replace(/^ال/, "");
-  const articleMatch = Object.keys(table).find(key => normalizeArabicWord(key).replace(/^ال/, "") === normalizeArabicWord(withoutArticle));
-  return articleMatch ? table[articleMatch] : null;
+  const normalized = normalizeArabicWord(String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, ""));
+  const candidates = [normalized];
+  let candidate = normalized;
+  // Поддерживаем присоединённые союзы/предлоги и сочетания предлога с определённым артиклем.
+  for (let i = 0; i < 3; i++) {
+    if (/^[وفبكل]/.test(candidate)) {
+      candidate = candidate.slice(1);
+      candidates.push(candidate);
+    }
+    if (candidate.startsWith("ال")) {
+      candidate = candidate.slice(2);
+      candidates.push(candidate);
+    }
+  }
+  const keys = Object.keys(table);
+  for (const form of candidates) {
+    if (table[form]) return table[form];
+    const exact = keys.find(key => normalizeArabicWord(key) === form);
+    if (exact) return table[exact];
+    const withoutArticle = form.replace(/^ال/, "");
+    const articleMatch = keys.find(key => normalizeArabicWord(key).replace(/^ال/, "") === withoutArticle);
+    if (articleMatch) return table[articleMatch];
+  }
+  return null;
 }
-
 const attachedPronouns = [
   {suffix:"كما", form:"ـكُمَا", person:"2-е лицо, двойственное число", meaning:"вас двоих / ваши (для двух)"},
   {suffix:"هما", form:"ـهُمَا", person:"3-е лицо, двойственное число", meaning:"их двоих / их (для двух)"},
