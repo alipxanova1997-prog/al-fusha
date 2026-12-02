@@ -594,23 +594,24 @@ pages:[
 </script>
 
 <script>
-/* Временная диагностика ошибок открытия книг. */
+/* Единая обработка ошибок приложения без показа пользователю технического стека. */
 (function () {
-  function showAppError(message) {
+  function showAppError(details) {
+    console.error("Al-Fusha runtime error:", details);
     let box = document.getElementById("alfusha-error");
     if (!box) {
       box = document.createElement("div");
       box.id = "alfusha-error";
-      box.style.cssText = "position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:12px;background:#fff0f0;color:#7a1717;border:1px solid #d88;border-radius:10px;font:14px/1.45 Arial,sans-serif;white-space:pre-wrap;max-height:40vh;overflow:auto";
+      box.style.cssText = "position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:12px 14px;background:#fff8f5;color:#75412f;border:1px solid #dfb9a9;border-radius:12px;font:14px/1.5 Arial,sans-serif;max-height:30vh;overflow:auto";
       document.body.appendChild(box);
     }
-    box.textContent = "Ошибка приложения «Аль-Фусха»:\n" + String(message);
+    box.textContent = "Не удалось выполнить действие. Перезапустите «Аль-Фусху» и попробуйте ещё раз. Если ошибка повторится, сообщите нам.";
   }
   window.addEventListener("error", function (event) {
-    showAppError((event.message || "Неизвестная ошибка") + (event.filename ? "\n" + event.filename.split("/").pop() : "") + (event.lineno ? ":" + event.lineno : ""));
+    showAppError((event.message || "Неизвестная ошибка") + (event.filename ? " — " + event.filename.split("/").pop() : "") + (event.lineno ? ":" + event.lineno : ""));
   });
   window.addEventListener("unhandledrejection", function (event) {
-    showAppError("Необработанная ошибка: " + (event.reason && event.reason.message ? event.reason.message : event.reason));
+    showAppError(event.reason && event.reason.message ? event.reason.message : event.reason);
   });
 })();
 </script>
