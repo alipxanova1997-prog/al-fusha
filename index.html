@@ -1953,7 +1953,9 @@ function buildSoundVerb(lemma, root, meaning, pastStem, presentCore) {
   const m = letters(presentCore);
   const weakInitial = p.length === 3 && m.length === 2 && (p[0] === "و" || p[0] === "ي");
   if (p.length !== 3 || (m.length !== 3 && !weakInitial)) {
-    throw new Error("buildSoundVerb: неподдерживаемая модель глагола " + lemma);
+    throw new Error("buildSoundVerb: неподдерживаемая модель глагола " + lemma +
+      " (корень: " + root + "; основа прошедшего: " + pastStem +
+      "; основа настоящего: " + presentCore + ")");
   }
 
   const [a,b,c] = p;
@@ -1969,14 +1971,14 @@ function buildSoundVerb(lemma, root, meaning, pastStem, presentCore) {
   const past = [
     pastBase+"َ", pastBase+"َا", pastBase+"ُوا",
     pastBase+"َتْ", pastBase+"َتَا", pastBase+"ْنَ",
-    a+pastFirstVowel+b+"ْ"+c+"ْتَ",
-    a+pastFirstVowel+b+"ْ"+c+"ْتُمَا",
-    a+pastFirstVowel+b+"ْ"+c+"ْتُمْ",
-    a+pastFirstVowel+b+"ْ"+c+"ْتِ",
-    a+pastFirstVowel+b+"ْ"+c+"ْتُمَا",
-    a+pastFirstVowel+b+"ْ"+c+"ْتُنَّ",
-    a+pastFirstVowel+b+"ْ"+c+"ْتُ",
-    a+pastFirstVowel+b+"ْ"+c+"ْنَا"
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتَ",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتُمَا",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتُمْ",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتِ",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتُمَا",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتُنَّ",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْتُ",
+    a+pastFirstVowel+b+pastMiddleVowel+c+"ْنَا"
   ];
 
   const x = m[0];
