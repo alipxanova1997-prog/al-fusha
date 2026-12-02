@@ -3133,7 +3133,7 @@ verifyBookMorphology();
     const seen = new Set();
     (book.pages || []).forEach((page, pageIndex) => {
       const pageText = Array.isArray(page) ? String(page[0] || "") : String(page.text || "");
-      const tokens = pageText.match(/[\\u0621-\\u064A\\u0671\\u0670\\u064B-\\u065F\\u0640]+/g) || [];
+      const tokens = pageText.match(/[\u0621-\u064A\u0671\u0670\u064B-\u065F\u0640]+/g) || [];
       tokens.forEach(word => {
         const key = normalizeArabicWord(word);
         if (!key) return;
