@@ -384,6 +384,23 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 #auditPanel button{border:0;border-radius:20px;padding:11px 16px;background:#315b43;color:white;font-size:14px}
 #auditPanel .audit-muted{color:#718477;font-size:12px}
 
+
+/* ALFUSHA_ZOOM_V1: масштабирование страницы и подробного разбора */
+#page{--reading-zoom:1;overflow-y:auto;overflow-x:hidden;max-height:min(72vh,720px);touch-action:pan-y}
+#arabicText{font-size:calc(29px * var(--reading-zoom,1));line-height:calc(2.3 * var(--reading-zoom,1))}
+#translation{font-size:calc(21px * var(--reading-zoom,1));line-height:calc(2.15 * var(--reading-zoom,1))}
+.zoom-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:7px 10px;border:1px solid #dce7dc;border-radius:14px;background:#f8faf6}
+.zoom-tools button{min-width:42px;border:1px solid #c5d6c8;border-radius:18px;padding:8px 12px;background:#fff;color:#315b43;font:700 14px Arial,sans-serif}
+.zoom-tools button:active{background:#e5efe6}
+.zoom-tools output{min-width:44px;text-align:center;color:#58705d;font:12px Arial,sans-serif}
+.word-sheet{--word-zoom:1}
+#modalArabic{font-size:calc(34px * var(--word-zoom,1))}
+#modalMeaning{font-size:calc(17px * var(--word-zoom,1));line-height:1.55}
+#analysisContent{font-size:calc(15px * var(--word-zoom,1));line-height:1.7}
+#analysisContent .arabic-analysis{font-size:calc(19px * var(--word-zoom,1))}
+#analysisContent .analysis-table{font-size:calc(11px * var(--word-zoom,1))}
+#wordAnalysis{overflow-x:auto}
+@media(max-width:380px){#page{max-height:68vh}#arabicText{font-size:calc(25px * var(--reading-zoom,1))}}
 </style>
 </head>
 <body>
@@ -467,6 +484,12 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <option value="black">ЧЁРНЫЙ</option>
 </select>
 </label>
+<div class="zoom-tools" aria-label="Масштаб страницы">
+<button type="button" id="pageZoomOut" aria-label="Уменьшить страницу">А−</button>
+<output id="pageZoomValue">100%</output>
+<button type="button" id="pageZoomIn" aria-label="Увеличить страницу">А+</button>
+<button type="button" id="pageZoomReset" aria-label="Сбросить масштаб">Сброс</button>
+</div>
 </div>
 <h2 id="storyTitle"></h2>
 <div id="page">
@@ -491,6 +514,12 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <div class="sheet-top"><span>СЛОВО И ПЕРЕВОД</span><button id="closeModal" class="sheet-close" aria-label="Закрыть">×</button></div>
 <div id="modalArabic"></div>
 <div class="meaning-line"><div id="modalMeaning"></div><button id="showWordAnalysis" type="button" aria-expanded="false">Разбор⌄</button></div>
+<div class="zoom-tools" aria-label="Размер текста разбора">
+<button type="button" id="wordZoomOut" aria-label="Уменьшить текст разбора">А−</button>
+<output id="wordZoomValue">100%</output>
+<button type="button" id="wordZoomIn" aria-label="Увеличить текст разбора">А+</button>
+<button type="button" id="wordZoomReset" aria-label="Сбросить размер текста">Сброс</button>
+</div>
 <div id="wordAnalysis" hidden>
 <div class="analysis-title">Грамматический разбор</div>
 <div id="analysisContent"></div>
@@ -3482,6 +3511,68 @@ document.querySelectorAll(".existing-book").forEach(card=>{
 document.getElementById("books").style.display="none";
 document.getElementById("libraryTitle").textContent="Моя библиотека";
 
+</script>
+<script>
+/* ALFUSHA_ZOOM_V1: кнопки и жест двумя пальцами */
+(() => {
+  const pageEl = document.getElementById("page");
+  const wordSheet = document.querySelector(".word-sheet");
+  if (!pageEl || !wordSheet) return;
+
+  let pageZoom = 1;
+  let wordZoom = 1;
+  const clampZoom = value => Math.max(0.85, Math.min(2.2, value));
+  const setPageZoom = value => {
+    pageZoom = clampZoom(value);
+    pageEl.style.setProperty("--reading-zoom", String(pageZoom));
+    const output = document.getElementById("pageZoomValue");
+    if (output) output.textContent = Math.round(pageZoom * 100) + "%";
+  };
+  const setWordZoom = value => {
+    wordZoom = clampZoom(value);
+    wordSheet.style.setProperty("--word-zoom", String(wordZoom));
+    const output = document.getElementById("wordZoomValue");
+    if (output) output.textContent = Math.round(wordZoom * 100) + "%";
+  };
+
+  document.getElementById("pageZoomOut")?.addEventListener("click", () => setPageZoom(pageZoom - 0.1));
+  document.getElementById("pageZoomIn")?.addEventListener("click", () => setPageZoom(pageZoom + 0.1));
+  document.getElementById("pageZoomReset")?.addEventListener("click", () => setPageZoom(1));
+  document.getElementById("wordZoomOut")?.addEventListener("click", () => setWordZoom(wordZoom - 0.1));
+  document.getElementById("wordZoomIn")?.addEventListener("click", () => setWordZoom(wordZoom + 0.1));
+  document.getElementById("wordZoomReset")?.addEventListener("click", () => setWordZoom(1));
+
+  function enablePinchZoom(element, setter, getter) {
+    let startDistance = 0;
+    let startZoom = 1;
+    element.addEventListener("touchstart", event => {
+      if (event.touches.length === 2) {
+        startDistance = Math.hypot(
+          event.touches[0].clientX - event.touches[1].clientX,
+          event.touches[0].clientY - event.touches[1].clientY
+        );
+        startZoom = getter();
+      }
+    }, {passive:true});
+    element.addEventListener("touchmove", event => {
+      if (event.touches.length !== 2 || !startDistance) return;
+      const distance = Math.hypot(
+        event.touches[0].clientX - event.touches[1].clientX,
+        event.touches[0].clientY - event.touches[1].clientY
+      );
+      if (event.cancelable) event.preventDefault();
+      setter(startZoom * distance / startDistance);
+    }, {passive:false});
+    const resetGesture = () => { startDistance = 0; };
+    element.addEventListener("touchend", resetGesture, {passive:true});
+    element.addEventListener("touchcancel", resetGesture, {passive:true});
+  }
+
+  enablePinchZoom(pageEl, setPageZoom, () => pageZoom);
+  enablePinchZoom(wordSheet, setWordZoom, () => wordZoom);
+  setPageZoom(1);
+  setWordZoom(1);
+})();
 </script>
   <script>
     // Регистрация PWA: приложение сможет открываться отдельно от вкладки Chrome.
