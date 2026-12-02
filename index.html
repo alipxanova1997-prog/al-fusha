@@ -2296,18 +2296,39 @@ Object.values(verbParadigms).forEach(paradigm => {
 });
 
 function analysisLookup(table, word) {
-  if (table[word]) return table[word];
-  const normalized = normalizeArabicWord(word);
-  const exact = Object.keys(table).find(key => normalizeArabicWord(key) === normalized);
-  if (exact) return table[exact];
-  const stripped = word.replace(/^[وفبكل]/, "");
-  if (table[stripped]) return table[stripped];
-  const normalizedStripped = normalizeArabicWord(stripped);
-  const prefixMatch = Object.keys(table).find(key => normalizeArabicWord(key) === normalizedStripped);
-  if (prefixMatch) return table[prefixMatch];
+  if (!word || !table) return null;
+  const clean = String(word).replace(/[،؛؟.!:«»()\\[\\]{}]/g, "").trim();
+  const normalized = normalizeArabicWord(clean);
+  const candidates = [normalized];
+  const stripped = clean.replace(/^[وفبكل]/, "");
+  if (stripped !== clean) candidates.push(normalizeArabicWord(stripped));
   const withoutArticle = stripped.replace(/^ال/, "");
-  const articleMatch = Object.keys(table).find(key => normalizeArabicWord(key).replace(/^ال/, "") === normalizeArabicWord(withoutArticle));
-  return articleMatch ? table[articleMatch] : null;
+  if (withoutArticle !== stripped) candidates.push(normalizeArabicWord(withoutArticle));
+
+  const matches = value => {
+    if (typeof value === "string") return candidates.includes(normalizeArabicWord(value));
+    if (Array.isArray(value)) return value.some(matches);
+    return false;
+  };
+
+  for (const candidate of candidates) {
+    const key = Object.keys(table).find(item => normalizeArabicWord(item) === candidate);
+    if (key) return table[key];
+  }
+
+  // Глагольные парадигмы хранят все 14 форм в массивах, а не отдельными ключами.
+  // Ищем словоформу внутри уже проверенной парадигмы, чтобы не создавать
+  // дублирующие и потенциально расходящиеся записи для каждой формы.
+  for (const paradigm of Object.values(table)) {
+    if (!paradigm || typeof paradigm !== "object") continue;
+    if (matches(paradigm.past14) || matches(paradigm.present14) ||
+        matches(paradigm.past) || matches(paradigm.present) ||
+        matches(paradigm.imperative)) return paradigm;
+    if (Array.isArray(paradigm.forms) && matches(paradigm.forms)) return paradigm;
+    if ([paradigm.lemma, paradigm.fem, paradigm.dualM, paradigm.dualF,
+         paradigm.pluralM, paradigm.pluralF].some(matches)) return paradigm;
+  }
+  return null;
 }
 
 const attachedPronouns = [
