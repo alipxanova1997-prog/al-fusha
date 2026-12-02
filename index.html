@@ -3439,10 +3439,16 @@ page.addEventListener("click", event => {
   }
 });
 
+let swipeStartY = null;
+let swipePointerId = null;
+
 page.addEventListener("pointerdown", event => {
-  // По арабскому тексту пользователь может выделять слово или фразу пальцем.
-  if (event.target.closest("#arabicText")) { swipeStartX = null; return; }
+  // Разрешаем перелистывание и поверх арабского текста.
+  // Одиночное касание и вертикальная прокрутка не перелистывают страницу.
+  if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
   swipeStartX = event.clientX;
+  swipeStartY = event.clientY;
+  swipePointerId = event.pointerId;
 });
 let phraseSelectionTimer = null;
 let lastPhraseSelection = "";
@@ -3472,23 +3478,31 @@ document.addEventListener("selectionchange", () => {
 });
 
 window.addEventListener("pointerup", event => {
-  if (event.target && event.target.closest && event.target.closest("#arabicText")) {
-    swipeStartX = null;
-    return;
-  }
-  if (swipeStartX === null) return;
-  const delta = event.clientX - swipeStartX;
+  if (swipeStartX === null || event.pointerId !== swipePointerId) return;
+  const deltaX = event.clientX - swipeStartX;
+  const deltaY = event.clientY - swipeStartY;
   swipeStartX = null;
-  if (Math.abs(delta) < 10) return;
+  swipeStartY = null;
+  swipePointerId = null;
+
+  // Не перехватываем выделение текста и обычную вертикальную прокрутку.
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed) return;
+  if (Math.abs(deltaX) < 32 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+
   suppressPageClick = true;
   const total = books[currentBook].pages.length * 2;
-  if (delta < 0 && currentPage < total - 1) {
+  if (deltaX < 0 && currentPage < total - 1) {
     currentPage++; turnDirection = "next"; showPage();
-  } else if (delta > 0 && currentPage > 0) {
+  } else if (deltaX > 0 && currentPage > 0) {
     currentPage--; turnDirection = "prev"; showPage();
   }
 });
-window.addEventListener("pointercancel", () => { swipeStartX = null; });
+window.addEventListener("pointercancel", () => {
+  swipeStartX = null;
+  swipeStartY = null;
+  swipePointerId = null;
+});
 
 // Основная библиотека: раскрытие уровней и открытие четырёх книг
 document.querySelectorAll(".level-toggle").forEach(toggle=>{
