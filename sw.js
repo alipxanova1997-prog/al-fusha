@@ -1,4 +1,4 @@
-const CACHE_NAME = "al-fusha-v6";
+const CACHE_NAME = "al-fusha-v7";
 
 const APP_FILES = [
   "./",
