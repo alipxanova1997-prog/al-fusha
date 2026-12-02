@@ -2297,7 +2297,7 @@ Object.values(verbParadigms).forEach(paradigm => {
 
 function analysisLookup(table, word) {
   if (!word || !table) return null;
-  const clean = String(word).replace(/[،؛؟.!:«»()\\[\\]{}]/g, "").trim();
+  const clean = String(word).replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
   const normalized = normalizeArabicWord(clean);
   const candidates = [normalized];
   const stripped = clean.replace(/^[وفبكل]/, "");
