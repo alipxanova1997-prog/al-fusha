@@ -1937,39 +1937,78 @@ const fullVerbPersonLabels = [
   "Я — ед. ч.","Мы — мн. ч."
 ];
 function buildSoundVerb(lemma, root, meaning, pastStem, presentCore) {
-  // Строим формы из согласных основы, а не приклеиваем окончания к уже огласованной строке.
-  // Это предотвращает двойные огласовки и неверные окончания.
-  const isMark = ch => { const cp = ch.codePointAt(0); return (cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || cp === 0x0640; };
-  const chars = Array.from(String(presentCore));
+  // Поддерживает обычные трёхбуквенные глаголы и слабые глаголы с выпадающей первой و.
+  const isMark = ch => {
+    const cp = ch.codePointAt(0);
+    return (cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || cp === 0x0640;
+  };
   const letters = value => Array.from(String(value)).filter(ch => !isMark(ch));
+  const pastChars = Array.from(String(pastStem));
+  const presentChars = Array.from(String(presentCore));
   const p = letters(pastStem);
   const m = letters(presentCore);
-  if (p.length !== 3 || m.length !== 3) throw new Error("buildSoundVerb expects a sound triliteral verb: " + lemma);
+  const weakInitial = p.length === 3 && m.length === 2 && (p[0] === "و" || p[0] === "ي");
+  if (p.length !== 3 || (m.length !== 3 && !weakInitial)) {
+    throw new Error("buildSoundVerb: неподдерживаемая модель глагола " + lemma);
+  }
+
   const [a,b,c] = p;
-  const [x,y,z] = m;
-  const yIndex = chars.indexOf(y);
-  const middleVowel = chars.slice(yIndex + 1).find(isMark) || "ُ";
+  const indexOfLetter = (chars, letter, from = 0) => {
+    for (let i = from; i < chars.length; i++) if (chars[i] === letter) return i;
+    return -1;
+  };
+  const aIndex = indexOfLetter(pastChars, a);
+  const bIndex = indexOfLetter(pastChars, b, aIndex + 1);
+  const pastFirstVowel = pastChars.slice(aIndex + 1).find(isMark) || "َ";
+  const pastMiddleVowel = pastChars.slice(bIndex + 1).find(isMark) || "َ";
+  const pastBase = a + pastFirstVowel + b + pastMiddleVowel + c;
   const past = [
-    a+"َ"+b+"َ"+c+"َ", a+"َ"+b+"َ"+c+"َا", a+"َ"+b+"َ"+c+"ُوا",
-    a+"َ"+b+"َ"+c+"َتْ", a+"َ"+b+"َ"+c+"َتَا", a+"َ"+b+"َ"+c+"ْنَ",
-    a+"َ"+b+"َ"+c+"ْتَ", a+"َ"+b+"َ"+c+"ْتُمَا", a+"َ"+b+"َ"+c+"ْتُمْ",
-    a+"َ"+b+"َ"+c+"ْتِ", a+"َ"+b+"َ"+c+"ْتُمَا", a+"َ"+b+"َ"+c+"ْتُنَّ",
-    a+"َ"+b+"َ"+c+"ْتُ", a+"َ"+b+"َ"+c+"ْنَا"
+    pastBase+"َ", pastBase+"َا", pastBase+"ُوا",
+    pastBase+"َتْ", pastBase+"َتَا", pastBase+"ْنَ",
+    a+pastFirstVowel+b+"ْ"+c+"ْتَ",
+    a+pastFirstVowel+b+"ْ"+c+"ْتُمَا",
+    a+pastFirstVowel+b+"ْ"+c+"ْتُمْ",
+    a+pastFirstVowel+b+"ْ"+c+"ْتِ",
+    a+pastFirstVowel+b+"ْ"+c+"ْتُمَا",
+    a+pastFirstVowel+b+"ْ"+c+"ْتُنَّ",
+    a+pastFirstVowel+b+"ْ"+c+"ْتُ",
+    a+pastFirstVowel+b+"ْ"+c+"ْنَا"
   ];
-  const stem = x+"ْ"+y+middleVowel+z;
-  const present = [
-    "يَ"+stem+"ُ", "يَ"+x+"ْ"+y+middleVowel+z+"َانِ", "يَ"+x+"ْ"+y+middleVowel+z+"ُونَ",
-    "تَ"+stem+"ُ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "يَ"+x+"ْ"+y+middleVowel+z+"ْنَ",
-    "تَ"+stem+"ُ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "تَ"+x+"ْ"+y+middleVowel+z+"ُونَ",
-    "تَ"+x+"ْ"+y+middleVowel+z+"ِينَ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "تَ"+x+"ْ"+y+middleVowel+z+"ْنَ",
-    "أَ"+stem+"ُ", "نَ"+stem+"ُ"
-  ];
-  const hamzatWaslVowel = middleVowel === "ُ" ? "ُ" : "ِ";
-  const imperativeStem = "ا"+hamzatWaslVowel+x+"ْ"+y+middleVowel+z;
-  const imperative = [
-    imperativeStem+"ْ", imperativeStem+"َا", imperativeStem+"ُوا",
-    imperativeStem+"ِي", imperativeStem+"َا", imperativeStem+"ْنَ"
-  ];
+
+  const x = m[0];
+  const y = weakInitial ? m[1] : m[1];
+  const vowelAnchor = weakInitial ? x : y;
+  const vowelAnchorIndex = indexOfLetter(presentChars, vowelAnchor);
+  const middleVowel = presentChars.slice(vowelAnchorIndex + 1).find(isMark) || "ُ";
+  let present;
+  let imperative;
+  if (weakInitial) {
+    const stem = x + middleVowel + y;
+    present = [
+      "يَ"+stem+"ُ", "يَ"+stem+"َانِ", "يَ"+stem+"ُونَ",
+      "تَ"+stem+"ُ", "تَ"+stem+"َانِ", "يَ"+stem+"ْنَ",
+      "تَ"+stem+"ُ", "تَ"+stem+"َانِ", "تَ"+stem+"ُونَ",
+      "تَ"+stem+"ِينَ", "تَ"+stem+"َانِ", "تَ"+stem+"ْنَ",
+      "أَ"+stem+"ُ", "نَ"+stem+"ُ"
+    ];
+    imperative = [stem+"ْ",stem+"َا",stem+"ُوا",stem+"ِي",stem+"َا",stem+"ْنَ"];
+  } else {
+    const z = m[2];
+    const stem = x+"ْ"+y+middleVowel+z;
+    present = [
+      "يَ"+stem+"ُ", "يَ"+x+"ْ"+y+middleVowel+z+"َانِ", "يَ"+x+"ْ"+y+middleVowel+z+"ُونَ",
+      "تَ"+stem+"ُ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "يَ"+x+"ْ"+y+middleVowel+z+"ْنَ",
+      "تَ"+stem+"ُ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "تَ"+x+"ْ"+y+middleVowel+z+"ُونَ",
+      "تَ"+x+"ْ"+y+middleVowel+z+"ِينَ", "تَ"+x+"ْ"+y+middleVowel+z+"َانِ", "تَ"+x+"ْ"+y+middleVowel+z+"ْنَ",
+      "أَ"+stem+"ُ", "نَ"+stem+"ُ"
+    ];
+    const hamzatWaslVowel = middleVowel === "ُ" ? "ُ" : "ِ";
+    const imperativeStem = "ا"+hamzatWaslVowel+x+"ْ"+y+middleVowel+z;
+    imperative = [
+      imperativeStem+"ْ",imperativeStem+"َا",imperativeStem+"ُوا",
+      imperativeStem+"ِي",imperativeStem+"َا",imperativeStem+"ْنَ"
+    ];
+  }
   return {lemma,root,meaning,past,present,past14:past,present14:present,imperative};
 }
 const fullSoundVerbParadigms = {
