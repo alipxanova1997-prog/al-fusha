@@ -2471,20 +2471,16 @@ registerStoryVerbParadigm(buildAugmentedVerb("تَحَسَّنَ","ح س ن","у
 
 (function verifyNewStoryVerbParadigms() {
   const cases = [
-    ["زَرَعَ",0,"يَزْرَعُ"],["زَرَعَ",12,"أَزْرَعُ"],
-    ["بَذَلَ",0,"يَبْذُلُ"],["بَذَلَ",12,"بَذَلْتُ"],
-    ["سَأَلَ",0,"يَسْأَلُ"],["حَمَلَ",0,"يَحْمِلُ"],
-    ["جَلَسَ",0,"يَجْلِسُ"],["خَرَجَ",0,"يَخْرُجُ"],
-    ["نَظَرَ",0,"يَنْظُرُ"],["عَلِمَ",0,"يَعْلَمُ"],
-    ["أَصْلَحَ",0,"يُصْلِحُ"],["تَحَسَّنَ",0,"يَتَحَسَّنُ"]
+    ["زَرَعَ","present",0,"يَزْرَعُ"],["زَرَعَ","present",12,"أَزْرَعُ"],
+    ["بَذَلَ","present",0,"يَبْذُلُ"],["بَذَلَ","past",12,"بَذَلْتُ"],
+    ["سَأَلَ","present",0,"يَسْأَلُ"],["حَمَلَ","present",0,"يَحْمِلُ"],
+    ["جَلَسَ","present",0,"يَجْلِسُ"],["خَرَجَ","present",0,"يَخْرُجُ"],
+    ["نَظَرَ","present",0,"يَنْظُرُ"],["عَلِمَ","present",0,"يَعْلَمُ"],
+    ["أَصْلَحَ","present",0,"يُصْلِحُ"],["تَحَسَّنَ","present",0,"يَتَحَسَّنُ"]
   ];
-  cases.forEach(([lemma,index,expected]) => {
-    const actual = index === 12
-      ? verbParadigms[lemma]?.present14?.[index]
-      : index === 0
-        ? verbParadigms[lemma]?.present14?.[index]
-        : verbParadigms[lemma]?.past14?.[index];
-    if (actual !== expected) console.error("Al-Fusha story verb regression:",lemma,index,"expected",expected,"got",actual);
+  cases.forEach(([lemma,tense,index,expected]) => {
+    const actual = verbParadigms[lemma]?.[tense === "past" ? "past14" : "present14"]?.[index];
+    if (actual !== expected) console.error("Al-Fusha story verb regression:",lemma,tense,index,"expected",expected,"got",actual);
   });
 })();
 registerStoryVerbParadigm(buildAugmentedVerb("أَشْكَلَ","ش ك ل","становиться затруднительным; оказываться непонятным","أَشْكَل","شْكِل","ُ","أَشْكِل",""));
