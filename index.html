@@ -2484,6 +2484,25 @@ function analysisLookup(table, word) {
     const articleMatch = keys.find(key => normalizeArabicWord(key).replace(/^ال/, "") === withoutArticle);
     if (articleMatch) return table[articleMatch];
   }
+
+  // Словоформа может быть не отдельным ключом, а одной из форм полной парадигмы.
+  // Сверяемся только с явно записанными формами конкретной лексемы.
+  for (const value of Object.values(table)) {
+    if (!value || typeof value !== "object") continue;
+    const listed = [];
+    for (const field of ["past","present","past14","present14","imperative"]) {
+      if (Array.isArray(value[field])) listed.push(...value[field]);
+    }
+    if (Array.isArray(value.forms)) {
+      for (const row of value.forms) if (Array.isArray(row)) listed.push(...row.slice(1));
+    }
+    for (const field of ["fem","dualM","dualF","pluralM","pluralF"]) {
+      if (typeof value[field] === "string") listed.push(value[field]);
+    }
+    if (listed.some(form => typeof form === "string" && normalizeArabicWord(form) === normalized)) {
+      return value;
+    }
+  }
   return null;
 }
 const attachedPronouns = [
