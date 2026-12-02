@@ -1537,7 +1537,7 @@ const fourthStoryWordMeanings = {
 
 function getSingleWordMeaning(word) {
   if (!word) return "";
-  const clean = String(word).replace(/[،؛؟.!:«»()[]{}"']/g, "").trim();
+  const clean = String(word).replace(/[،؛؟.!:«»()\[\]{}"\']/g, "").trim();
   if (!clean) return "";
 
   // Проверяем исходную форму, затем безопасные варианты с частицами,
