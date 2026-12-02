@@ -594,24 +594,52 @@ pages:[
 </script>
 
 <script>
-/* Единая обработка ошибок приложения без показа пользователю технического стека. */
+/* Временная диагностика: подробности ошибки доступны в раскрывающемся блоке. */
 (function () {
-  function showAppError(details) {
-    console.error("Al-Fusha runtime error:", details);
+  function showAppError(details, stack) {
+    const message = String(details || "Неизвестная ошибка");
+    console.error("Al-Fusha runtime error:", message, stack || "");
     let box = document.getElementById("alfusha-error");
     if (!box) {
       box = document.createElement("div");
       box.id = "alfusha-error";
-      box.style.cssText = "position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:12px 14px;background:#fff8f5;color:#75412f;border:1px solid #dfb9a9;border-radius:12px;font:14px/1.5 Arial,sans-serif;max-height:30vh;overflow:auto";
+      box.style.cssText = "position:fixed;z-index:99999;left:10px;right:10px;bottom:10px;padding:12px 14px;background:#fff8f5;color:#75412f;border:1px solid #dfb9a9;border-radius:12px;font:14px/1.5 Arial,sans-serif;max-height:42vh;overflow:auto;white-space:normal";
       document.body.appendChild(box);
     }
-    box.textContent = "Не удалось выполнить действие. Перезапустите «Аль-Фусху» и попробуйте ещё раз. Если ошибка повторится, сообщите нам.";
+    box.replaceChildren();
+    const notice = document.createElement("div");
+    notice.textContent = "Не удалось выполнить действие. Перезапустите «Аль-Фусху» и попробуйте ещё раз. Если ошибка повторится, сообщите нам.";
+    box.appendChild(notice);
+
+    const diagnostic = document.createElement("details");
+    diagnostic.style.cssText = "margin-top:8px;padding-top:8px;border-top:1px solid #dfb9a9";
+    const summary = document.createElement("summary");
+    summary.textContent = "Технические сведения (для проверки)";
+    summary.style.cursor = "pointer";
+    diagnostic.appendChild(summary);
+    const pre = document.createElement("pre");
+    pre.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 monospace;margin:8px 0 0";
+    pre.textContent = message + (stack ? "\n\n" + String(stack) : "");
+    diagnostic.appendChild(pre);
+    box.appendChild(diagnostic);
   }
+
   window.addEventListener("error", function (event) {
-    showAppError((event.message || "Неизвестная ошибка") + (event.filename ? " — " + event.filename.split("/").pop() : "") + (event.lineno ? ":" + event.lineno : ""));
-  });
+    const target = event.target;
+    if (target && target !== window && (target.src || target.href)) {
+      showAppError("Не удалось загрузить ресурс: " + (target.src || target.href));
+      return;
+    }
+    const message = (event.message || "Неизвестная ошибка") +
+      (event.filename ? " — " + event.filename.split("/").pop() : "") +
+      (event.lineno ? ":" + event.lineno : "") +
+      (event.colno ? ":" + event.colno : "");
+    showAppError(message, event.error && event.error.stack);
+  }, true);
+
   window.addEventListener("unhandledrejection", function (event) {
-    showAppError(event.reason && event.reason.message ? event.reason.message : event.reason);
+    const reason = event.reason;
+    showAppError(reason && reason.message ? reason.message : reason, reason && reason.stack);
   });
 })();
 </script>
