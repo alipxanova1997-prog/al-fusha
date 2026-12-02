@@ -2285,6 +2285,15 @@ registerParadigmForms(verbParadigms, fullSoundVerbParadigms);
 registerParadigmForms(verbParadigms, fullIrregularVerbParadigms);
 registerParadigmForms(verbParadigms, fullWeakVerbParadigms);
 registerParadigmForms(verbParadigms, additionalIrregularStoryVerbs);
+// Регистрируем также все формы из вручную заданных парадигм, не только автоматически построенные.
+Object.values(verbParadigms).forEach(paradigm => {
+  if (!paradigm || !paradigm.lemma) return;
+  [...(paradigm.past14 || paradigm.past || []), ...(paradigm.present14 || paradigm.present || []), ...(paradigm.imperative || [])].forEach(form => {
+    if (!form) return;
+    const key = normalizeArabicWord(form);
+    if (key && !verbParadigms[key]) verbParadigms[key] = paradigm;
+  });
+});
 
 function analysisLookup(table, word) {
   if (table[word]) return table[word];
