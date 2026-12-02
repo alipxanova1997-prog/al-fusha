@@ -2924,6 +2924,33 @@ function getWordAnalysis(word) {
     '<p class="analysis-note">Не удалось определить значение этой формы автоматически. Сохраните слово и проверьте его по контексту предложения.</p>';
 }
 
+// Проверка морфологического покрытия: выявляет слова, для которых разбор
+// пока доходит до общего контекстного fallback вместо конкретной парадигмы.
+(function verifyBookMorphology() {
+  const unresolved = [];
+  const seen = new Set();
+  (books || []).forEach((book, bookIndex) => {
+    (book.pages || []).forEach((page, pageIndex) => {
+      const text = Array.isArray(page) ? String(page[0] || "") : String(page.text || "");
+      const tokens = text.match(/[\\u0621-\\u064A\\u0671\\u0670\\u064B-\\u065F\\u0640]+/g) || [];
+      tokens.forEach(word => {
+        const key = normalizeArabicWord(word);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        const analysis = getWordAnalysis(word);
+        if (analysis.includes("Чтение формы:</b>") || analysis.includes("Не удалось определить значение этой формы")) {
+          unresolved.push({book:bookIndex + 1,page:pageIndex + 1,word});
+        }
+      });
+    });
+  });
+  if (unresolved.length) {
+    console.error("Al-Fusha morphology coverage needs work:", unresolved);
+  } else {
+    console.info("Al-Fusha morphology coverage passed for all unique words in all four books.");
+  }
+})();
+
 // Проверка словарного покрытия всех слов во всех четырёх книгах.
 // Запускается после загрузки словарей и не меняет тексты или интерфейс.
 (function verifyBookTranslations() {
