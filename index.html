@@ -2194,6 +2194,36 @@ Object.entries(additionalSoundVerbParadigms).forEach(([lemma,paradigm]) => {
   verbParadigms[lemma]=paradigm;
   [...paradigm.past14,...paradigm.present14].forEach(form => { verbParadigms[form]=paradigm; });
 });
+
+// Регрессионная проверка: правильные и начально-слабые глаголы должны
+// сохранять огласовки основы при присоединении личных окончаний.
+(function verifyVerbParadigms() {
+  const checks = [
+    ["كَتَبَ", 12, "كَتَبْتُ"],
+    ["فَهِمَ", 12, "فَهِمْتُ"],
+    ["وَثِقَ", 6, "وَثِقْتَ"],
+    ["وَثِقَ", 12, "وَثِقْتُ"],
+    ["وَثِقَ", 13, "وَثِقْنَا"],
+    ["وَصَلَ", 12, "وَصَلْتُ"]
+  ];
+  checks.forEach(([lemma, index, expected]) => {
+    const actual = verbParadigms[lemma]?.past14?.[index];
+    if (actual !== expected) {
+      console.error("Al-Fusha verb regression:", lemma, index, "expected", expected, "got", actual);
+    }
+  });
+  const presentChecks = [
+    ["وَثِقَ", 0, "يَثِقُ"],
+    ["وَثِقَ", 12, "أَثِقُ"],
+    ["وَصَلَ", 0, "يَصِلُ"]
+  ];
+  presentChecks.forEach(([lemma, index, expected]) => {
+    const actual = verbParadigms[lemma]?.present14?.[index];
+    if (actual !== expected) {
+      console.error("Al-Fusha present-tense regression:", lemma, index, "expected", expected, "got", actual);
+    }
+  });
+})();
 Object.values(fullSoundVerbParadigms).forEach(paradigm => {
   [...paradigm.past14, ...paradigm.present14].forEach(form => {
     verbParadigms[form] = paradigm;
