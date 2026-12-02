@@ -2887,16 +2887,21 @@ function getWordAnalysis(word) {
       ).join('');
   }
   const meaning = getWordMeaning(raw);
-  return '<p><b>Форма слова:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span></p>' +
-    (meaning ? '<p><b>Перевод в контексте:</b> ' + escapeHTML(meaning) + '</p>' : '') +
-    '<p class="analysis-note">Эта словоформа не входит в словарь четырёх текущих книг.</p>';
+  if (meaning) {
+    return '<p><b>Слово в тексте:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span></p>' +
+      '<p><b>Перевод в контексте:</b> ' + escapeHTML(meaning) + '</p>' +
+      '<p><b>Чтение формы:</b> огласовки и присоединённые элементы нужно рассматривать вместе с основой слова.</p>' +
+      '<p class="analysis-note">Смысл этой формы подтверждён словарём книги. Для определения её точной морфологической модели учитывается контекст предложения.</p>';
+  }
+  return '<p><b>Слово в тексте:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span></p>' +
+    '<p class="analysis-note">Не удалось определить значение этой формы автоматически. Сохраните слово и проверьте его по контексту предложения.</p>';
 }
 
 function openWord(word) {
   currentWord = word;
   document.getElementById("modalArabic").textContent = word;
   document.getElementById("modalMeaning").textContent =
-    getWordMeaning(word) || "Форма не найдена в словаре четырёх книг.";
+    getWordMeaning(word) || "Значение определяется по контексту предложения.";
   document.getElementById("analysisContent").innerHTML = getWordAnalysis(word);
   document.getElementById("wordAnalysis").hidden = true;
   document.getElementById("showWordAnalysis").setAttribute("aria-expanded", "false");
@@ -2933,7 +2938,7 @@ document.getElementById("saveWord").addEventListener("click", () => {
   if (!words.some(item => item.word === currentWord)) {
     words.push({
       word: currentWord,
-      meaning: getWordMeaning(currentWord) || "Форма не найдена в словаре четырёх книг"
+      meaning: getWordMeaning(currentWord) || "Значение определяется по контексту предложения"
     });
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   }
