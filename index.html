@@ -3134,11 +3134,12 @@ function verifyBookMorphology() {
   }
   return report;
 }
-verifyBookMorphology();
+const runPrivateAudit = new URLSearchParams(window.location.search).get("audit") === "1";
+if (runPrivateAudit) verifyBookMorphology();
 
 // Проверка словарного покрытия всех слов во всех четырёх книгах.
 // Запускается после загрузки словарей и не меняет тексты или интерфейс.
-(function verifyBookTranslations() {
+if (runPrivateAudit) (function verifyBookTranslations() {
   const missing = [];
   const byBook = (books || []).map((book, bookIndex) => ({
     book: book.title || String(bookIndex + 1),
