@@ -2468,6 +2468,25 @@ registerStoryVerbParadigm(buildSoundVerb("نَظَرَ","ن ظ ر","смотре
 registerStoryVerbParadigm(buildSoundVerb("عَلِمَ","ع ل م","знать; узнавать","عَلِم","عْلَم"));
 registerStoryVerbParadigm(buildAugmentedVerb("أَصْلَحَ","ص ل ح","исправлять; приводить в порядок","أَصْلَح","صْلِح","ُ","أَصْلِح",""));
 registerStoryVerbParadigm(buildAugmentedVerb("تَحَسَّنَ","ح س ن","улучшаться; становиться лучше","تَحَسَّن","تَحَسَّن","َ","تَحَسَّن",""));
+
+(function verifyNewStoryVerbParadigms() {
+  const cases = [
+    ["زَرَعَ",0,"يَزْرَعُ"],["زَرَعَ",12,"أَزْرَعُ"],
+    ["بَذَلَ",0,"يَبْذُلُ"],["بَذَلَ",12,"بَذَلْتُ"],
+    ["سَأَلَ",0,"يَسْأَلُ"],["حَمَلَ",0,"يَحْمِلُ"],
+    ["جَلَسَ",0,"يَجْلِسُ"],["خَرَجَ",0,"يَخْرُجُ"],
+    ["نَظَرَ",0,"يَنْظُرُ"],["عَلِمَ",0,"يَعْلَمُ"],
+    ["أَصْلَحَ",0,"يُصْلِحُ"],["تَحَسَّنَ",0,"يَتَحَسَّنُ"]
+  ];
+  cases.forEach(([lemma,index,expected]) => {
+    const actual = index === 12
+      ? verbParadigms[lemma]?.present14?.[index]
+      : index === 0
+        ? verbParadigms[lemma]?.present14?.[index]
+        : verbParadigms[lemma]?.past14?.[index];
+    if (actual !== expected) console.error("Al-Fusha story verb regression:",lemma,index,"expected",expected,"got",actual);
+  });
+})();
 registerStoryVerbParadigm(buildAugmentedVerb("أَشْكَلَ","ش ك ل","становиться затруднительным; оказываться непонятным","أَشْكَل","شْكِل","ُ","أَشْكِل",""));
 registerStoryVerbParadigm(buildAugmentedVerb("نَظَّمَ","ن ظ م","организовывать; упорядочивать","نَظَّم","نَظِّم","ُ","نَظِّم",""));
 registerStoryVerbParadigm({
