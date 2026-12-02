@@ -2845,17 +2845,25 @@ function getWordAnalysis(word) {
     return '<p><b>Категория:</b> <span class="arabic-analysis">'+particle[0]+'</span></p><p><b>Часть речи:</b> '+particle[1]+'</p><p><b>Значение:</b> '+particle[2]+'</p><p><b>Грамматика:</b> '+particle[3]+'</p><p class="analysis-note">Это служебное слово или местоимение: у него нет обычной именной таблицы единственного, двойственного и множественного числа.</p>';
   }
   const raw = String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
+  const phraseParts = raw.split(/\s+/).map(part => part.replace(/[،؛؟.!:«»()\[\]{}]/g, "")).filter(part => /[\u0600-\u06FF]/.test(part));
+  if (phraseParts.length > 1) {
+    return '<p><b>Разбор выражения по отдельным словам:</b></p>' +
+      phraseParts.map(part =>
+        '<div class="phrase-word-analysis"><p><b><span class="arabic-analysis">' + escapeHTML(part) + '</span></b> — ' + escapeHTML(getWordMeaning(part) || "слово из выражения") + '</p>' +
+        getWordAnalysis(part) + '</div>'
+      ).join('');
+  }
   const meaning = getWordMeaning(raw);
   return '<p><b>Форма слова:</b> <span class="arabic-analysis">' + escapeHTML(raw) + '</span></p>' +
     (meaning ? '<p><b>Перевод в контексте:</b> ' + escapeHTML(meaning) + '</p>' : '') +
-    '<p>Полный грамматический разбор этой словоформы ещё не подготовлен. Непроверенные корни, формы и грамматические сведения не показываются.</p>';
+    '<p class="analysis-note">Эта словоформа не входит в словарь четырёх текущих книг.</p>';
 }
 
 function openWord(word) {
   currentWord = word;
   document.getElementById("modalArabic").textContent = word;
   document.getElementById("modalMeaning").textContent =
-    getWordMeaning(word) || "Перевод пока не добавлен.";
+    getWordMeaning(word) || "Форма не найдена в словаре четырёх книг.";
   document.getElementById("analysisContent").innerHTML = getWordAnalysis(word);
   document.getElementById("wordAnalysis").hidden = true;
   document.getElementById("showWordAnalysis").setAttribute("aria-expanded", "false");
@@ -2892,7 +2900,7 @@ document.getElementById("saveWord").addEventListener("click", () => {
   if (!words.some(item => item.word === currentWord)) {
     words.push({
       word: currentWord,
-      meaning: getWordMeaning(currentWord) || "Перевод пока не добавлен"
+      meaning: getWordMeaning(currentWord) || "Форма не найдена в словаре четырёх книг"
     });
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   }
