@@ -1293,7 +1293,7 @@ function getWordMeaning(word) {
       part.replace(/[،؛؟.!:«»()\[\]{}]/g, "")
     ));
     if (meanings.some(Boolean)) {
-      return meanings.map((meaning, i) => meaning || "…").join(" · ") +
+      return meanings.map((meaning, i) => meaning || parts[i]).join(" · ") +
         "\n(Подсказка по отдельным словам; это не дословный перевод всего выражения.)";
     }
   }
@@ -2881,10 +2881,12 @@ function getWordAnalysis(word) {
   const phraseParts = raw.split(/\s+/).map(part => part.replace(/[،؛؟.!:«»()\[\]{}]/g, "")).filter(part => /[\u0600-\u06FF]/.test(part));
   if (phraseParts.length > 1) {
     return '<p><b>Разбор выражения по отдельным словам:</b></p>' +
-      phraseParts.map(part =>
-        '<div class="phrase-word-analysis"><p><b><span class="arabic-analysis">' + escapeHTML(part) + '</span></b> — ' + escapeHTML(getWordMeaning(part) || "слово из выражения") + '</p>' +
-        getWordAnalysis(part) + '</div>'
-      ).join('');
+      phraseParts.map(part => {
+        const partMeaning = getWordMeaning(part);
+        return '<div class="phrase-word-analysis"><p><b><span class="arabic-analysis">' + escapeHTML(part) + '</span></b>' +
+          (partMeaning ? ' — ' + escapeHTML(partMeaning) : '') + '</p>' +
+          getWordAnalysis(part) + '</div>';
+      }).join('');
   }
   const meaning = getWordMeaning(raw);
   if (meaning) {
