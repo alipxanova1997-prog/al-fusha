@@ -274,36 +274,36 @@ header{text-align:center;padding:28px 12px 18px}
 @media(max-width:420px){#books .cover,#books .cover-2,#books .cover-3,#books .cover-4{min-height:245px}}
 
 
-/* Демо новой библиотеки: отдельный экран, не меняющий старую библиотеку */
-#demoLaunch{display:block;margin:0 auto 24px;padding:12px 20px;border:1px solid #b6cbbb;border-radius:24px;background:#fffdf6;color:#315b43;font-size:15px;box-shadow:0 3px 9px #29453618}
-#newLibraryDemo{display:none;max-width:900px;margin:0 auto;padding:10px 16px 40px}
-.demo-head{text-align:center;margin:8px 0 22px}
-.demo-head h2{color:#315b43;margin:8px 0;font-size:25px}
-.demo-head p{color:#718477;font:14px Arial,sans-serif;margin:0}
-.demo-back{display:block;margin:0 auto 18px;border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 18px}
-.demo-level{margin:20px 0 28px;padding:15px 13px 10px;border:1px solid #cbd9ce;border-radius:16px;background:linear-gradient(145deg,#ffffffb8,#eaf2ebaa);box-shadow:0 5px 16px #405b4812}
-.demo-level h3{margin:0 0 4px;color:#315b43;font-size:19px}
-.demo-level p{margin:0 0 14px;color:#718477;font:12px Arial,sans-serif}
-.demo-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px;padding:8px 8px 15px;position:relative}
-.demo-shelf:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:3px;background:linear-gradient(180deg,#d9b477,#9a6a3e 65%,#684326);box-shadow:0 5px 7px #263b2d33,inset 0 2px 2px #fff4c477}
-.demo-book{min-width:0;border:0;background:transparent;padding:0 0 10px;cursor:pointer;text-align:center;color:#294536}
-.demo-cover{height:142px;border-radius:7px 12px 12px 7px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 7px;box-sizing:border-box;border:3px double #e6d09a;box-shadow:4px 6px 10px #17251d40,inset 7px 0 8px #ffffff20;position:relative;overflow:hidden}
-.demo-cover:before{content:"";position:absolute;inset:7px;border:1px solid #f0dfb5a8;border-radius:4px;pointer-events:none}
-.demo-cover span{font-size:30px;color:#f5e5bb;text-shadow:0 2px 4px #0007}
-.demo-cover b{font:700 14px Georgia,serif;color:#fff0ce;margin-top:8px;text-shadow:0 1px 3px #0008}
-.demo-cover small{font:11px Arial,sans-serif;color:#f8ebd1;margin-top:5px}
-.demo-cover.blue{background:linear-gradient(145deg,#80b6c6,#3d7085 55%,#23495b)}
-.demo-cover.ivory{background:linear-gradient(145deg,#d8cba7,#a58d61 55%,#69543b)}
-.demo-cover.green{background:linear-gradient(145deg,#4b8767,#20563e 55%,#103522)}
-.demo-cover.berry{background:linear-gradient(145deg,#9a6172,#653849 55%,#3c2030)}
-.demo-cover.navy{background:linear-gradient(145deg,#455e7e,#263c5c 55%,#15243c)}
-.demo-cover.charcoal{background:linear-gradient(145deg,#68635e,#383633 55%,#201f1d)}
-.demo-book em{display:block;font:12px Arial,sans-serif;font-style:normal;margin-top:7px;line-height:1.3}
-.demo-detail{display:none;margin:18px 0;padding:16px;border-radius:13px;background:#fffdf6;border:1px solid #d5dfd7;text-align:center}
-.demo-detail strong{display:block;color:#315b43;font-size:18px;margin-bottom:6px}
-.demo-detail p{font:13px Arial,sans-serif;color:#607566;margin:0 0 12px}
-.demo-detail button{border:0;border-radius:20px;background:#315b43;color:white;padding:10px 18px}
-@media(max-width:420px){#newLibraryDemo{padding-left:10px;padding-right:10px}.demo-shelf{gap:10px 8px;padding-left:4px;padding-right:4px}.demo-cover{height:128px;padding:7px 4px}.demo-cover span{font-size:25px}.demo-cover b{font-size:12px}.demo-book em{font-size:11px}}
+/* Основная библиотека с четырьмя учебными книгами */
+#libraryLaunch{display:block;margin:0 auto 24px;padding:12px 20px;border:1px solid #b6cbbb;border-radius:24px;background:#fffdf6;color:#315b43;font-size:15px;box-shadow:0 3px 9px #29453618}
+#mainLibrary{display:none;max-width:900px;margin:0 auto;padding:10px 16px 40px}
+.library-head{text-align:center;margin:8px 0 22px}
+.library-head h2{color:#315b43;margin:8px 0;font-size:25px}
+.library-head p{color:#718477;font:14px Arial,sans-serif;margin:0}
+.library-back{display:block;margin:0 auto 18px;border:1px solid #a9bcae;background:#f8fbf8;color:#315b43;border-radius:22px;padding:10px 18px}
+.library-level{margin:20px 0 28px;padding:15px 13px 10px;border:1px solid #cbd9ce;border-radius:16px;background:linear-gradient(145deg,#ffffffb8,#eaf2ebaa);box-shadow:0 5px 16px #405b4812}
+.library-level h3{margin:0 0 4px;color:#315b43;font-size:19px}
+.library-level p{margin:0 0 14px;color:#718477;font:12px Arial,sans-serif}
+.library-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px;padding:8px 8px 15px;position:relative}
+.library-shelf:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12px;border-radius:3px;background:linear-gradient(180deg,#d9b477,#9a6a3e 65%,#684326);box-shadow:0 5px 7px #263b2d33,inset 0 2px 2px #fff4c477}
+.library-book{min-width:0;border:0;background:transparent;padding:0 0 10px;cursor:pointer;text-align:center;color:#294536}
+.library-cover{height:142px;border-radius:7px 12px 12px 7px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px 7px;box-sizing:border-box;border:3px double #e6d09a;box-shadow:4px 6px 10px #17251d40,inset 7px 0 8px #ffffff20;position:relative;overflow:hidden}
+.library-cover:before{content:"";position:absolute;inset:7px;border:1px solid #f0dfb5a8;border-radius:4px;pointer-events:none}
+.library-cover span{font-size:30px;color:#f5e5bb;text-shadow:0 2px 4px #0007}
+.library-cover b{font:700 14px Georgia,serif;color:#fff0ce;margin-top:8px;text-shadow:0 1px 3px #0008}
+.library-cover small{font:11px Arial,sans-serif;color:#f8ebd1;margin-top:5px}
+.library-cover.blue{background:linear-gradient(145deg,#80b6c6,#3d7085 55%,#23495b)}
+.library-cover.ivory{background:linear-gradient(145deg,#d8cba7,#a58d61 55%,#69543b)}
+.library-cover.green{background:linear-gradient(145deg,#4b8767,#20563e 55%,#103522)}
+.library-cover.berry{background:linear-gradient(145deg,#9a6172,#653849 55%,#3c2030)}
+.library-cover.navy{background:linear-gradient(145deg,#455e7e,#263c5c 55%,#15243c)}
+.library-cover.charcoal{background:linear-gradient(145deg,#68635e,#383633 55%,#201f1d)}
+.library-book em{display:block;font:12px Arial,sans-serif;font-style:normal;margin-top:7px;line-height:1.3}
+.library-detail{display:none;margin:18px 0;padding:16px;border-radius:13px;background:#fffdf6;border:1px solid #d5dfd7;text-align:center}
+.library-detail strong{display:block;color:#315b43;font-size:18px;margin-bottom:6px}
+.library-detail p{font:13px Arial,sans-serif;color:#607566;margin:0 0 12px}
+.library-detail button{border:0;border-radius:20px;background:#315b43;color:white;padding:10px 18px}
+@media(max-width:420px){#mainLibrary{padding-left:10px;padding-right:10px}.library-shelf{gap:10px 8px;padding-left:4px;padding-right:4px}.library-cover{height:128px;padding:7px 4px}.library-cover span{font-size:25px}.library-cover b{font-size:12px}.library-book em{font-size:11px}}
 
 
 /* Основной экран новой библиотеки */
@@ -313,59 +313,59 @@ header{padding:30px 16px 12px}
 header .logo{font-family:"Amiri",serif;font-size:44px;letter-spacing:.5px}
 header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 #libraryTitle{font:700 26px Georgia,serif;letter-spacing:-.4px;margin:12px 0 7px;color:#294c3a}
-#newLibraryDemo{max-width:760px;padding:8px 18px 48px}
-.demo-head{text-align:center;margin:0 0 24px}
-.demo-head .logo{display:none}
-.demo-head p{font:13px Arial,sans-serif;color:#718477;letter-spacing:.2px}
-.demo-level{margin:13px 0;padding:17px 17px 16px;border:1px solid #ffffffb8;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#f4faf5a8);box-shadow:0 8px 24px #34554212, inset 0 1px 0 #ffffffd9;backdrop-filter:blur(8px);transition:transform .2s ease,box-shadow .2s ease}
-.demo-level:has(.level-toggle[aria-expanded="true"]){box-shadow:0 12px 28px #34554220, inset 0 1px 0 #ffffff}
+#mainLibrary{max-width:760px;padding:8px 18px 48px}
+.library-head{text-align:center;margin:0 0 24px}
+.library-head .logo{display:none}
+.library-head p{font:13px Arial,sans-serif;color:#718477;letter-spacing:.2px}
+.library-level{margin:13px 0;padding:17px 17px 16px;border:1px solid #ffffffb8;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#f4faf5a8);box-shadow:0 8px 24px #34554212, inset 0 1px 0 #ffffffd9;backdrop-filter:blur(8px);transition:transform .2s ease,box-shadow .2s ease}
+.library-level:has(.level-toggle[aria-expanded="true"]){box-shadow:0 12px 28px #34554220, inset 0 1px 0 #ffffff}
 .level-toggle{gap:12px;padding:2px 0;color:#294c3a;font:600 17px Arial,sans-serif;letter-spacing:-.25px}
 .level-toggle span{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #d6e4d9;border-radius:50%;background:#ffffffa8;color:#52735d;font:20px Arial,sans-serif;transition:transform .2s ease,background .2s ease}
 .level-toggle[aria-expanded="true"] span{background:#315b43;color:white;transform:rotate(180deg)}
-.demo-level>p{margin:5px 0 0;color:#7a8d7f;font:12px/1.5 Arial,sans-serif}
+.library-level>p{margin:5px 0 0;color:#7a8d7f;font:12px/1.5 Arial,sans-serif}
 .level-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 13px;padding:18px 2px 2px;margin-top:8px;animation:shelfReveal .25s ease both}
 @keyframes shelfReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-.demo-shelf:after{display:none}
-.demo-book{padding:0 0 4px;color:#385542;transition:transform .2s ease}
-.demo-book:active{transform:scale(.97)}
-.demo-cover{height:166px;border:0;border-radius:12px 15px 15px 12px;box-shadow:0 8px 16px #17251d26,inset 5px 0 7px #ffffff25,inset -2px 0 0 #00000012;justify-content:center;padding:12px 8px}
-.demo-cover:before{inset:8px;border:1px solid #ffffff55;border-radius:7px}
-.demo-cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#00000028,#ffffff22);border-radius:12px 0 0 12px}
-.demo-cover span{font-size:27px}
-.demo-cover b{font:700 13px/1.35 Georgia,serif;margin-top:10px}
-.demo-cover small{font:10px/1.5 "Amiri",serif;margin-top:7px;text-align:center;overflow-wrap:anywhere}
-.demo-book em{font:11px/1.4 Arial,sans-serif;color:#536d5b;margin-top:9px}
-.demo-cover.blue{background:linear-gradient(150deg,#9acbd4 0%,#568fa0 52%,#315d70 100%)}
-.demo-cover.green{background:linear-gradient(150deg,#72a889 0%,#347456 52%,#1d4935 100%)}
-.demo-cover.berry{background:linear-gradient(150deg,#bd8798 0%,#875064 52%,#583246 100%)}
-.demo-cover.navy{background:linear-gradient(150deg,#758eae 0%,#405b7e 52%,#263c59 100%)}
-.demo-cover.charcoal{background:linear-gradient(150deg,#85817a 0%,#55534f 52%,#33322f 100%)}
+.library-shelf:after{display:none}
+.library-book{padding:0 0 4px;color:#385542;transition:transform .2s ease}
+.library-book:active{transform:scale(.97)}
+.library-cover{height:166px;border:0;border-radius:12px 15px 15px 12px;box-shadow:0 8px 16px #17251d26,inset 5px 0 7px #ffffff25,inset -2px 0 0 #00000012;justify-content:center;padding:12px 8px}
+.library-cover:before{inset:8px;border:1px solid #ffffff55;border-radius:7px}
+.library-cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#00000028,#ffffff22);border-radius:12px 0 0 12px}
+.library-cover span{font-size:27px}
+.library-cover b{font:700 13px/1.35 Georgia,serif;margin-top:10px}
+.library-cover small{font:10px/1.5 "Amiri",serif;margin-top:7px;text-align:center;overflow-wrap:anywhere}
+.library-book em{font:11px/1.4 Arial,sans-serif;color:#536d5b;margin-top:9px}
+.library-cover.blue{background:linear-gradient(150deg,#9acbd4 0%,#568fa0 52%,#315d70 100%)}
+.library-cover.green{background:linear-gradient(150deg,#72a889 0%,#347456 52%,#1d4935 100%)}
+.library-cover.berry{background:linear-gradient(150deg,#bd8798 0%,#875064 52%,#583246 100%)}
+.library-cover.navy{background:linear-gradient(150deg,#758eae 0%,#405b7e 52%,#263c59 100%)}
+.library-cover.charcoal{background:linear-gradient(150deg,#85817a 0%,#55534f 52%,#33322f 100%)}
 #wordsBtn{border-radius:16px;box-shadow:0 5px 16px #29453612}
 @media(max-width:520px){
  header{padding-top:24px}
  header .logo{font-size:40px}
  #libraryTitle{font-size:24px;margin-top:10px}
- #newLibraryDemo{padding-left:14px;padding-right:14px}
- .demo-level{padding:15px 13px;border-radius:18px}
+ #mainLibrary{padding-left:14px;padding-right:14px}
+ .library-level{padding:15px 13px;border-radius:18px}
  .level-toggle{font-size:15px}
  .level-shelf{gap:13px 9px;padding-top:15px}
- .demo-cover{height:138px;padding:9px 5px}
- .demo-cover span{font-size:23px}
- .demo-cover b{font-size:11px}
- .demo-cover small{font-size:9px}
- .demo-book em{font-size:10px}
+ .library-cover{height:138px;padding:9px 5px}
+ .library-cover span{font-size:23px}
+ .library-cover b{font-size:11px}
+ .library-cover small{font-size:9px}
+ .library-book em{font-size:10px}
 }
 @media(max-width:360px){.level-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.demo-level,.demo-book,.level-toggle span{transition:none}.level-shelf{animation:none}}
+@media(prefers-reduced-motion:reduce){.library-level,.library-book,.level-toggle span{transition:none}.level-shelf{animation:none}}
 
-#newLibraryDemo{display:block;max-width:900px;margin:0 auto;padding:10px 16px 40px}
-.demo-head{margin:8px 0 22px}
-.demo-level{padding:14px 13px 10px}
+#mainLibrary{display:block;max-width:900px;margin:0 auto;padding:10px 16px 40px}
+.library-head{margin:8px 0 22px}
+.library-level{padding:14px 13px 10px}
 .level-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border:0;background:transparent;padding:2px 0;color:#315b43;font-size:18px;font-weight:700}
 .level-toggle span{font-size:23px;color:#718477}
 .level-shelf{display:none}
 #books{display:none!important}
-#demoLaunch,.demo-back{display:none!important}
+#libraryLaunch,.library-back{display:none!important}
 
 .analysis-table-wrap{overflow-x:auto;margin:8px 0 12px}.analysis-table{width:100%;border-collapse:collapse;font:12px/1.5 Arial,sans-serif;background:#fffdf9;border-radius:9px;overflow:hidden}.analysis-table th,.analysis-table td{padding:8px 6px;border-bottom:1px solid #e6ece5;text-align:center;vertical-align:middle}.analysis-table th{background:#e8f0e8;color:#49634e;font-weight:700}.analysis-table td:first-child{text-align:left;color:#536b58}.arabic-analysis{font-family:"Amiri",serif;font-size:19px;color:#24563c;direction:rtl}.analysis-note{font-size:11px;color:#78877b;margin-top:10px}.analysisContent h4,#analysisContent h4{font:700 12px Arial,sans-serif;color:#315b43;margin:14px 0 5px}
 </style>
@@ -376,27 +376,27 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <div class="subtitle">БИБЛИОТЕКА КЛАССИЧЕСКОГО АРАБСКОГО</div>
 </header>
 <h2 id="libraryTitle">Моя библиотека</h2>
-<section id="newLibraryDemo">
-<div class="demo-head"><div class="logo">الْفُصْحَى</div><p>Выбери уровень, чтобы открыть книжные полки</p></div>
-<section class="demo-level">
+<section id="mainLibrary">
+<div class="library-head"><div class="logo">الْفُصْحَى</div><p>Выбери уровень, чтобы открыть книжные полки</p></div>
+<section class="library-level">
 <button class="level-toggle" type="button" aria-expanded="false">١. Начинающий — الْمُبْتَدِئُ <span>＋</span></button>
 <p>Короткие истории и первые шаги в фусха</p>
-<div class="demo-shelf level-shelf">
-<button class="demo-book existing-book" data-book="0"><div class="demo-cover blue"><span>❧</span><b>Мудрец и земледелец</b><small>الْحَكِيمُ وَالْفَلَّاحُ</small></div><em>Мудрые истории</em></button>
+<div class="library-shelf level-shelf">
+<button class="library-book existing-book" data-book="0"><div class="library-cover blue"><span>❧</span><b>Мудрец и земледелец</b><small>الْحَكِيمُ وَالْفَلَّاحُ</small></div><em>Мудрые истории</em></button>
 </div></section>
-<section class="demo-level">
+<section class="library-level">
 <button class="level-toggle" type="button" aria-expanded="false">٢. Продвинутый — الْمُتَقَدِّمُ <span>＋</span></button>
 <p>Литературные истории, история и познавательные тексты</p>
-<div class="demo-shelf level-shelf">
-<button class="demo-book existing-book" data-book="1"><div class="demo-cover green"><span>✧</span><b>Путь знаний</b><small>طَرِيقُ الْعِلْمِ</small></div><em>Знание и обучение</em></button>
-<button class="demo-book existing-book" data-book="2"><div class="demo-cover berry"><span>۞</span><b>Красота терпения</b><small>جَمَالُ الصَّبْرِ</small></div><em>Терпение и стойкость</em></button>
+<div class="library-shelf level-shelf">
+<button class="library-book existing-book" data-book="1"><div class="library-cover green"><span>✧</span><b>Путь знаний</b><small>طَرِيقُ الْعِلْمِ</small></div><em>Знание и обучение</em></button>
+<button class="library-book existing-book" data-book="2"><div class="library-cover berry"><span>۞</span><b>Красота терпения</b><small>جَمَالُ الصَّبْرِ</small></div><em>Терпение и стойкость</em></button>
 
 </div></section>
-<section class="demo-level">
+<section class="library-level">
 <button class="level-toggle" type="button" aria-expanded="false">٣. Профи — الْمُحْتَرِفُ <span>＋</span></button>
 <p>Сложные тексты и глубокий языковой разбор</p>
-<div class="demo-shelf level-shelf">
-<button class="demo-book existing-book" data-book="3"><div class="demo-cover charcoal"><span>❦</span><b>Права людей</b><small>الْأَمَانَةُ وَحُقُوقُ النَّاسِ</small></div><em>Ответственность и нравственность</em></button>
+<div class="library-shelf level-shelf">
+<button class="library-book existing-book" data-book="3"><div class="library-cover charcoal"><span>❦</span><b>Права людей</b><small>الْأَمَانَةُ وَحُقُوقُ النَّاسِ</small></div><em>Ответственность и нравственность</em></button>
 </div></section>
 </section>
 
@@ -1636,7 +1636,7 @@ document.getElementById("backBtn").addEventListener("click", () => {
   reader.style.display = "none";
   document.getElementById("books").style.display = "none";
   document.getElementById("libraryTitle").style.display = "block";
-  document.getElementById("newLibraryDemo").style.display = "block";
+  document.getElementById("mainLibrary").style.display = "block";
   document.getElementById("wordsBtn").style.display = "block";
 });
 
@@ -3015,7 +3015,7 @@ window.addEventListener("pointerup", event => {
 });
 window.addEventListener("pointercancel", () => { swipeStartX = null; });
 
-// Новая библиотека: раскрытие уровней и открытие сохранённых книг
+// Основная библиотека: раскрытие уровней и открытие четырёх книг
 document.querySelectorAll(".level-toggle").forEach(toggle=>{
  toggle.addEventListener("click",()=>{
   const shelf=toggle.nextElementSibling.nextElementSibling;
@@ -3028,7 +3028,7 @@ document.querySelectorAll(".level-toggle").forEach(toggle=>{
 document.querySelectorAll(".existing-book").forEach(card=>{
  card.addEventListener("click",()=>{
   const index=Number(card.dataset.book);
-  document.getElementById("newLibraryDemo").style.display="none";
+  document.getElementById("mainLibrary").style.display="none";
   openBook(index);
  });
 });
