@@ -2351,6 +2351,25 @@ grammarWords["ذَلِكَ"] = [
   "Мужской род, единственное число, дальнее указание. Женская форма: تِلْكَ. Двойственное число: ذَانِكَ в именительном падеже и ذَيْنِكَ в винительном и родительном. Множественная форма: أُولَئِكَ."
 ];
 
+// Регистрируем все готовые формы существительных и прилагательных как доступные словоформы.
+// Благодаря этому двойственное и множественное число открывают тот же полный разбор леммы.
+Object.values(nounParadigms).forEach(paradigm => {
+  (paradigm.forms || []).forEach(row => row.slice(1).forEach(form => {
+    if (form && form !== "—") {
+      const key = normalizeArabicWord(form);
+      if (!nounParadigms[key]) nounParadigms[key] = paradigm;
+    }
+  }));
+});
+Object.values(adjectiveParadigms).forEach(paradigm => {
+  [paradigm.lemma,paradigm.fem,paradigm.dualM,paradigm.dualF,paradigm.pluralM,paradigm.pluralF].forEach(form => {
+    if (form && form !== "—") {
+      const key = normalizeArabicWord(form);
+      if (!adjectiveParadigms[key]) adjectiveParadigms[key] = paradigm;
+    }
+  });
+});
+
 function getWordAnalysis(word) {
   const attached = getAttachedPronounInfo(word);
   if (attached) {
