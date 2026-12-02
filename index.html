@@ -3031,30 +3031,48 @@ function getWordAnalysis(word) {
 
 // Проверка морфологического покрытия: выявляет слова, для которых разбор
 // пока доходит до общего контекстного fallback вместо конкретной парадигмы.
-(function verifyBookMorphology() {
+function verifyBookMorphology() {
   const unresolved = [];
-  const seen = new Set();
+  const byBook = (books || []).map((book, bookIndex) => ({
+    book: book.title || String(bookIndex + 1),
+    words: [],
+    uniqueCount: 0
+  }));
   (books || []).forEach((book, bookIndex) => {
+    const seenInBook = new Set();
     (book.pages || []).forEach((page, pageIndex) => {
       const text = Array.isArray(page) ? String(page[0] || "") : String(page.text || "");
-      const tokens = text.match(/[\u0621-\u064A\u0671\u0670\u064B-\u065F\u0640]+/g) || [];
+      const tokens = text.match(/[\\u0621-\\u064A\\u0671\\u0670-\\u065F\\u0640]+/g) || [];
       tokens.forEach(word => {
         const key = normalizeArabicWord(word);
-        if (!key || seen.has(key)) return;
-        seen.add(key);
+        if (!key || seenInBook.has(key)) return;
+        seenInBook.add(key);
         const analysis = getWordAnalysis(word);
         if (analysis.includes("Чтение формы:</b>") || analysis.includes("Не удалось определить значение этой формы")) {
-          unresolved.push({book:bookIndex + 1,page:pageIndex + 1,word});
+          const item = {book:bookIndex + 1,page:pageIndex + 1,word};
+          unresolved.push(item);
+          byBook[bookIndex].words.push(item);
         }
       });
     });
+    byBook[bookIndex].uniqueCount = seenInBook.size;
   });
+  const report = {
+    totalUnresolved: unresolved.length,
+    unresolved,
+    byBook,
+    checkedAt: new Date().toISOString()
+  };
+  // Отчёт доступен для проверки в консоли браузера, но не выводится читателям.
+  window.__AL_FUSHA_MORPHOLOGY_AUDIT__ = report;
   if (unresolved.length) {
-    console.error("Al-Fusha morphology coverage needs work:", unresolved);
+    console.error("Al-Fusha morphology coverage needs work:", report);
   } else {
-    console.info("Al-Fusha morphology coverage passed for all unique words in all four books.");
+    console.info("Al-Fusha morphology coverage passed for all unique words in all four books.", report);
   }
-})();
+  return report;
+}
+verifyBookMorphology();;
 
 // Проверка словарного покрытия всех слов во всех четырёх книгах.
 // Запускается после загрузки словарей и не меняет тексты или интерфейс.
