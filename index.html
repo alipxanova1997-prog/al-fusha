@@ -467,6 +467,27 @@ header .subtitle{font-size:10px;letter-spacing:1.5px}
 }
 @media(max-width:360px){.level-shelf{gap:10px 15px}.library-cover{height:155px}.continue-book-icon{display:none}}
 
+
+/* Личный словарь: арабское слово, короткий перевод и отдельная кнопка разбора */
+#wordList{display:grid;gap:12px}
+#wordList .word-entry{
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;
+  padding:18px 17px;border:1px solid #e6e5d8;border-radius:16px;
+  background:#fffdf7;box-shadow:0 3px 10px #2945360d
+}
+.word-entry-info{min-width:0}
+#wordList .word-entry-arabic{
+  direction:rtl;text-align:center;font:700 34px/1.7 "Amiri",serif;
+  color:#174b35;margin:0 0 4px
+}
+#wordList .word-entry-meaning{
+  text-align:center;color:#405747;font:17px/1.55 Georgia,"Times New Roman",serif;
+  overflow-wrap:anywhere
+}
+.word-entry-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.word-entry-actions button{min-width:104px}
+.word-entry-actions .word-analysis-button{background:#edf4ed}
+
 </style>
 </head>
 <body>
@@ -1427,6 +1448,14 @@ function normalizeArabicWord(word) {
 
 function getWordMeaning(word) {
   if (!word) return "";
+  // Короткие проверенные значения для слов, добавленных из аята о глине.
+  const cleanGlosses = {
+    "لازب": "липкий; прилипающий, прочно сцепляющийся",
+    "لزج": "вязкий; клейкий, тягучий",
+    "طين": "глина"
+  };
+  const cleanKey = normalizeArabicWord(word);
+  if (cleanGlosses[cleanKey]) return cleanGlosses[cleanKey];
   if (dictionary[word]) return dictionary[word];
 
   const normalized = normalizeArabicWord(word);
@@ -3706,17 +3735,37 @@ function renderSavedWordList() {
   }
 
   words.forEach((item, index) => {
-    const element = document.createElement("div");
+    const element = document.createElement("article");
     element.className = "word-entry";
 
     const info = document.createElement("div");
-    const arabic = document.createElement("b");
+    info.className = "word-entry-info";
+
+    const arabic = document.createElement("div");
+    arabic.className = "word-entry-arabic";
     arabic.textContent = item.word;
     arabic.dir = "rtl";
 
     const meaning = document.createElement("div");
-    meaning.textContent = item.meaning || "Перевод пока не добавлен";
-    info.append(arabic, meaning);
+    meaning.className = "word-entry-meaning";
+    // Для уже сохранённых записей тоже показываем чистый словарный перевод,
+    // а не старую техническую подсказку или грамматическую метку.
+    let cleanMeaning = getWordMeaning(item.word) || item.meaning || "Перевод пока не добавлен";
+    cleanMeaning = String(cleanMeaning)
+      .replace(/\\s*\\(Подсказка по отдельным словам; это не дословный перевод всего выражения\\.\\)/gi, "")
+      .replace(/(^|\\s*[·;]\\s*)(мужчина|женщина)(?=\\s*[·;]|$)/gi, " ")
+      .replace(/\\s*[·;]\\s*/g, "; ")
+      .replace(/\\s+/g, " ")
+      .trim();
+    meaning.textContent = cleanMeaning;
+
+    const actions = document.createElement("div");
+    actions.className = "word-entry-actions";
+
+    const analysis = document.createElement("button");
+    analysis.textContent = "Разбор";
+    analysis.className = "small-button word-analysis-button";
+    analysis.addEventListener("click", () => openWord(item.word));
 
     const remove = document.createElement("button");
     remove.textContent = "Удалить";
@@ -3732,7 +3781,9 @@ function renderSavedWordList() {
       }
     });
 
-    element.append(info, remove);
+    info.append(arabic, meaning);
+    actions.append(analysis, remove);
+    element.append(info, actions);
     list.appendChild(element);
   });
 }
