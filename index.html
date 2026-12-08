@@ -414,6 +414,59 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 #analysisContent .analysis-table{font-size:calc(11px * var(--word-zoom,1))}
 #wordAnalysis{overflow-x:auto}
 @media(max-width:380px){#page{max-height:68vh}#arabicText{font-size:calc(25px * var(--reading-zoom,1))}}
+
+/* AL-FUSHA LIBRARY REFRESH — мягкая библиотека с поиском и продолжением чтения */
+body{background:#e8f2eb}
+header{padding:22px 16px 8px}
+header .logo{font-size:42px}
+header .subtitle{font-size:10px;letter-spacing:1.5px}
+.library-tools{max-width:760px;margin:12px auto 15px;padding:0 18px}
+.library-search{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid #d5e0d6;border-radius:28px;background:#fffaf0;box-shadow:0 3px 12px #2945360d}
+.library-search span{font:28px Arial,sans-serif;color:#708274;line-height:1}
+.library-search input{width:100%;border:0;outline:0;background:transparent;color:#294536;font:15px Arial,sans-serif}
+.library-search input::placeholder{color:#8b978d}
+#librarySearchEmpty{padding:12px 4px;color:#718477;font:13px Arial,sans-serif;text-align:center}
+.continue-card{max-width:724px;min-height:112px;margin:0 auto 20px;padding:13px 15px;display:flex;align-items:center;gap:13px;border:1px solid #d9d4c2;border-radius:19px;background:linear-gradient(110deg,#fffaf0,#f4f1df);box-shadow:0 7px 20px #354d3d12}
+.continue-book-icon{width:68px;height:82px;flex:0 0 68px;display:grid;place-items:center;border-radius:5px 12px 12px 5px;background:linear-gradient(140deg,#39775a,#153e2c);color:#f4e4b7;font-size:34px;box-shadow:4px 5px 9px #17251d35,inset 5px 0 5px #ffffff25}
+.continue-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.continue-copy strong{font:700 17px Georgia,serif;color:#315b43}
+.continue-copy span{font:14px Arial,sans-serif;color:#526b58;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.continue-copy small{font:11px Arial,sans-serif;color:#879286}
+#continueReading{border:0;border-radius:22px;padding:11px 14px;background:#315b43;color:white;font:13px Arial,sans-serif;white-space:nowrap}
+#continueReading:disabled{opacity:.55}
+#libraryTitle{margin:12px 0 6px;font-size:23px}
+#mainLibrary{padding-top:5px}
+.library-head p{font-size:12px}
+.library-level{border:0;border-radius:0;background:transparent;box-shadow:none;padding:9px 0 3px;margin:12px 0 19px}
+.library-level>p{margin:4px 0 5px 2px}
+.level-toggle{font-size:15px}
+.level-shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 14px;padding:15px 7px 19px;margin-top:3px;position:relative}
+.library-shelf:after{display:block;bottom:2px;left:-5px;right:-5px;height:12px;border-radius:3px;background:linear-gradient(180deg,#e1bd83 0%,#b07d4b 52%,#79512f 100%);box-shadow:0 5px 8px #263b2d35,inset 0 2px 2px #fff5d080}
+.library-book{padding-bottom:12px;z-index:1}
+.library-cover{height:178px;border-radius:5px 12px 12px 5px;box-shadow:5px 8px 13px #17251d38,inset 7px 0 8px #ffffff28,inset -4px 0 5px #0003}
+.library-cover:before{inset:8px;border:1px solid #e8d39b99}
+.library-cover b{font-size:13px}
+.library-book em{display:none}
+.library-cover.blue{background:linear-gradient(145deg,#8bb9c3,#416f7e 55%,#234755)}
+.library-cover.green{background:linear-gradient(145deg,#548d6d,#245b40 55%,#103522)}
+.library-cover.berry{background:linear-gradient(145deg,#b98b80,#81564e 55%,#4a302c)}
+.library-cover.charcoal{background:linear-gradient(145deg,#73796d,#3d5144 55%,#1d3027)}
+@media(max-width:520px){
+ header{padding-top:18px}
+ .library-tools{padding:0 14px;margin-top:10px}
+ .continue-card{margin:0 14px 17px;padding:11px;gap:9px;min-height:100px}
+ .continue-book-icon{width:54px;height:70px;flex-basis:54px;font-size:27px}
+ .continue-copy strong{font-size:14px}
+ .continue-copy span{font-size:12px}
+ .continue-copy small{font-size:10px}
+ #continueReading{padding:10px 11px;font-size:11px}
+ #mainLibrary{padding-left:14px;padding-right:14px}
+ .library-level{margin:10px 0 16px;padding:8px 0 2px}
+ .level-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;padding:13px 13px 18px}
+ .library-cover{height:172px}
+}
+@media(max-width:360px){.level-shelf{gap:10px 15px}.library-cover{height:155px}.continue-book-icon{display:none}}
+
 </style>
 </head>
 <body>
@@ -421,6 +474,15 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 <div class="logo">الْفُصْحَى</div>
 <div class="subtitle">БИБЛИОТЕКА КЛАССИЧЕСКОГО АРАБСКОГО</div>
 </header>
+<section class="library-tools" aria-label="Поиск по библиотеке">
+  <label class="library-search"><span aria-hidden="true">⌕</span><input id="librarySearch" type="search" placeholder="Найти книгу..." autocomplete="off"></label>
+  <div id="librarySearchEmpty" hidden>Книги не найдены. Попробуй другое название.</div>
+</section>
+<section class="continue-card" id="continueCard">
+  <div class="continue-book-icon" aria-hidden="true">📖</div>
+  <div class="continue-copy"><strong>Продолжить чтение</strong><span id="continueBookTitle">Выбери книгу, чтобы начать</span><small id="continueBookProgress">Твоё чтение будет сохранено автоматически</small></div>
+  <button type="button" id="continueReading" disabled>Читать ▶</button>
+</section>
 <h2 id="libraryTitle">Моя библиотека</h2>
 <section id="mainLibrary">
 <div class="library-head"><div class="logo">الْفُصْحَى</div><p>Выбери уровень, чтобы открыть книжные полки</p></div>
@@ -1707,6 +1769,10 @@ function showPage() {
     translation.textContent = russianPages[index];
   }
 
+  try {
+    localStorage.setItem("alfushaLastRead", JSON.stringify({book:currentBook,page:currentPage}));
+    updateContinueCard();
+  } catch (error) {}
   pageNumber.textContent = `${currentPage + 1} / ${total}`;
   document.getElementById("prevBtn").disabled = currentPage === 0;
   document.getElementById("nextBtn").disabled = currentPage === total - 1;
@@ -3801,6 +3867,52 @@ document.querySelectorAll(".existing-book").forEach(card=>{
   openBook(index);
  });
 });
+
+// Поиск по названиям четырёх книг
+const librarySearch = document.getElementById("librarySearch");
+librarySearch?.addEventListener("input", () => {
+  const query = librarySearch.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".existing-book").forEach(card => {
+    const match = !query || card.textContent.toLocaleLowerCase().includes(query);
+    card.style.display = match ? "" : "none";
+    if (match) visible++;
+  });
+  document.querySelectorAll(".library-level").forEach(level => {
+    const hasMatch = Array.from(level.querySelectorAll(".existing-book")).some(card => card.style.display !== "none");
+    level.style.display = hasMatch ? "" : "none";
+    if (query && hasMatch) {
+      const shelf=level.querySelector(".level-shelf");
+      if(shelf) shelf.style.display="grid";
+      const toggle=level.querySelector(".level-toggle");
+      if(toggle){toggle.setAttribute("aria-expanded","true");const plus=toggle.querySelector("span");if(plus)plus.textContent="－";}
+    }
+  });
+  const empty=document.getElementById("librarySearchEmpty");
+  if(empty) empty.hidden=visible!==0;
+});
+function updateContinueCard(){
+  const title=document.getElementById("continueBookTitle");
+  const progress=document.getElementById("continueBookProgress");
+  const button=document.getElementById("continueReading");
+  if(!title||!progress||!button)return;
+  let last=null;
+  try{last=JSON.parse(localStorage.getItem("alfushaLastRead")||"null");}catch(e){}
+  if(last&&Number.isInteger(last.book)&&books[last.book]){
+    const total=books[last.book].pages.length*2;
+    const page=Math.max(0,Math.min(total-1,Number(last.page)||0));
+    title.textContent=books[last.book].title;
+    progress.textContent="Страница "+(page+1)+" из "+total;
+    button.disabled=false;
+    button.onclick=()=>{document.getElementById("mainLibrary").style.display="none";openBook(last.book);currentPage=page;showPage();};
+  }else{
+    title.textContent="Выбери книгу, чтобы начать";
+    progress.textContent="Твоё чтение будет сохраняться автоматически";
+    button.disabled=true;
+    button.onclick=null;
+  }
+}
+updateContinueCard();
 
 document.getElementById("books").style.display="none";
 document.getElementById("libraryTitle").textContent="Моя библиотека";
