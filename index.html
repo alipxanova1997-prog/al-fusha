@@ -52,6 +52,19 @@ header{text-align:center;padding:28px 12px 18px}
 .page-controls button{flex:1;border:0;border-radius:25px;background:#315b43;color:white;padding:13px;font-size:16px}
 .page-controls button:disabled{opacity:.35}
 #myWords h2{text-align:center}
+.add-word-panel{margin:14px 0 22px;padding:16px;border:1px solid #cbdccc;border-radius:16px;background:#f8fbf7}
+.add-word-panel label{display:block;margin-bottom:9px;color:#315b43;font:14px Arial,sans-serif}
+.add-word-row{display:flex;gap:8px}
+#newWordInput{min-width:0;flex:1;padding:12px;border:1px solid #b8cbbb;border-radius:12px;background:#fffdf8;color:#244b34;font:24px "Amiri",serif}
+#findNewWord{border:0;border-radius:12px;padding:0 18px;background:#315b43;color:white;font-size:14px}
+.add-word-hint{margin-top:8px;color:#7a8c7d;font:12px/1.5 Arial,sans-serif}
+.word-search-result{margin-top:12px;padding:12px;border-radius:12px;background:#fffdf8;color:#405747;font:13px/1.6 Arial,sans-serif}
+.word-search-result h3{margin:0 0 7px;color:#315b43;font-size:15px}
+.word-search-hit{padding:9px 0;border-top:1px solid #e6ece5}
+.word-search-hit b{color:#315b43}
+.word-search-context{margin-top:3px;color:#78877b;font-size:12px}
+.word-search-actions{display:flex;gap:8px;margin-top:10px}
+.word-search-actions button{border:1px solid #a9bcae;border-radius:18px;padding:9px 13px;background:#f0f6f0;color:#315b43}
 .word-entry{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px;margin:10px 0;border-radius:10px;background:#fffdf6}
 .word-entry b{font-size:23px;color:#174b35}
 #wordModal{display:none;position:fixed;inset:0;z-index:20;background:#0007;justify-content:center;align-items:center;padding:20px}
@@ -505,6 +518,15 @@ header .subtitle{font:10px Arial,sans-serif;letter-spacing:2.2px}
 </section>
 <section id="myWords">
 <h2>مُفْرَدَاتِي — Мои слова</h2>
+<div class="add-word-panel">
+  <label for="newWordInput">Добавить арабское слово</label>
+  <div class="add-word-row">
+    <input id="newWordInput" type="text" dir="rtl" lang="ar" autocomplete="off" placeholder="اُكْتُبِ الْكَلِمَةَ">
+    <button id="findNewWord" type="button">Найти</button>
+  </div>
+  <div class="add-word-hint">Проверю все четыре книги и покажу каждое найденное место.</div>
+  <div id="wordSearchResults" aria-live="polite"></div>
+</div>
 <div id="wordList"></div>
 <button class="small-button" id="closeWords">← Назад</button>
 </section>
@@ -3486,6 +3508,113 @@ document.getElementById("saveWord").addEventListener("click", () => {
     localStorage.setItem("alfushaWords", JSON.stringify(words));
   }
   document.getElementById("wordModal").style.display = "none";
+});
+
+function normalizeForBookSearch(value) {
+  return String(value || "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/[،؛؟.!:«»()\[\]{}]/g, "")
+    .trim();
+}
+
+function findWordInBooks(query) {
+  const target = normalizeForBookSearch(query);
+  if (!target) return [];
+  const matches = [];
+  books.forEach((book, bookIndex) => {
+    book.pages.forEach((pair, pageIndex) => {
+      const arabicTextOnPage = pair[0];
+      const tokens = arabicTextOnPage.split(/\s+/);
+      tokens.forEach(token => {
+        const clean = token.replace(/[،؛؟.!:«»()\[\]{}]/g, "");
+        if (normalizeForBookSearch(clean) === target) {
+          matches.push({
+            book: book.title,
+            bookIndex,
+            page: pageIndex + 1,
+            word: clean,
+            context: arabicTextOnPage
+          });
+        }
+      });
+    });
+  });
+  return matches;
+}
+
+function renderWordSearchResults(query) {
+  const results = document.getElementById("wordSearchResults");
+  const cleanQuery = String(query || "").trim();
+  results.innerHTML = "";
+  if (!cleanQuery) {
+    results.textContent = "Сначала введи арабское слово.";
+    return;
+  }
+  if (!/[\u0600-\u06FF]/.test(cleanQuery)) {
+    results.textContent = "Введи слово арабскими буквами.";
+    return;
+  }
+  const matches = findWordInBooks(cleanQuery);
+  const panel = document.createElement("div");
+  panel.className = "word-search-result";
+  const heading = document.createElement("h3");
+  heading.textContent = matches.length
+    ? "Найдено в книгах: " + matches.length + " совпадений"
+    : "В четырёх книгах точного совпадения нет";
+  panel.appendChild(heading);
+
+  if (matches.length) {
+    matches.forEach((match, index) => {
+      const hit = document.createElement("div");
+      hit.className = "word-search-hit";
+      const label = document.createElement("div");
+      const strong = document.createElement("b");
+      strong.textContent = match.book;
+      label.append(strong, document.createTextNode(" · арабская страница " + match.page));
+      const context = document.createElement("div");
+      context.className = "word-search-context";
+      const wordsInContext = match.context.split(/\s+/);
+      const at = wordsInContext.findIndex(token =>
+        normalizeForBookSearch(token.replace(/[،؛؟.!:«»()\[\]{}]/g, "")) === normalizeForBookSearch(cleanQuery)
+      );
+      context.textContent = wordsInContext.slice(Math.max(0, at - 4), at + 5).join(" ");
+      hit.append(label, context);
+      panel.appendChild(hit);
+    });
+  } else {
+    const note = document.createElement("p");
+    note.textContent = "Можешь сохранить его в личный словарь. Совпадения проверяются по написанию без огласовок; другие производные формы могут отличаться.";
+    panel.appendChild(note);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "word-search-actions";
+  const save = document.createElement("button");
+  save.type = "button";
+  save.textContent = words.some(item => normalizeForBookSearch(item.word) === normalizeForBookSearch(cleanQuery))
+    ? "Уже в моих словах"
+    : "Сохранить в мои слова";
+  save.disabled = words.some(item => normalizeForBookSearch(item.word) === normalizeForBookSearch(cleanQuery));
+  save.addEventListener("click", () => {
+    const meaning = getWordMeaning(cleanQuery) || "Перевод пока не добавлен";
+    words.push({word: cleanQuery, meaning});
+    localStorage.setItem("alfushaWords", JSON.stringify(words));
+    showMyWords(returnToReader);
+    document.getElementById("newWordInput").value = cleanQuery;
+    renderWordSearchResults(cleanQuery);
+  });
+  actions.appendChild(save);
+  panel.appendChild(actions);
+  results.appendChild(panel);
+}
+
+document.getElementById("findNewWord").addEventListener("click", () => {
+  renderWordSearchResults(document.getElementById("newWordInput").value);
+});
+document.getElementById("newWordInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") renderWordSearchResults(event.currentTarget.value);
 });
 
 function showMyWords(fromReader) {
