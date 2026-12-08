@@ -2624,7 +2624,7 @@ function arabicStemKey(value) {
   const letters = String(value || "").match(/[\\u0621-\\u064A\\u0671][\\u064B-\\u065F\\u0670]*/g) || [];
   if (!letters.length) return "";
   const last = letters.length - 1;
-  letters[last] = letters[last].replace(/[\\u064B-\\u0652\\u0670]/g, "");
+  letters[last] = letters[last].replace(/[\\u064B-\\u0650]/g, "");
   return letters.join("").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
 }
 
