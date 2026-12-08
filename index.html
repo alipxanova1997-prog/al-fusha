@@ -3809,7 +3809,7 @@ function renderSavedWordList() {
 
       wordLabel.appendChild(wordInput);
       meaningLabel.appendChild(meaningInput);
-      info.append(wordLabel, wordInput, meaningLabel, meaningInput);
+      info.append(wordLabel, meaningLabel);
       actions.innerHTML = "";
 
       const save = document.createElement("button");
