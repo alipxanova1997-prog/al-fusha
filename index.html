@@ -2635,9 +2635,10 @@ function splitArabicSuffix(rawWord, suffixLength) {
 
 function lookupAttachedBase(table, rawBase) {
   const target = arabicStemKey(rawBase);
-  if (!target) return null;
+  const normalizedTarget = normalizeArabicWord(rawBase);
+  if (!target && !normalizedTarget) return null;
   for (const [key, value] of Object.entries(table || {})) {
-    if (arabicStemKey(key) === target) return value;
+    if (arabicStemKey(key) === target || normalizeArabicWord(key) === normalizedTarget) return value;
     if (!value || typeof value !== "object") continue;
     const listed = [];
     if (Array.isArray(value.forms)) for (const row of value.forms) if (Array.isArray(row)) listed.push(...row.slice(1));
@@ -2645,7 +2646,8 @@ function lookupAttachedBase(table, rawBase) {
       if (Array.isArray(value[field])) listed.push(...value[field]);
     }
     for (const field of ["fem","dualM","dualF","pluralM","pluralF"]) if (value[field]) listed.push(value[field]);
-    if (listed.some(form => typeof form === "string" && arabicStemKey(form) === target)) return value;
+    if (listed.some(form => typeof form === "string" &&
+      (arabicStemKey(form) === target || normalizeArabicWord(form) === normalizedTarget))) return value;
   }
   return null;
 }
