@@ -766,7 +766,7 @@ Object.assign(dictionary, {
   "يُجِيبُ": "он отвечает",
   "بِكَلِمَاتٍ": "словами",
   "قَلِيلَةٍ": "немногими; малочисленными",
-  "تَحْمِلُ": "несут; содержат в себе",
+  "تَحْمِلُ":"она несёт; она заключает в себе",
   "مَعَانِيَ": "значения; смыслы",
   "كَثِيرَةً": "многие; многочисленные",
   "وَفِي": "и в; а в",
@@ -2566,7 +2566,11 @@ const attachedPronouns = [
 ];
 
 function getAttachedPronounInfo(word) {
-  const normalized = normalizeArabicWord(String(word).replace(/[،؛؟.!:«»()\[\]{}]/g, ""));
+  const rawWord = String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
+  // Сначала проверяем точную словарную форму целиком: окончания ي، ك، هم и т. п.
+  // могут быть частью самого слова, а не присоединённым местоимением.
+  if (Object.prototype.hasOwnProperty.call(dictionary, rawWord)) return null;
+  const normalized = normalizeArabicWord(rawWord);
   for (const pronoun of attachedPronouns) {
     if (!normalized.endsWith(pronoun.suffix) || normalized.length <= pronoun.suffix.length) continue;
     const base = normalized.slice(0, -pronoun.suffix.length);
