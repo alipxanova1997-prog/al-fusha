@@ -2618,27 +2618,61 @@ function hasExactArabicForm(table, rawWord) {
   return false;
 }
 
+function arabicStemKey(value) {
+  // Сохраняем внутренние огласовки и шадду: они различают лексемы.
+  // Убираем только конечную падежную/флексивную огласовку основы.
+  const letters = String(value || "").match(/[\\u0621-\\u064A\\u0671][\\u064B-\\u065F\\u0670]*/g) || [];
+  if (!letters.length) return "";
+  const last = letters.length - 1;
+  letters[last] = letters[last].replace(/[\\u064B-\\u0652\\u0670]/g, "");
+  return letters.join("").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
+}
+
+function splitArabicSuffix(rawWord, suffixLength) {
+  const letters = String(rawWord || "").match(/[\\u0621-\\u064A\\u0671][\\u064B-\\u065F\\u0670]*/g) || [];
+  if (letters.length <= suffixLength) return "";
+  return letters.slice(0, -suffixLength).join("");
+}
+
+function lookupAttachedBase(table, rawBase) {
+  const target = arabicStemKey(rawBase);
+  if (!target) return null;
+  for (const [key, value] of Object.entries(table || {})) {
+    if (arabicStemKey(key) === target) return value;
+    if (!value || typeof value !== "object") continue;
+    const listed = [];
+    if (Array.isArray(value.forms)) for (const row of value.forms) if (Array.isArray(row)) listed.push(...row.slice(1));
+    for (const field of ["past","present","past14","present14","imperative"]) {
+      if (Array.isArray(value[field])) listed.push(...value[field]);
+    }
+    for (const field of ["fem","dualM","dualF","pluralM","pluralF"]) if (value[field]) listed.push(value[field]);
+    if (listed.some(form => typeof form === "string" && arabicStemKey(form) === target)) return value;
+  }
+  return null;
+}
+
 function getAttachedPronounInfo(word) {
-  const rawWord = String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
-  // Не разбираем как суффикс слово, если эта полная огласованная форма
-  // уже внесена в словарь, грамматические частицы или парадигмы.
+  const rawWord = String(word || "").replace(/[،؛؟.!:«»()\\[\\]{}]/g, "").trim();
   if (hasExactArabicForm(nounParadigms, rawWord) ||
       hasExactArabicForm(verbParadigms, rawWord) ||
       hasExactArabicForm(adjectiveParadigms, rawWord) ||
       Object.prototype.hasOwnProperty.call(grammarWords, rawWord) ||
       Object.prototype.hasOwnProperty.call(dictionary, rawWord)) return null;
-  const normalized = normalizeArabicWord(rawWord);
-  for (const pronoun of attachedPronouns) {
-    if (!normalized.endsWith(pronoun.suffix) || normalized.length <= pronoun.suffix.length) continue;
-    const base = normalized.slice(0, -pronoun.suffix.length);
-    const noun = analysisLookup(nounParadigms, base);
-    const verb = analysisLookup(verbParadigms, base);
-    const dictionaryKey = Object.keys(dictionary).find(key => normalizeArabicWord(key) === base);
-    const particle = analysisLookup(grammarWords, base);
-    const baseMeaning = noun?.meaning || (dictionaryKey ? dictionary[dictionaryKey] : "") || verb?.meaning || (particle ? particle[2] : "");
 
+  for (const pronoun of attachedPronouns) {
+    const suffixLetters = (pronoun.suffix.match(/[\\u0621-\\u064A\\u0671]/g) || []).length;
+    const rawBase = splitArabicSuffix(rawWord, suffixLetters);
+    if (!rawBase) continue;
+    const noun = lookupAttachedBase(nounParadigms, rawBase);
+    const verb = lookupAttachedBase(verbParadigms, rawBase);
+    const adjective = lookupAttachedBase(adjectiveParadigms, rawBase);
+    const particle = lookupAttachedBase(grammarWords, rawBase);
+    const dictionaryKey = Object.keys(dictionary).find(key => arabicStemKey(key) === arabicStemKey(rawBase));
+    const baseMeaning = noun?.meaning || adjective?.meaning ||
+      (dictionaryKey ? dictionary[dictionaryKey] : "") ||
+      verb?.meaning || (particle ? particle[2] : "");
     if (!baseMeaning) continue;
-    return {base, baseMeaning, noun, verb, particle, pronoun};
+    return {base:rawBase, baseMeaning, noun, verb, adjective, particle, pronoun};
   }
   return null;
 }
