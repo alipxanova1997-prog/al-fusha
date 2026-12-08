@@ -2598,14 +2598,34 @@ Object.assign(nounParadigms, {
   "فَتْحِهِ": {lemma:"فَتْحٌ",root:"ف ت ح",meaning:"его открытие; открывание",forms:[["Единственное","فَتْحٌ","—"],["Двойственное","فَتْحَانِ","—"],["Множественное","فُتُوحٌ","—"]]}
 });
 
+function hasExactArabicForm(table, rawWord) {
+  if (!table || !rawWord) return false;
+  if (Object.prototype.hasOwnProperty.call(table, rawWord)) return true;
+  // Для защиты от ложного отсечения суффикса сравниваем записанные формы
+  // буквально, сохраняя огласовки и шадду.
+  for (const value of Object.values(table)) {
+    if (!value || typeof value !== "object") continue;
+    if (Array.isArray(value.forms) && value.forms.some(row =>
+      Array.isArray(row) && row.slice(1).some(form => form === rawWord)
+    )) return true;
+    for (const field of ["past","present","past14","present14","imperative"]) {
+      if (Array.isArray(value[field]) && value[field].includes(rawWord)) return true;
+    }
+    for (const field of ["fem","dualM","dualF","pluralM","pluralF"]) {
+      if (value[field] === rawWord) return true;
+    }
+  }
+  return false;
+}
+
 function getAttachedPronounInfo(word) {
   const rawWord = String(word || "").replace(/[،؛؟.!:«»()\[\]{}]/g, "").trim();
-  // Если вся словоформа уже известна как самостоятельное слово, не отрезаем
-  // её последние буквы как местоименное окончание.
-  if (analysisLookup(nounParadigms, rawWord) ||
-      analysisLookup(verbParadigms, rawWord) ||
-      analysisLookup(adjectiveParadigms, rawWord) ||
-      grammarWords[rawWord] ||
+  // Не разбираем как суффикс слово, если эта полная огласованная форма
+  // уже внесена в словарь, грамматические частицы или парадигмы.
+  if (hasExactArabicForm(nounParadigms, rawWord) ||
+      hasExactArabicForm(verbParadigms, rawWord) ||
+      hasExactArabicForm(adjectiveParadigms, rawWord) ||
+      Object.prototype.hasOwnProperty.call(grammarWords, rawWord) ||
       Object.prototype.hasOwnProperty.call(dictionary, rawWord)) return null;
   const normalized = normalizeArabicWord(rawWord);
   for (const pronoun of attachedPronouns) {
