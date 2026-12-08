@@ -2623,7 +2623,7 @@ function arabicStemKey(value) {
   const letters = String(value || "").match(/[\u0621-\u064A\u0671][\u064B-\u065F\u0670]*/g) || [];
   if (!letters.length) return "";
   const last = letters.length - 1;
-  letters[last] = letters[last].replace(/[\u064B-\u0650]/g, "");
+  letters[last] = letters[last].replace(/[\u064B-\u0650\u0652]/g, "");
   return letters.join("").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
 }
 
@@ -3185,6 +3185,15 @@ Object.values(adjectiveParadigms).forEach(paradigm => {
       if (!adjectiveParadigms[key]) adjectiveParadigms[key] = paradigm;
     }
   });
+});
+
+// Дополнительные формы, встречающиеся в существующих книгах.
+registerStoryVerbParadigm(buildSoundVerb("فَهِمَ","ف ه م","понимать; постигать","فَهِم","فْهَم"));
+Object.assign(nounParadigms, {
+  "حِفْظٌ": {
+    lemma:"حِفْظٌ", root:"ح ف ظ", meaning:"сохранение; запоминание; бережное хранение",
+    forms:[["Единственное","حِفْظٌ","—"],["Двойственное","حِفْظَانِ","—"],["Множественное","حُفُوظٌ","—"]]
+  }
 });
 
 function getWordAnalysis(word) {
