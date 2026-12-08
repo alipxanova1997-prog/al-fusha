@@ -2663,7 +2663,7 @@ function getAttachedPronounInfo(word) {
   // First try the complete token. If that fails, also try a prefixed conjunction.
   const candidates = [{ value: rawWord, conjunction: "" }];
   const firstLetter = Array.from(normalizeArabicWord(rawWord))[0];
-  if ((firstLetter === "و" || firstLetter === "ف") && Array.from(normalizeArabicWord(rawWord)).length > 3) {
+  if (["و","ف","ب","ك","ل"].includes(firstLetter) && Array.from(normalizeArabicWord(rawWord)).length > 3) {
     const graphemes = rawWord.match(/[\u0621-\u064A\u0671][\u064B-\u065F\u0670]*/g) || [];
     if (graphemes.length > 1) candidates.push({ value: graphemes.slice(1).join(""), conjunction: graphemes[0] });
   }
@@ -2674,8 +2674,11 @@ function getAttachedPronounInfo(word) {
       const suffix = normalizeArabicWord(pronoun.suffix);
       if (!normalizedWord.endsWith(suffix)) continue;
       const suffixLetters = (pronoun.suffix.match(/[\u0621-\u064A\u0671]/g) || []).length;
-      const rawBase = splitArabicSuffix(candidate.value, suffixLetters);
+      let rawBase = splitArabicSuffix(candidate.value, suffixLetters);
       if (!rawBase) continue;
+      const baseBare = normalizeArabicWord(rawBase);
+      if (baseBare === "الي") rawBase = "إِلَى";
+      else if (baseBare === "علي") rawBase = "عَلَى";
 
       const noun = lookupAttachedBase(nounParadigms, rawBase);
       const verb = lookupAttachedBase(verbParadigms, rawBase);
