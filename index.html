@@ -3556,6 +3556,25 @@ function renderWordSearchResults(query) {
     results.textContent = "Введи слово арабскими буквами.";
     return;
   }
+
+  const normalizedQuery = normalizeForBookSearch(cleanQuery);
+  const alreadySaved = words.some(item =>
+    normalizeForBookSearch(item.word) === normalizedQuery
+  );
+  if (!alreadySaved) {
+    words.push({
+      word: cleanQuery,
+      meaning: getWordMeaning(cleanQuery) || "Перевод пока не добавлен"
+    });
+    try {
+      localStorage.setItem("alfushaWords", JSON.stringify(words));
+    } catch (error) {
+      words.pop();
+      results.textContent = "Не удалось сохранить слово на этом устройстве. Проверь свободное место в браузере.";
+      return;
+    }
+  }
+
   const matches = findWordInBooks(cleanQuery);
   const panel = document.createElement("div");
   panel.className = "word-search-result";
@@ -3565,8 +3584,14 @@ function renderWordSearchResults(query) {
     : "В четырёх книгах точного совпадения нет";
   panel.appendChild(heading);
 
+  const savedNote = document.createElement("p");
+  savedNote.textContent = alreadySaved
+    ? "Это слово уже было сохранено в «Моих словах»."
+    : "Слово автоматически сохранено в «Мои слова».";
+  panel.appendChild(savedNote);
+
   if (matches.length) {
-    matches.forEach((match, index) => {
+    matches.forEach(match => {
       const hit = document.createElement("div");
       hit.className = "word-search-hit";
       const label = document.createElement("div");
@@ -3577,7 +3602,7 @@ function renderWordSearchResults(query) {
       context.className = "word-search-context";
       const wordsInContext = match.context.split(/\s+/);
       const at = wordsInContext.findIndex(token =>
-        normalizeForBookSearch(token.replace(/[،؛؟.!:«»()\[\]{}]/g, "")) === normalizeForBookSearch(cleanQuery)
+        normalizeForBookSearch(token.replace(/[،؛؟.!:«»()\[\]{}]/g, "")) === normalizedQuery
       );
       context.textContent = wordsInContext.slice(Math.max(0, at - 4), at + 5).join(" ");
       hit.append(label, context);
@@ -3585,31 +3610,12 @@ function renderWordSearchResults(query) {
     });
   } else {
     const note = document.createElement("p");
-    note.textContent = "Можешь сохранить его в личный словарь. Совпадения проверяются по написанию без огласовок; другие производные формы могут отличаться.";
+    note.textContent = "Слово добавлено в личный словарь. Совпадения проверяются по написанию без огласовок; другие производные формы могут отличаться.";
     panel.appendChild(note);
   }
 
-  const actions = document.createElement("div");
-  actions.className = "word-search-actions";
-  const save = document.createElement("button");
-  save.type = "button";
-  save.textContent = words.some(item => normalizeForBookSearch(item.word) === normalizeForBookSearch(cleanQuery))
-    ? "Уже в моих словах"
-    : "Сохранить в мои слова";
-  save.disabled = words.some(item => normalizeForBookSearch(item.word) === normalizeForBookSearch(cleanQuery));
-  save.addEventListener("click", () => {
-    const meaning = getWordMeaning(cleanQuery) || "Перевод пока не добавлен";
-    words.push({word: cleanQuery, meaning});
-    localStorage.setItem("alfushaWords", JSON.stringify(words));
-    showMyWords(returnToReader);
-    document.getElementById("newWordInput").value = cleanQuery;
-    renderWordSearchResults(cleanQuery);
-  });
-  actions.appendChild(save);
-  panel.appendChild(actions);
   results.appendChild(panel);
 }
-
 document.getElementById("findNewWord").addEventListener("click", () => {
   renderWordSearchResults(document.getElementById("newWordInput").value);
 });
