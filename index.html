@@ -1783,6 +1783,8 @@ function openBook(index) {
   currentPage = 0;
   returnToReader = false;
   document.getElementById("books").style.display = "none";
+  document.querySelector(".library-tools").style.display = "none";
+  document.getElementById("continueCard").style.display = "none";
   document.getElementById("libraryTitle").style.display = "none";
   document.getElementById("wordsBtn").style.display = "none";
   reader.style.display = "block";
@@ -1798,6 +1800,8 @@ document.getElementById("backBtn").addEventListener("click", () => {
   reader.style.display = "none";
   document.getElementById("books").style.display = "none";
   document.getElementById("libraryTitle").style.display = "block";
+  document.querySelector(".library-tools").style.display = "block";
+  document.getElementById("continueCard").style.display = "flex";
   document.getElementById("mainLibrary").style.display = "block";
   document.getElementById("wordsBtn").style.display = "block";
 });
