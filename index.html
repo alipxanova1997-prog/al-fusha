@@ -3615,6 +3615,8 @@ function renderWordSearchResults(query) {
   }
 
   results.appendChild(panel);
+  // Сразу обновляем видимый список после автоматического сохранения слова.
+  renderSavedWordList();
 }
 document.getElementById("findNewWord").addEventListener("click", () => {
   renderWordSearchResults(document.getElementById("newWordInput").value);
@@ -3623,18 +3625,12 @@ document.getElementById("newWordInput").addEventListener("keydown", event => {
   if (event.key === "Enter") renderWordSearchResults(event.currentTarget.value);
 });
 
-function showMyWords(fromReader) {
-  returnToReader = fromReader;
-  document.getElementById("books").style.display = "none";
-  document.getElementById("libraryTitle").style.display = "none";
-  document.getElementById("wordsBtn").style.display = "none";
-  reader.style.display = "none";
-  document.getElementById("myWords").style.display = "block";
-
+function renderSavedWordList() {
   const list = document.getElementById("wordList");
+  if (!list) return;
   list.innerHTML = "";
 
-  if (words.length === 0) {
+  if (!words.length) {
     list.textContent = "Пока здесь нет сохранённых слов.";
     return;
   }
@@ -3649,21 +3645,36 @@ function showMyWords(fromReader) {
     arabic.dir = "rtl";
 
     const meaning = document.createElement("div");
-    meaning.textContent = item.meaning;
+    meaning.textContent = item.meaning || "Перевод пока не добавлен";
     info.append(arabic, meaning);
 
     const remove = document.createElement("button");
     remove.textContent = "Удалить";
     remove.className = "small-button";
     remove.addEventListener("click", () => {
-      words.splice(index, 1);
-      localStorage.setItem("alfushaWords", JSON.stringify(words));
-      showMyWords(returnToReader);
+      const removed = words.splice(index, 1);
+      try {
+        localStorage.setItem("alfushaWords", JSON.stringify(words));
+        renderSavedWordList();
+      } catch (error) {
+        words.splice(index, 0, ...removed);
+        alert("Не удалось обновить словарь на этом устройстве.");
+      }
     });
 
     element.append(info, remove);
     list.appendChild(element);
   });
+}
+
+function showMyWords(fromReader) {
+  returnToReader = fromReader;
+  document.getElementById("books").style.display = "none";
+  document.getElementById("libraryTitle").style.display = "none";
+  document.getElementById("wordsBtn").style.display = "none";
+  reader.style.display = "none";
+  document.getElementById("myWords").style.display = "block";
+  renderSavedWordList();
 }
 
 document.getElementById("wordsBtn").addEventListener("click", () => showMyWords(false));
