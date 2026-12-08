@@ -488,6 +488,25 @@ header .subtitle{font-size:10px;letter-spacing:1.5px}
 .word-entry-actions button{min-width:104px}
 .word-entry-actions .word-analysis-button{background:#edf4ed}
 
+
+/* Жёстко изолируем элементы карточки от общих стилей словаря */
+#wordList .word-entry{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+#wordList .word-entry-info{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;width:100%!important}
+#wordList .word-entry-arabic{
+  display:block!important;position:static!important;float:none!important;
+  direction:rtl!important;text-align:center!important;unicode-bidi:isolate!important;
+  font-family:"Amiri",serif!important;font-size:34px!important;font-weight:700!important;
+  line-height:1.7!important;color:#174b35!important;margin:0!important;padding:0!important
+}
+#wordList .word-entry-meaning{
+  display:block!important;position:static!important;float:none!important;
+  direction:ltr!important;text-align:center!important;unicode-bidi:plaintext!important;
+  font-family:Georgia,"Times New Roman",serif!important;font-size:17px!important;
+  font-weight:400!important;line-height:1.5!important;color:#405747!important;
+  margin:0!important;padding:0!important;overflow-wrap:anywhere!important
+}
+#wordList .word-entry-arabic b,#wordList .word-entry-meaning b{font-size:inherit!important}
+
 </style>
 </head>
 <body>
