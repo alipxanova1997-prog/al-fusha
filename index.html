@@ -3752,10 +3752,10 @@ function renderSavedWordList() {
     // а не старую техническую подсказку или грамматическую метку.
     let cleanMeaning = getWordMeaning(item.word) || item.meaning || "Перевод пока не добавлен";
     cleanMeaning = String(cleanMeaning)
-      .replace(/\\s*\\(Подсказка по отдельным словам; это не дословный перевод всего выражения\\.\\)/gi, "")
-      .replace(/(^|\\s*[·;]\\s*)(мужчина|женщина)(?=\\s*[·;]|$)/gi, " ")
-      .replace(/\\s*[·;]\\s*/g, "; ")
-      .replace(/\\s+/g, " ")
+      .replace(/\s*\(Подсказка по отдельным словам; это не дословный перевод всего выражения\.\)/gi, "")
+      .replace(/(^|\s*[·;]\s*)(мужчина|женщина)(?=\s*[·;]|$)/gi, " ")
+      .replace(/\s*[·;]\s*/g, "; ")
+      .replace(/\s+/g, " ")
       .trim();
     meaning.textContent = cleanMeaning;
 
